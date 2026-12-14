@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<title>Above-the-Line Adjustments</title>
+<style>
+:root{--bg:#101827;--panel:#1c293b;--panel2:#243449;--line:#3a4b62;--text:#f4f7fb;--muted:#b8c4d4;--accent:#72b7ff;--input:#111d2c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:18px; padding-bottom:40px}
+main{max-width:900px;margin:0 auto}
+h1{font-size:clamp(1.55rem,4vw,2rem);margin:8px 0 5px}
+.intro{color:var(--muted);margin:0 0 20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px;margin:14px 0}
+.question{font-weight:700;margin:0 0 12px}
+.hint{color:var(--muted);font-size:.92rem;margin:8px 0}
+.note{background:var(--panel2);border-left:3px solid var(--accent);padding:11px 13px;border-radius:7px;color:#e3edf9;margin:12px 0}
+.options{display:flex;gap:18px;flex-wrap:wrap;margin:10px 0}
+.options label{display:inline-flex;align-items:center;gap:7px;min-height:32px}
+input[type=radio],input[type=checkbox]{width:19px;height:19px;accent-color:var(--accent)}
+input[type=text],input[type=number],input[type=date],textarea,select{width:100%;min-height:44px;background:var(--input);border:1px solid var(--line);border-radius:8px;color:var(--text);padding:9px 11px;font:inherit}
+textarea{min-height:78px;resize:vertical}
+.field{margin:12px 0}
+.field label{display:block;font-weight:600;font-size:.94rem;margin-bottom:5px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.subquestion{border-top:1px solid var(--line);padding-top:10px;margin-top:12px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
+button{border:0;border-radius:9px;padding:12px 16px;font:600 15px system-ui;cursor:pointer;background:var(--accent);color:#071525}
+button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+.home{display:inline-block;color:var(--accent);text-decoration:none;margin-bottom:12px}
+@media(max-width:600px){body{padding:12px}.card{padding:14px}.grid{grid-template-columns:1fr}.options{gap:12px}}
+@media print{body{background:white;color:black;padding:0}.card{background:white;color:black;border:1px solid #aaa;break-inside:avoid}.hint,.intro{color:#333}.note{background:#f2f2f2;color:black;border-color:#555}input,textarea,select{background:white;color:black;border:1px solid #777}button,.home{display:none}}
+</style>
+</head>
+<body>
+<main>
+<a class="home" href="index.html">← Home</a>
+<h1>Above-the-Line Adjustments</h1>
+<p class="intro">Complete this form if you answered Yes or Unsure to having above-the-line adjustments. Do not include Roth or HSA contributions in the retirement-account question.</p>
+<form id="adjustmentsForm">
+<section class="card">
+<p class="question">1. Did you have any above-the-line adjustments? (1098-E, 1098-VLI)</p>
+<p class="hint">Examples include: contributions to a retirement account, student loan interest, educator expenses, tip income, overtime deduction or car loan interest.</p>
+<p class="hint"><strong>Note:</strong> Itemized deductions are different from above-the-line adjustments.</p>
+<div class="options">
+<label><input type="radio" name="any_adjustments" value="Yes"> Yes</label>
+<label><input type="radio" name="any_adjustments" value="No"> No</label>
+<label><input type="radio" name="any_adjustments" value="Unsure"> Unsure</label>
+</div>
+<div class="note">If No, this form is not necessary. If Yes or Unsure, please go through this form.</div>
+</section>
+
+<section class="card">
+<p class="question">2. Did you make contributions to a pre-tax retirement account (401(k), 457, SEP-IRA, IRA) for tax year 2025 that was not accounted for on a W-2?</p>
+<p class="hint"><strong>Note:</strong> Do not include Roth or HSA contributions.</p>
+<div class="options">
+<label><input type="radio" name="retirement_contributions" value="Yes"> Yes</label>
+<label><input type="radio" name="retirement_contributions" value="No"> No</label>
+<label><input type="radio" name="retirement_contributions" value="Unsure"> Unsure</label>
+</div>
+<div class="field"><label for="retirement_accounts">If yes, which account(s)?</label><textarea id="retirement_accounts" name="retirement_accounts" placeholder="List account types"></textarea></div>
+<div class="field"><label for="retirement_amounts">If yes, how much did you contribute to each account?</label><textarea id="retirement_amounts" name="retirement_amounts" placeholder="List each account and contribution amount"></textarea></div>
+</section>
+
+<section class="card">
+<p class="question">3. Did you have any student loan interest paid in tax year 2026? (Form 1098-E)</p>
+<div class="options">
+<label><input type="radio" name="student_loan_interest" value="Yes"> Yes</label>
+<label><input type="radio" name="student_loan_interest" value="No"> No</label>
+<label><input type="radio" name="student_loan_interest" value="Unsure"> Unsure</label>
+</div>
+<div class="field"><label for="student_loan_amount">If yes, how much did you pay in interest?</label><input id="student_loan_amount" name="student_loan_amount" type="number" min="0" step="0.01" placeholder="$ Amount"></div>
+</section>
+
+<section class="card">
+<p class="question">4. Were you a K-12 educator who worked at least 900 hours last year?</p>
+<div class="options">
+<label><input type="radio" name="educator" value="Yes"> Yes</label>
+<label><input type="radio" name="educator" value="No"> No</label>
+<label><input type="radio" name="educator" value="Unsure"> Unsure</label>
+</div>
+<div class="field"><label for="educator_amount">If yes, how much did you spend on unreimbursed supplies?</label><input id="educator_amount" name="educator_amount" type="number" min="0" step="0.01" placeholder="$ Amount"></div>
+</section>
+
+<section class="card">
+<p class="question">5. Did you work any overtime in 2026?</p>
+<div class="options">
+<label><input type="radio" name="overtime" value="Yes"> Yes</label>
+<label><input type="radio" name="overtime" value="No"> No</label>
+<label><input type="radio" name="overtime" value="Unsure"> Unsure</label>
+</div>
+<div class="subquestion">
+<p class="question">If yes, do you have any of these codes on your W-2s: LSA OT Prem, OBBBTT, 14OT?</p>
+<div class="options">
+<label><input type="radio" name="overtime_w2_codes" value="Yes"> Yes</label>
+<label><input type="radio" name="overtime_w2_codes" value="No"> No</label>
+<label><input type="radio" name="overtime_w2_codes" value="Unsure"> Unsure</label>
+</div>
+<div class="grid">
+<div class="field"><label for="overtime_amount">If yes, how much did you earn in total?</label><input id="overtime_amount" name="overtime_amount" type="number" min="0" step="0.01" placeholder="$ Amount"></div>
+<div class="field"><label for="overtime_rate">If yes, what is your overtime rate (e.g. 1.5 times)?</label><input id="overtime_rate" name="overtime_rate" type="text" placeholder="e.g. 1.5x"></div>
+</div>
+<div class="field"><label for="overtime_calculation">Amount × Rate (as provided)</label><input id="overtime_calculation" name="overtime_calculation" type="text" placeholder="Amount × Rate"></div>
+</div>
+<p class="hint"><strong>Note:</strong> Overtime has a strict definition of 1.5 times, or more, the regular rate of pay for all hours worked over 40 in a workweek.</p>
+</section>
+
+<section class="card">
+<p class="question">6. Did you have any tip income to deduct?</p>
+<div class="options">
+<label><input type="radio" name="tip_income" value="Yes"> Yes</label>
+<label><input type="radio" name="tip_income" value="No"> No</label>
+<label><input type="radio" name="tip_income" value="Unsure"> Unsure</label>
+</div>
+<div class="field"><label for="tip_amount">If yes, how much?</label><input id="tip_amount" name="tip_amount" type="number" min="0" step="0.01" placeholder="$ Amount"></div>
+<div class="grid">
+<div class="field"><label for="tip_code_tt">If you received a W-2, Box 12 (code TT) amount</label><input id="tip_code_tt" name="tip_code_tt" type="number" min="0" step="0.01" placeholder="$ Amount"></div>
+<div class="field"><label for="tip_box14">Box 14 amount</label><input id="tip_box14" name="tip_box14" type="number" min="0" step="0.01" placeholder="$ Amount"></div>
+</div>
+<p class="hint"><strong>Note:</strong> Tip income must be voluntary and be included in W-2s or cash income to be deducted.</p>
+</section>
+
+<section class="card">
+<p class="question">7. Did you pay any car loan interest on a car bought after 12-31-2024? (Form 1098-VLI)</p>
+<div class="options">
+<label><input type="radio" name="car_loan_interest" value="Yes"> Yes</label>
+<label><input type="radio" name="car_loan_interest" value="No"> No</label>
+<label><input type="radio" name="car_loan_interest" value="Unsure"> Unsure</label>
+</div>
+<div class="field"><label for="car_interest_amount">If yes, how much did you pay?</label><input id="car_interest_amount" name="car_interest_amount" type="number" min="0" step="0.01" placeholder="$ Amount"></div>
+<div class="grid">
+<div class="field"><label for="car_vin">Car VIN (required)</label><input id="car_vin" name="car_vin" type="text" maxlength="17" placeholder="17-character VIN"></div>
+<div class="field"><label for="car_purchase_date">Date of purchase (required)</label><input id="car_purchase_date" name="car_purchase_date" type="date"></div>
+</div>
+<p class="hint"><strong>Note:</strong> Qualifying cars must be U.S.-assembled, not used, not leased, and under 14,000 lbs.</p>
+<p class="hint">Use <a href="https://vpic.nhtsa.dot.gov/decoder" target="_blank" rel="noopener" style="color:var(--accent)">vpic.nhtsa.dot.gov/decoder</a> to determine weight.</p>
+</section>
+
+<section class="card">
+<p class="question">Future note: Charitable cash donations</p>
+<p>Starting in the 2026 tax year (January 2026–December 2026), there will be a new above-the-line deduction for charitable cash donations by taxpayers who do not itemize: up to $1,000 for single filers and $2,000 for married filing jointly.</p>
+</section>
+
+<div class="actions">
+<button type="button" onclick="window.print()">Print / Save as PDF</button>
+<button type="button" class="secondary" onclick="saveAnswers()">Save Answers (JSON)</button>
+<button type="reset" class="secondary">Clear Form</button>
+</div>
+</form>
+</main>
+<script>
+function saveAnswers(){
+  const form=document.getElementById('adjustmentsForm');
+  const data={};
+  for(const [key,value] of new FormData(form).entries()){
+    if(Object.prototype.hasOwnProperty.call(data,key)){
+      data[key]=Array.isArray(data[key])?[...data[key],value]:[data[key],value];
+    }else data[key]=value;
+  }
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download='above-the-line-adjustments-answers.json';a.click();
+  URL.revokeObjectURL(url);
+}
+</script>
+</body>
+</html>

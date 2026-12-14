@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<title>Itemized Deductions</title>
+<style>
+:root{--bg:#101827;--panel:#1c293b;--panel2:#243449;--line:#3a4b62;--text:#f4f7fb;--muted:#b8c4d4;--accent:#72b7ff;--input:#111d2c;--warn:#f4c66a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:18px;padding-bottom:40px}main{max-width:900px;margin:0 auto}h1{font-size:clamp(1.55rem,4vw,2rem);margin:8px 0 5px}.intro{color:var(--muted);margin:0 0 20px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px;margin:14px 0}.question{font-weight:700;margin:0 0 12px}.hint{color:var(--muted);font-size:.92rem;margin:8px 0}.note{background:var(--panel2);border-left:3px solid var(--accent);padding:11px 13px;border-radius:7px;color:#e3edf9;margin:12px 0}.warning{border-left-color:var(--warn)}.options{display:flex;gap:18px;flex-wrap:wrap;margin:10px 0}.options label{display:inline-flex;align-items:center;gap:7px;min-height:32px}input[type=radio]{width:19px;height:19px;accent-color:var(--accent)}input[type=text],input[type=number],textarea{width:100%;min-height:44px;background:var(--input);border:1px solid var(--line);border-radius:8px;color:var(--text);padding:9px 11px;font:inherit}textarea{min-height:110px;resize:vertical}.field{margin:12px 0}.field label{display:block;font-weight:600;font-size:.94rem;margin-bottom:5px}.status-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:15px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}.status-row:last-child{border-bottom:0}.status-row .options{margin:0;gap:12px}.expense-list{display:grid;gap:12px}.expense{display:grid;grid-template-columns:minmax(0,1fr) minmax(130px,.55fr);gap:12px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}.expense:last-child{border-bottom:0}.expense strong{display:block}.expense small{display:block;color:var(--muted);margin-top:3px}.expense input{margin-top:2px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}button{border:0;border-radius:9px;padding:12px 16px;font:600 15px system-ui;cursor:pointer;background:var(--accent);color:#071525}button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.home{display:inline-block;color:var(--accent);text-decoration:none;margin-bottom:12px}
+@media(max-width:600px){body{padding:12px}.card{padding:14px}.status-row{grid-template-columns:1fr;gap:5px}.expense{grid-template-columns:1fr}.expense input{max-width:none}}
+@media print{body{background:white;color:black;padding:0}.card{background:white;color:black;border:1px solid #aaa;break-inside:avoid}.hint,.intro,.expense small{color:#333}.note{background:#f2f2f2;color:black;border-color:#555}input,textarea{background:white;color:black;border:1px solid #777}button,.home{display:none}.status-row,.expense{border-color:#aaa}}
+</style>
+</head>
+<body>
+<main>
+<a class="home" href="index.html">← Home</a>
+<h1>Itemized Deductions</h1>
+<p class="intro">Use this form to report potential itemized deductions. Enter the amounts paid during the tax year and include supporting documentation.</p>
+<form id="itemizedForm">
+<section class="card">
+<div class="status-row"><strong>Last Year's Filing Status</strong><div class="options">
+<label><input type="radio" name="last_year_status" value="S"> S</label><label><input type="radio" name="last_year_status" value="HOH"> HOH</label><label><input type="radio" name="last_year_status" value="QSS"> QSS</label><label><input type="radio" name="last_year_status" value="MFJ"> MFJ</label><label><input type="radio" name="last_year_status" value="MFS"> MFS</label>
+</div></div>
+<div class="status-row"><strong>This Year's Filing Status</strong><div class="options">
+<label><input type="radio" name="this_year_status" value="S"> S</label><label><input type="radio" name="this_year_status" value="HOH"> HOH</label><label><input type="radio" name="this_year_status" value="QSS"> QSS</label><label><input type="radio" name="this_year_status" value="MFJ"> MFJ</label><label><input type="radio" name="this_year_status" value="MFS"> MFS</label>
+</div></div>
+<p class="hint">S = Single · HOH = Head of Household · QSS = Qualifying Surviving Spouse · MFJ = Married Filing Jointly · MFS = Married Filing Separately</p>
+</section>
+<section class="card">
+<p class="question">Itemized Expenses</p>
+<div class="expense-list">
+<div class="expense"><div><strong>Mortgage Interest Paid</strong><small>On Form 1098, Mortgage Interest Statement.</small></div><input type="number" min="0" step="0.01" name="mortgage_interest" placeholder="$ Amount" aria-label="Mortgage Interest Paid"></div>
+<div class="expense"><div><strong>Real Estate Taxes Paid</strong><small>On Form 1098, Mortgage Interest Statement or property tax records.</small></div><input type="number" min="0" step="0.01" name="real_estate_taxes" placeholder="$ Amount" aria-label="Real Estate Taxes Paid"></div>
+<div class="expense"><div><strong>DMV Tags</strong><small>Use DMV receipts. Enter the potentially deductible vehicle license fee portion.</small></div><input type="number" min="0" step="0.01" name="dmv_tags" placeholder="$ Amount" aria-label="DMV Tags"></div>
+<div class="expense"><div><strong>Gifts to Charity</strong><small>Cash or non-cash donations. Receipts required; up to $500 as specified by this worksheet.</small></div><input type="number" min="0" step="0.01" name="charitable_gifts" placeholder="$ Amount" aria-label="Gifts to Charity"></div>
+<div class="expense"><div><strong>Gambling Losses</strong><small>Cannot exceed gambling winnings reported on Form W-2G.</small></div><input type="number" min="0" step="0.01" name="gambling_losses" placeholder="$ Amount" aria-label="Gambling Losses"></div>
+<div class="expense"><div><strong>Medical Expenses</strong><small>Include out-of-pocket medical, dental, vision, and premiums. Only the amount exceeding 7.5% of AGI is included in the final calculation.</small></div><input type="number" min="0" step="0.01" name="medical_expenses" placeholder="$ Amount" aria-label="Medical Expenses"></div>
+</div>
+<div class="field"><label for="other_expenses">Other Qualified Expenses</label><textarea id="other_expenses" name="other_qualified_expenses" placeholder="List each expense and its amount."></textarea></div>
+</section>
+<section class="card">
+<p class="question">Warning</p>
+<div class="note warning"><strong>You must include your Form 1099-G (state refund from last year) if you itemize.</strong></div>
+</section>
+<section class="card">
+<p class="question">Notes and Important Information</p>
+<ul>
+<li>Itemized deductions do not interfere with self-employment expenses. You may claim one or the other, or both, when eligible.</li>
+<li>Do not include Form 1098-E student loan interest in itemized deductions.</li>
+<li>You may not deduct the same expenses both here and under self-employment.</li>
+<li>State and local tax (SALT) is limited to $40,000 and will be calculated during preparation.</li>
+<li>The final itemized deduction will be calculated once all qualified expenses are included.</li>
+</ul>
+<div class="field"><label for="itemized_notes">Additional Notes</label><textarea id="itemized_notes" name="notes" placeholder="Add any additional information or questions."></textarea></div>
+</section>
+<div class="actions"><button type="button" onclick="window.print()">Print / Save as PDF</button><button type="button" class="secondary" onclick="saveAnswers()">Save Answers (JSON)</button><button type="reset" class="secondary">Clear Form</button></div>
+</form>
+</main>
+<script>
+function saveAnswers(){
+ const form=document.getElementById('itemizedForm');
+ const data={};
+ for(const [key,value] of new FormData(form).entries()){
+  if(Object.prototype.hasOwnProperty.call(data,key)) data[key]=Array.isArray(data[key])?[...data[key],value]:[data[key],value];
+  else data[key]=value;
+ }
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='itemized-deductions-answers.json';a.click();URL.revokeObjectURL(url);
+}
+</script>
+</body>
+</html>
