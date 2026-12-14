@@ -10,14 +10,18 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:18px;padding-bottom:40px}main{max-width:900px;margin:0 auto}h1{font-size:clamp(1.55rem,4vw,2rem);margin:8px 0 5px}.intro{color:var(--muted);margin:0 0 20px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px;margin:14px 0}.question{font-weight:700;margin:0 0 12px}.hint{color:var(--muted);font-size:.92rem;margin:8px 0}.note{background:var(--panel2);border-left:3px solid var(--accent);padding:11px 13px;border-radius:7px;color:#e3edf9;margin:12px 0}.warning{border-left-color:var(--warn)}.options{display:flex;gap:18px;flex-wrap:wrap;margin:10px 0}.options label{display:inline-flex;align-items:center;gap:7px;min-height:32px}input[type=radio]{width:19px;height:19px;accent-color:var(--accent)}input[type=text],input[type=number],textarea{width:100%;min-height:44px;background:var(--input);border:1px solid var(--line);border-radius:8px;color:var(--text);padding:9px 11px;font:inherit}textarea{min-height:110px;resize:vertical}.field{margin:12px 0}.field label{display:block;font-weight:600;font-size:.94rem;margin-bottom:5px}.status-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:15px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}.status-row:last-child{border-bottom:0}.status-row .options{margin:0;gap:12px}.expense-list{display:grid;gap:12px}.expense{display:grid;grid-template-columns:minmax(0,1fr) minmax(130px,.55fr);gap:12px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}.expense:last-child{border-bottom:0}.expense strong{display:block}.expense small{display:block;color:var(--muted);margin-top:3px}.expense input{margin-top:2px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}button{border:0;border-radius:9px;padding:12px 16px;font:600 15px system-ui;cursor:pointer;background:var(--accent);color:#071525}button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.home{display:inline-block;color:var(--accent);text-decoration:none;margin-bottom:12px}
 @media(max-width:600px){body{padding:12px}.card{padding:14px}.status-row{grid-template-columns:1fr;gap:5px}.expense{grid-template-columns:1fr}.expense input{max-width:none}}
 @media print{body{background:white;color:black;padding:0}.card{background:white;color:black;border:1px solid #aaa;break-inside:avoid}.hint,.intro,.expense small{color:#333}.note{background:#f2f2f2;color:black;border-color:#555}input,textarea{background:white;color:black;border:1px solid #777}button,.home{display:none}.status-row,.expense{border-color:#aaa}}
+
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.top h1{margin:8px 0 5px}
+.top .btn{display:inline-block;padding:11px 15px;border:1px solid var(--line);border-radius:7px;background:var(--panel2);color:var(--text);text-decoration:none;font-weight:700;white-space:nowrap}
 </style>
 </head>
 <body>
 <main>
-<a class="home" href="index.html">← Home</a>
-<h1>Itemized Deductions</h1>
+<div class="top"><h1>Itemized Deductions</h1><a class="btn" href="index.html">← Home</a></div>
 <p class="intro">Use this form to report potential itemized deductions. Enter the amounts paid during the tax year and include supporting documentation.</p>
 <form id="itemizedForm">
+<div class="actions"><button type="button" onclick="window.print()">Save as PDF</button><button type="reset" class="secondary">Clear</button></div>
 <section class="card">
 <div class="status-row"><strong>Last Year's Filing Status</strong><div class="options">
 <label><input type="radio" name="last_year_status" value="S"> S</label><label><input type="radio" name="last_year_status" value="HOH"> HOH</label><label><input type="radio" name="last_year_status" value="QSS"> QSS</label><label><input type="radio" name="last_year_status" value="MFJ"> MFJ</label><label><input type="radio" name="last_year_status" value="MFS"> MFS</label>
@@ -54,20 +58,7 @@
 </ul>
 <div class="field"><label for="itemized_notes">Additional Notes</label><textarea id="itemized_notes" name="notes" placeholder="Add any additional information or questions."></textarea></div>
 </section>
-<div class="actions"><button type="button" onclick="window.print()">Print / Save as PDF</button><button type="button" class="secondary" onclick="saveAnswers()">Save Answers (JSON)</button><button type="reset" class="secondary">Clear Form</button></div>
 </form>
 </main>
-<script>
-function saveAnswers(){
- const form=document.getElementById('itemizedForm');
- const data={};
- for(const [key,value] of new FormData(form).entries()){
-  if(Object.prototype.hasOwnProperty.call(data,key)) data[key]=Array.isArray(data[key])?[...data[key],value]:[data[key],value];
-  else data[key]=value;
- }
- const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
- const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='itemized-deductions-answers.json';a.click();URL.revokeObjectURL(url);
-}
-</script>
 </body>
 </html>

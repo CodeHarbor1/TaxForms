@@ -10,13 +10,20 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:18px;padding-bottom:40px}main{max-width:900px;margin:0 auto}h1{font-size:clamp(1.55rem,4vw,2rem);margin:8px 0 5px}.intro{color:var(--muted);margin:0 0 20px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px;margin:14px 0}.question{font-weight:700;margin:0 0 12px}.hint{color:var(--muted);font-size:.92rem;margin:8px 0}.note{background:var(--panel2);border-left:3px solid var(--accent);padding:11px 13px;border-radius:7px;color:#e3edf9;margin:12px 0}.warning{border-left-color:var(--warn)}.options{display:flex;gap:18px;flex-wrap:wrap;margin:10px 0}.options label{display:inline-flex;align-items:center;gap:7px;min-height:32px}input[type=radio],input[type=checkbox]{width:19px;height:19px;accent-color:var(--accent)}input[type=text],input[type=number],input[type=date],textarea{width:100%;min-height:44px;background:var(--input);border:1px solid var(--line);border-radius:8px;color:var(--text);padding:9px 11px;font:inherit}textarea{min-height:100px;resize:vertical}.field{margin:12px 0}.field label{display:block;font-weight:600;font-size:.94rem;margin-bottom:5px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.transaction{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}.transaction h3{margin:0 0 4px;font-size:1.05rem}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}button{border:0;border-radius:9px;padding:12px 16px;font:600 15px system-ui;cursor:pointer;background:var(--accent);color:#071525}button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.home{display:inline-block;color:var(--accent);text-decoration:none;margin-bottom:12px}ul{padding-left:22px;margin:8px 0}li{margin:7px 0}
 @media(max-width:600px){body{padding:12px}.card{padding:14px}.grid{grid-template-columns:1fr}.options{gap:12px}}
 @media print{body{background:white;color:black;padding:0}.card{background:white;color:black;border:1px solid #aaa;break-inside:avoid}.hint,.intro{color:#333}.note{background:#f2f2f2;color:black;border-color:#555}input,textarea{background:white;color:black;border:1px solid #777}button,.home{display:none}a{color:black}}
+
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.top h1{margin:8px 0 5px}
+.top .btn{display:inline-block;padding:11px 15px;border:1px solid var(--line);border-radius:7px;background:var(--panel2);color:var(--text);text-decoration:none;font-weight:700;white-space:nowrap}
 </style>
 </head>
 <body>
 <main>
-<a class="home" href="index.html">← Home</a>
-<h1>Stocks, Investments & Capital Gains</h1>
+<div class="top"><h1>Stocks, Investments & Capital Gains</h1><a class="btn" href="index.html">← Home</a></div>
 <p class="intro">Complete this form if you sold stocks, mutual funds, ETFs, or other investments outside a retirement account, or have a capital loss carryover.</p>
+<div class="actions" style="margin:14px 0 22px">
+<button type="button" onclick="window.print()">Save as PDF</button>
+<button type="reset" form="capitalGainsForm" class="secondary">Clear</button>
+</div>
 <form id="capitalGainsForm">
 <section class="card">
 <p class="question">1. Did you sell stocks, mutual funds, or ETFs not within a retirement account?</p>
@@ -87,28 +94,9 @@
 <li>Sale of assets other than stocks, mutual funds, ETFs, or a personal residence.</li>
 <li>Wash sales, unless the adjustment is clearly reported on Form 1099-B or a brokerage/mutual fund statement.</li>
 </ul>
-<div class="note warning"><strong>Important:</strong> If any item above applies, the return may be outside the scope of this service. Refer the situation to a site coordinator or follow your site's procedures.</div>
+<div class="note warning"><strong>Important:</strong> If any item above applies, the return may be outside the scope of this VITA service. Refer the situation to a site coordinator or follow your site's procedures.</div>
 </section>
-<div class="actions">
-<button type="button" onclick="window.print()">Print / Save as PDF</button>
-<button type="button" class="secondary" onclick="saveAnswers()">Save Answers (JSON)</button>
-<button type="reset" class="secondary">Clear Form</button>
-</div>
 </form>
 </main>
-<script>
-function saveAnswers(){
-  const form=document.getElementById('capitalGainsForm');
-  const data={};
-  for(const [key,value] of new FormData(form).entries()){
-    if(Object.prototype.hasOwnProperty.call(data,key)) data[key]=Array.isArray(data[key])?[...data[key],value]:[data[key],value];
-    else data[key]=value;
-  }
-  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement('a');a.href=url;a.download='capital-gains-answers.json';a.click();
-  URL.revokeObjectURL(url);
-}
-</script>
 </body>
 </html>

@@ -31,14 +31,18 @@ button.secondary{background:var(--panel2);color:var(--text);border:1px solid var
 .home{display:inline-block;color:var(--accent);text-decoration:none;margin-bottom:12px}
 @media(max-width:600px){body{padding:12px}.card{padding:14px}.grid{grid-template-columns:1fr}.options{gap:12px}}
 @media print{body{background:white;color:black;padding:0}.card{background:white;color:black;border:1px solid #aaa;break-inside:avoid}.hint,.intro{color:#333}.note{background:#f2f2f2;color:black;border-color:#555}input,textarea,select{background:white;color:black;border:1px solid #777}button,.home{display:none}}
+
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.top h1{margin:8px 0 5px}
+.top .btn{display:inline-block;padding:11px 15px;border:1px solid var(--line);border-radius:7px;background:var(--panel2);color:var(--text);text-decoration:none;font-weight:700;white-space:nowrap}
 </style>
 </head>
 <body>
 <main>
-<a class="home" href="index.html">← Home</a>
-<h1>Above-the-Line Adjustments</h1>
+<div class="top"><h1>Above-the-Line Adjustments</h1><a class="btn" href="index.html">← Home</a></div>
 <p class="intro">Complete this form if you answered Yes or Unsure to having above-the-line adjustments. Do not include Roth or HSA contributions in the retirement-account question.</p>
 <form id="adjustmentsForm">
+<div class="actions" style="margin:12px 0 20px"><button type="button" onclick="window.print()">Save as PDF</button><button type="reset" class="secondary">Clear</button></div>
 <section class="card">
 <p class="question">1. Did you have any above-the-line adjustments? (1098-E, 1098-VLI)</p>
 <p class="hint">Examples include: contributions to a retirement account, student loan interest, educator expenses, tip income, overtime deduction or car loan interest.</p>
@@ -142,27 +146,8 @@ button.secondary{background:var(--panel2);color:var(--text);border:1px solid var
 <p>Starting in the 2026 tax year (January 2026–December 2026), there will be a new above-the-line deduction for charitable cash donations by taxpayers who do not itemize: up to $1,000 for single filers and $2,000 for married filing jointly.</p>
 </section>
 
-<div class="actions">
-<button type="button" onclick="window.print()">Print / Save as PDF</button>
-<button type="button" class="secondary" onclick="saveAnswers()">Save Answers (JSON)</button>
-<button type="reset" class="secondary">Clear Form</button>
-</div>
 </form>
 </main>
-<script>
-function saveAnswers(){
-  const form=document.getElementById('adjustmentsForm');
-  const data={};
-  for(const [key,value] of new FormData(form).entries()){
-    if(Object.prototype.hasOwnProperty.call(data,key)){
-      data[key]=Array.isArray(data[key])?[...data[key],value]:[data[key],value];
-    }else data[key]=value;
-  }
-  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement('a');a.href=url;a.download='above-the-line-adjustments-answers.json';a.click();
-  URL.revokeObjectURL(url);
-}
-</script>
+
 </body>
 </html>
