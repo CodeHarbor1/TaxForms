@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Health Insurance</title>
+
+<style>
+:root{
+  --bg:#101827;
+  --panel:#1c293b;
+  --panel2:#243449;
+  --line:#40516a;
+  --text:#f1f5f9;
+  --muted:#a8b6c8;
+  --accent:#60a5fa;
+  --red:#f87171;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  padding:20px;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+
+.wrap{
+  max-width:1200px;
+  margin:auto;
+}
+
+.top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:22px;
+}
+
+h1{
+  font-size:25px;
+  margin:0;
+}
+
+h2{
+  font-size:18px;
+  margin:0 0 14px;
+}
+
+.panel{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:18px;
+  margin-bottom:18px;
+}
+
+.toolbar,.actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-bottom:18px;
+}
+
+.btn{
+  display:inline-block;
+  padding:10px 15px;
+  border:1px solid var(--line);
+  border-radius:7px;
+  background:var(--panel2);
+  color:var(--text);
+  text-decoration:none;
+  cursor:pointer;
+  font-size:14px;
+}
+
+.btn:hover{filter:brightness(1.15)}
+
+.primary{
+  background:#2563eb;
+  border-color:#3b82f6;
+}
+
+.danger{
+  background:#7f1d1d;
+  border-color:#991b1b;
+}
+
+.success{
+  background:#166534;
+  border-color:#15803d;
+}
+
+.muted{color:var(--muted)}
+
+.people-actions{
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+  margin-bottom:15px;
+}
+
+.table-wrap{
+  overflow-x:auto;
+  width:100%;
+}
+
+table{
+  width:100%;
+  min-width:1100px;
+  border-collapse:collapse;
+  font-size:12px;
+}
+
+th,td{
+  border:1px solid var(--line);
+  padding:9px 5px;
+  text-align:center;
+}
+
+th{
+  background:var(--panel2);
+  color:#dbeafe;
+  position:sticky;
+  top:0;
+}
+
+th:first-child{
+  min-width:190px;
+  text-align:left;
+}
+
+.person-cell{
+  text-align:left;
+  min-width:190px;
+}
+
+.person-name{
+  width:100%;
+  background:#101827;
+  border:1px solid var(--line);
+  border-radius:5px;
+  color:var(--text);
+  padding:7px;
+  font-size:13px;
+}
+
+.person-label{
+  font-size:11px;
+  color:var(--muted);
+  margin-bottom:5px;
+}
+
+.coverage{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:5px;
+  padding-left:5px;
+}
+
+.coverage label{
+  display:flex;
+  align-items:center;
+  gap:3px;
+  white-space:nowrap;
+  cursor:pointer;
+}
+
+.coverage input{
+  accent-color:var(--accent);
+  margin:0;
+}
+
+.remove-btn{
+  margin-top:7px;
+  padding:4px 7px;
+  font-size:11px;
+  color:#fecaca;
+  background:#451a1a;
+  border:1px solid #7f1d1d;
+  border-radius:5px;
+  cursor:pointer;
+}
+
+.question{
+  margin-bottom:18px;
+}
+
+.prompt{
+  font-size:14px;
+  font-weight:600;
+  margin-bottom:10px;
+}
+
+.answers{
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+}
+
+.option{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  padding:9px 12px;
+  background:var(--panel2);
+  border:1px solid var(--line);
+  border-radius:7px;
+  font-size:13px;
+  cursor:pointer;
+}
+
+.option input{
+  accent-color:var(--accent);
+}
+
+.followup{
+  display:none;
+  margin:12px 0 0 12px;
+  padding:12px;
+  border-left:3px solid var(--accent);
+  background:#172438;
+  border-radius:5px;
+}
+
+.followup.show{display:block}
+
+.warning{
+  color:#fca5a5;
+  font-size:13px;
+  margin-top:8px;
+  display:none;
+}
+
+.warning.show{display:block}
+
+.note{
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.5;
+  margin-top:10px;
+}
+
+.additional-notes{
+  width:100%;
+  min-height:180px;
+  padding:12px;
+  background:#101827;
+  border:1px solid var(--line);
+  border-radius:7px;
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  font-size:14px;
+  line-height:1.5;
+  resize:vertical;
+}
+
+.additional-notes:focus{
+  outline:2px solid var(--accent);
+  outline-offset:1px;
+}
+
+@media(max-width:600px){
+  body{padding:12px}
+  .panel{padding:13px}
+  h1{font-size:22px}
+}
+
+@media print{
+  body{
+    background:white;
+    color:black;
+    padding:0;
+  }
+
+  .panel{
+    background:white;
+    color:black;
+    border:1px solid #aaa;
+    break-inside:avoid;
+  }
+
+  .toolbar,.people-actions,.remove-btn,.no-print{
+    display:none!important;
+  }
+
+  .person-name{
+    color:black;
+    background:white;
+    border:1px solid #aaa;
+  }
+
+  th{
+    background:#eee;
+    color:black;
+  }
+
+  td,th{border:1px solid #999}
+
+  .muted,.note,.person-label{color:#555}
+
+  .followup{
+    background:white;
+    color:black;
+  }
+
+  .table-wrap{overflow:visible}
+
+  table{
+    min-width:0;
+    font-size:9px;
+  }
+
+  th:first-child{min-width:120px}
+
+  .coverage{gap:3px}
+
+  .additional-notes{
+    color:black!important;
+    background:white!important;
+    border:1px solid #999!important;
+    resize:none;
+  }
+
+  /* Hide the notes section when it is empty */
+  .hide-empty-notes{
+    display:none!important;
+  }
+}
+</style>
+</head>
+
+<body>
+<main class="wrap">
+
+<div class="top">
+  <h1>Health Insurance</h1>
+  <a class="btn" href="index.html">← Home</a>
+</div>
+
+<div class="toolbar">
+  <button class="btn primary" onclick="savePDF()">Save as PDF</button>
+  <button class="btn" onclick="clearForm()">Clear Form</button>
+</div>
+
+<!-- COVERAGE INFORMATION -->
+
+<section class="panel">
+  <h2>Health Insurance Coverage</h2>
+
+  <p class="note">
+    Identify which type of Marketplace coverage each person had
+    during the year. Select all applicable coverage types (1095-A, 1095-B, or 1095-C).
+    Select None if the individual did not have Marketplace coverage.
+  </p>
+
+  <div class="people-actions">
+    <button class="btn success" onclick="addSpouse()">
+      + Add Spouse
+    </button>
+
+    <button class="btn success" onclick="addDependent()">
+      + Add Dependent
+    </button>
+  </div>
+
+  <div class="table-wrap">
+    <table id="coverageTable">
+      <thead>
+        <tr>
+          <th>Individual</th>
+          <th>All Year</th>
+          <th>Jan</th>
+          <th>Feb</th>
+          <th>Mar</th>
+          <th>Apr</th>
+          <th>May</th>
+          <th>Jun</th>
+          <th>Jul</th>
+          <th>Aug</th>
+          <th>Sep</th>
+          <th>Oct</th>
+          <th>Nov</th>
+          <th>Dec</th>
+        </tr>
+      </thead>
+      <tbody id="peopleRows"></tbody>
+    </table>
+  </div>
+
+  <div class="note">
+    A, B, and C can be selected together when applicable.
+    Selecting None clears the other selections in that cell.
+    Selecting an option under All Year applies it to every month.
+    Changing an individual month clears the All Year selection.
+  </div>
+</section>
+
+<!-- MARKETPLACE QUESTIONS -->
+
+<section class="panel">
+  <h2>1095-A Marketplace Coverage Questions</h2>
+
+  <div class="question">
+    <div class="prompt">
+      1. Is anyone on your tax return covered by anyone else's
+      Marketplace coverage (i.e., listed on someone else's Form 1095-A)?
+    </div>
+
+    <div class="answers">
+      <label class="option">
+        <input type="radio" name="otherCoverage" value="yes"
+          onchange="showFollowup('otherCoverageWarning',true)">
+        Yes
+      </label>
+
+      <label class="option">
+        <input type="radio" name="otherCoverage" value="no"
+          onchange="showFollowup('otherCoverageWarning',false)">
+        No
+      </label>
+    </div>
+
+    <div class="warning" id="otherCoverageWarning">
+      If yes, this is out of scope.
+    </div>
+  </div>
+
+  <hr style="border-color:var(--line);margin:20px 0">
+
+  <div class="question">
+    <div class="prompt">
+      2. Do you have a Form 1095-A?
+    </div>
+
+    <div class="answers">
+      <label class="option">
+        <input type="radio" name="has1095" value="yes"
+          onchange="showFollowup('has1095Followup',true)">
+        Yes
+      </label>
+
+      <label class="option">
+        <input type="radio" name="has1095" value="no"
+          onchange="showFollowup('has1095Followup',false)">
+        No
+      </label>
+    </div>
+
+    <div class="followup" id="has1095Followup">
+      <div class="prompt">
+        3. Does the Form 1095-A list a person who is not on your tax return?
+      </div>
+
+      <div class="answers">
+        <label class="option">
+          <input type="radio" name="otherPerson1095" value="yes"
+            onchange="showFollowup('1095Warning',true)">
+          Yes
+        </label>
+
+        <label class="option">
+          <input type="radio" name="otherPerson1095" value="no"
+            onchange="showFollowup('1095Warning',false)">
+          No
+        </label>
+      </div>
+
+      <div class="warning" id="1095Warning">
+        If yes, this is out of scope.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ADDITIONAL NOTES -->
+
+<section class="panel" id="notesSection">
+  <h2>Additional Notes</h2>
+
+  <p class="note">
+    Use this space to record additional information, explanations,
+    or questions related to the taxpayer's health insurance coverage.
+  </p>
+
+  <textarea
+    id="healthInsuranceNotes"
+    class="additional-notes"
+    placeholder="Enter notes here..."
+    rows="8"
+  ></textarea>
+</section>
+
+</main>
+
+<script>
+const months = [
+  "All Year",
+  "Jan","Feb","Mar","Apr","May","Jun",
+  "Jul","Aug","Sep","Oct","Nov","Dec"
+];
+
+let dependentCount = 0;
+let spouseAdded = false;
+
+/* CREATE A COVERAGE CELL */
+
+function createCoverageCell(personId, monthIndex){
+
+  const cell = document.createElement("td");
+
+  const group = document.createElement("div");
+  group.className = "coverage";
+
+  ["A","B","C","None"].forEach(type => {
+
+    const label = document.createElement("label");
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.name = personId + "_" + monthIndex;
+    checkbox.value = type;
+
+    checkbox.addEventListener("change", () => {
+
+      // ALL YEAR SELECTION
+      if(monthIndex === 0){
+
+        // None clears A, B, and C.
+        if(type === "None" && checkbox.checked){
+          group.querySelectorAll('input:not([value="None"])')
+            .forEach(input => input.checked = false);
+        }
+
+        // A, B, or C clears None.
+        if(type !== "None" && checkbox.checked){
+          group.querySelector('input[value="None"]').checked = false;
+        }
+
+        // Get the complete All Year selection.
+        const allYearSelections = Array.from(
+          group.querySelectorAll("input")
+        )
+        .filter(input => input.checked)
+        .map(input => input.value);
+
+        // Apply the selection to all 12 months.
+        const row = cell.parentElement;
+
+        for(let month = 1; month <= 12; month++){
+
+          const monthCell = row.cells[month + 1];
+          const monthInputs = monthCell.querySelectorAll("input");
+
+          monthInputs.forEach(input => {
+            input.checked = allYearSelections.includes(input.value);
+          });
+        }
+
+      } else {
+
+        // INDIVIDUAL MONTH SELECTION
+
+        // None clears A, B, and C.
+        if(type === "None" && checkbox.checked){
+          group.querySelectorAll('input:not([value="None"])')
+            .forEach(input => input.checked = false);
+        }
+
+        // A, B, or C clears None.
+        if(type !== "None" && checkbox.checked){
+          group.querySelector('input[value="None"]').checked = false;
+        }
+
+        // Any manual monthly change clears All Year.
+        const row = cell.parentElement;
+        const allYearCell = row.cells[1];
+
+        allYearCell.querySelectorAll("input").forEach(input => {
+          input.checked = false;
+        });
+      }
+
+    });
+
+    label.appendChild(checkbox);
+    label.appendChild(document.createTextNode(type));
+
+    group.appendChild(label);
+  });
+
+  cell.appendChild(group);
+  return cell;
+}
+
+/* CREATE A PERSON ROW */
+
+function addPerson(type){
+
+  const tbody = document.getElementById("peopleRows");
+
+  const id = type + "_" + Date.now() + "_" +
+    Math.random().toString(36).slice(2,7);
+
+  const row = document.createElement("tr");
+  row.dataset.type = type;
+
+  const nameCell = document.createElement("td");
+  nameCell.className = "person-cell";
+
+  const personLabel = document.createElement("div");
+  personLabel.className = "person-label";
+
+  const nameInput = document.createElement("input");
+  nameInput.className = "person-name";
+  nameInput.type = "text";
+
+  if(type === "taxpayer"){
+    personLabel.textContent = "PRIMARY TAXPAYER";
+    nameInput.placeholder = "Taxpayer name";
+  }
+
+  if(type === "spouse"){
+    personLabel.textContent = "SPOUSE";
+    nameInput.placeholder = "Spouse name";
+  }
+
+  if(type === "dependent"){
+    personLabel.textContent = "DEPENDENT " + dependentCount;
+    nameInput.placeholder = "Dependent " + dependentCount + " name";
+  }
+
+  nameCell.appendChild(personLabel);
+  nameCell.appendChild(nameInput);
+
+  if(type !== "taxpayer"){
+
+    const remove = document.createElement("button");
+    remove.className = "remove-btn";
+    remove.textContent = "Remove";
+
+    remove.onclick = () => {
+
+      row.remove();
+
+      if(type === "spouse"){
+        spouseAdded = false;
+      }
+
+      if(type === "dependent"){
+        renumberDependents();
+      }
+    };
+
+    nameCell.appendChild(remove);
+  }
+
+  row.appendChild(nameCell);
+
+  months.forEach((month,index) => {
+    row.appendChild(createCoverageCell(id,index));
+  });
+
+  // Maintain order: Taxpayer -> Spouse -> Dependents.
+
+  if(type === "taxpayer"){
+    tbody.prepend(row);
+  }
+
+  else if(type === "spouse"){
+
+    const firstDependent = tbody.querySelector(
+      'tr[data-type="dependent"]'
+    );
+
+    if(firstDependent){
+      tbody.insertBefore(row,firstDependent);
+    } else {
+      tbody.appendChild(row);
+    }
+
+  }
+
+  else if(type === "dependent"){
+    tbody.appendChild(row);
+  }
+}
+
+/* ADD SPOUSE */
+
+function addSpouse(){
+
+  if(spouseAdded){
+    alert("A spouse has already been added.");
+    return;
+  }
+
+  spouseAdded = true;
+  addPerson("spouse");
+}
+
+/* ADD DEPENDENT */
+
+function addDependent(){
+
+  dependentCount++;
+  addPerson("dependent");
+}
+
+/* RENUMBER DEPENDENTS */
+
+function renumberDependents(){
+
+  const dependents = document.querySelectorAll(
+    '#peopleRows tr[data-type="dependent"]'
+  );
+
+  dependentCount = 0;
+
+  dependents.forEach((row,index) => {
+
+    dependentCount = index + 1;
+
+    const label = row.querySelector(".person-label");
+    const input = row.querySelector(".person-name");
+
+    label.textContent = "DEPENDENT " + (index + 1);
+    input.placeholder = "Dependent " + (index + 1) + " name";
+  });
+}
+
+/* CONDITIONAL QUESTIONS */
+
+function showFollowup(id,show){
+
+  const el = document.getElementById(id);
+  if(el) el.classList.toggle("show",show);
+}
+
+/* SAVE AS PDF */
+
+function savePDF(){
+
+  const notes = document.getElementById("healthInsuranceNotes");
+  const notesSection = document.getElementById("notesSection");
+
+  // Hide Additional Notes only if the field is empty.
+  const hasNotes = notes.value.trim().length > 0;
+
+  notesSection.classList.toggle("hide-empty-notes", !hasNotes);
+
+  window.print();
+
+  // Restore the notes section after printing.
+  notesSection.classList.remove("hide-empty-notes");
+}
+
+/* CLEAR FORM */
+
+function clearForm(){
+
+  if(!confirm("Clear all answers and remove additional individuals?")){
+    return;
+  }
+
+  document.querySelectorAll('input[type="radio"],input[type="checkbox"]')
+    .forEach(input => input.checked = false);
+
+  document.querySelectorAll('input[type="text"]')
+    .forEach(input => input.value = "");
+
+  document.querySelectorAll(".warning,.followup")
+    .forEach(el => el.classList.remove("show"));
+
+  document.getElementById("healthInsuranceNotes").value = "";
+
+  document.getElementById("peopleRows").innerHTML = "";
+
+  dependentCount = 0;
+  spouseAdded = false;
+
+  addPerson("taxpayer");
+}
+
+// INITIAL TAXPAYER
+addPerson("taxpayer");
+
+</script>
+
+</body>
+</html>

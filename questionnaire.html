@@ -185,7 +185,46 @@ padding:12px;
 font-size:13px
 }
 
+/* Additional notes */
+
+.notes-panel{
+padding:14px
+}
+
+.notes-panel h2{
+font-size:16px;
+margin:0 0 8px
+}
+
+.notes-panel p{
+margin:0 0 10px;
+color:var(--muted);
+font-size:12px;
+line-height:1.5
+}
+
+.notes-area{
+display:block;
+width:100%;
+min-height:160px;
+padding:12px;
+border:1px solid var(--line);
+border-radius:6px;
+background:#101c2b;
+color:white;
+font-family:Arial,sans-serif;
+font-size:14px;
+line-height:1.5;
+resize:vertical
+}
+
+.notes-area:focus{
+outline:2px solid var(--accent);
+outline-offset:1px
+}
+
 /* Conditional follow-up sections */
+
 .followup{
 display:none;
 margin-top:5px
@@ -196,8 +235,20 @@ display:block
 }
 
 .recommendation{
+display:none;
+margin-top:8px;
+padding:9px 10px;
+background:var(--panel2);
+border:1px solid var(--accent);
+border-radius:6px;
+color:var(--text);
+font-size:13px;
 font-weight:bold;
-color:var(--text)
+line-height:1.4
+}
+
+.recommendation.show{
+display:block
 }
 
 @media(max-width:600px){
@@ -265,7 +316,11 @@ justify-content:flex-start
 
 .sub,.note{color:#333}
 
-.recommendation{color:black}
+.recommendation{
+color:black;
+background:#eee;
+border-color:#888
+}
 
 .question{
 break-inside:avoid;
@@ -344,6 +399,38 @@ padding:6px;
 font-size:11px
 }
 
+/* Print notes in black and white */
+
+.notes-panel{
+background:white;
+color:black;
+border-color:#888;
+break-inside:auto
+}
+
+.notes-panel h2{
+color:black
+}
+
+.notes-panel p{
+color:#333
+}
+
+.notes-area{
+background:white;
+color:black;
+border-color:#888;
+resize:none;
+overflow:visible;
+min-height:120px
+}
+
+/* Hide empty notes section when printing */
+
+.notes-panel.hide-empty-notes{
+display:none!important
+}
+
 input{
 print-color-adjust:exact;
 -webkit-print-color-adjust:exact
@@ -362,8 +449,8 @@ print-color-adjust:exact;
 </div>
 
 <div class="toolbar">
-<button class="btn primary" type="button" onclick="window.print()">Save as PDF</button>
-<button class="btn" type="button" onclick="if(confirm('Clear all answers?'))document.getElementById('form').reset()">Clear Form</button>
+<button class="btn primary" type="button" onclick="savePDF()">Save as PDF</button>
+<button class="btn" type="button" onclick="clearForm()">Clear Form</button>
 </div>
 
 <form id="form">
@@ -459,12 +546,31 @@ Unsure
 </div>
 </div>
 
-<!-- Separate Notes Panel -->
+<!-- General Notes -->
 <div class="panel note">
 A yes answer to questions marked with * may require additional forms.
 <br>An IPPIN is an identity protection PIN issued by the IRS.
 <br>Most taxpayers take the standard deduction; itemizing may be beneficial when qualifying expenses exceed the standard deduction.
 <br>The charitable contribution deduction limit may depend on filing status and applicable tax rules.
+</div>
+
+<!-- Additional Notes -->
+<div class="panel notes-panel" id="notesPanel">
+
+<h2>Additional Notes</h2>
+
+<p>
+Use this space to record additional information, explanations,
+or questions relevant to the taxpayer's return.
+</p>
+
+<textarea
+id="additionalNotes"
+name="additional_notes"
+class="notes-area"
+placeholder="Enter additional notes here..."
+></textarea>
+
 </div>
 
 <div class="disclaimer">
@@ -585,8 +691,12 @@ ${q[0]==='health'?`
 </label>
 </div>
 
-<input type="text" name="health_type" placeholder="Insurance type">
+<input type="text" name="health_type" placeholder="Insurance type (e.g. Kaiser, Medi-Cal, etc.)">
 
+</div>
+
+<div class="recommendation" id="healthFormRecommendation">
+Health Insurance Form is recommended.
 </div>
 `:''}
 
@@ -659,20 +769,98 @@ input.value='';
 
 }
 
-// Update follow-ups whenever a radio answer changes
-document.getElementById('form').addEventListener('change',function(e){
-if(e.target.type==='radio'){
-updateFollowups();
+// Health Insurance Form recommendation
+function updateHealthRecommendation(){
+
+const healthAnswer=document.querySelector(
+'input[type="radio"][name="health"]:checked'
+);
+
+const has1095A=document.querySelector(
+'input[type="checkbox"][name="1095A"]:checked'
+);
+
+const healthType=document.querySelector(
+'input[name="health_type"]'
+);
+
+const insuranceType=healthType
+? healthType.value.trim().toLowerCase()
+: '';
+
+const isPartYear=
+insuranceType.includes('part year') ||
+insuranceType.includes('part-year') ||
+insuranceType.includes('partyear');
+
+const isNotCoveredAllYear=
+  healthAnswer &&
+  (healthAnswer.value==='No' || healthAnswer.value==='Unsure');
+
+const recommend=
+!!has1095A ||
+isPartYear ||
+!!isNotCoveredAllYear;
+
+document.getElementById('healthFormRecommendation')
+.classList.toggle('show',recommend);
+
 }
+
+// Update recommendations and conditional sections on changes
+document.getElementById('form').addEventListener('change',function(){
+
+updateFollowups();
+updateHealthRecommendation();
+
 });
 
-// Reset conditional sections when clearing the form
-document.getElementById('form').addEventListener('reset',function(){
-setTimeout(updateFollowups,0);
+// Also update when the insurance type text is edited
+document.getElementById('form').addEventListener('input',function(e){
+
+if(e.target.name==='health_type'){
+updateHealthRecommendation();
+}
+
 });
+
+// Clear Form
+function clearForm(){
+
+if(!confirm('Clear all answers?')) return;
+
+document.getElementById('form').reset();
+
+updateFollowups();
+updateHealthRecommendation();
+
+}
+
+// Restore the notes panel after printing
+window.addEventListener('afterprint',function(){
+
+document.getElementById('notesPanel')
+.classList.remove('hide-empty-notes');
+
+});
+
+// Save PDF: only include notes section when notes are present
+function savePDF(){
+
+const notes=document.getElementById('additionalNotes');
+const notesPanel=document.getElementById('notesPanel');
+
+const hasNotes=notes.value.trim().length>0;
+
+notesPanel.classList.toggle('hide-empty-notes',!hasNotes);
+
+window.print();
+
+}
 
 // Initial state
 updateFollowups();
+updateHealthRecommendation();
 
 </script>
 
