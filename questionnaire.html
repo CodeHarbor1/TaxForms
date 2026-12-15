@@ -166,6 +166,11 @@ border-top:1px solid var(--line)
 justify-content:flex-start
 }
 
+.payment-options p{
+margin:8px 0 14px;
+font-size:13px
+}
+
 .note{
 padding:12px;
 color:var(--muted);
@@ -180,7 +185,7 @@ padding:12px;
 font-size:13px
 }
 
-/* Conditional follow-up questions */
+/* Conditional follow-up sections */
 .followup{
 display:none;
 margin-top:5px
@@ -188,6 +193,11 @@ margin-top:5px
 
 .followup.show{
 display:block
+}
+
+.recommendation{
+font-weight:bold;
+color:var(--text)
 }
 
 @media(max-width:600px){
@@ -255,9 +265,11 @@ justify-content:flex-start
 
 .sub,.note{color:#333}
 
+.recommendation{color:black}
+
 .question{
 break-inside:avoid;
-page-break-inside:avoid;
+page-break-inside:avoid
 }
 
 .question input[type=text],
@@ -351,7 +363,7 @@ print-color-adjust:exact;
 
 <div class="toolbar">
 <button class="btn primary" type="button" onclick="window.print()">Save as PDF</button>
-<button class="btn" type="button" onclick="if(confirm('Clear all answers?'))document.getElementById('form').reset(); updateFollowups()">Clear Form</button>
+<button class="btn" type="button" onclick="if(confirm('Clear all answers?'))document.getElementById('form').reset()">Clear Form</button>
 </div>
 
 <form id="form">
@@ -401,7 +413,7 @@ print-color-adjust:exact;
 </div>
 </div>
 
-<!-- Centered refund and balance due options -->
+<!-- Refund and Balance Due Options -->
 <div class="payment-options">
 
 <strong>If you have a refund due:</strong>
@@ -500,6 +512,17 @@ const qs=[
 
 ];
 
+// Supplemental form recommendations
+const recommendations={
+'1098t':'Education Form is recommended.',
+'self_employment':'Self-Employment Form is recommended.',
+'social_security':'Social Security Lump Sum Form is recommended.',
+'adjustments':'Above-the-Line Adjustments Form is recommended.',
+'itemized':'Itemized Deductions Form is recommended.',
+'stocks':'Stocks and Investments Form is recommended.',
+'childcare':'Child and Dependent Care Credit Form is recommended.'
+};
+
 // Yes / No / Unsure options
 function opts(n,star){
 return `<div class="options">
@@ -567,6 +590,12 @@ ${q[0]==='health'?`
 </div>
 `:''}
 
+${recommendations[q[0]]?`
+<div class="followup" data-show-when="${q[0]}">
+<div class="sub recommendation">${recommendations[q[0]]}</div>
+</div>
+`:''}
+
 ${q[2]?`
 <div class="followup" data-show-when="${q[0]}">
 <div class="sub">→ ${q[2]}</div>
@@ -598,12 +627,13 @@ ${opts('code1',false)}
 
 `).join('');
 
-// Show or hide follow-ups based on the selected answer
+// Show or hide follow-ups based on selected answers
 function updateFollowups(){
 
 document.querySelectorAll('.followup[data-show-when]').forEach(el=>{
 
 const questionName=el.dataset.showWhen;
+
 const selected=document.querySelector(
 `input[type="radio"][name="${questionName}"]:checked`
 );
@@ -636,7 +666,7 @@ updateFollowups();
 }
 });
 
-// Clear form and reset all conditional sections
+// Reset conditional sections when clearing the form
 document.getElementById('form').addEventListener('reset',function(){
 setTimeout(updateFollowups,0);
 });
