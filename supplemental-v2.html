@@ -28,8 +28,8 @@ details[open]>summary:after{content:"−"}
 .answers{display:flex;flex-wrap:wrap;gap:9px}
 .option{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:9px;padding:9px 12px;background:var(--panel2);cursor:pointer;min-height:42px}
 .option:has(input:checked){border-color:var(--blue);background:#203d5d}
-input[type=radio],input[type=checkbox]{accent-color:var(--blue);width:17px;height:17px;flex:none}
-input[type=text],input[type=email],input[type=tel],input[type=number],input[type=date],textarea,select{width:100%;background:#111d2c;border:1px solid var(--line);border-radius:8px;color:var(--text);padding:11px 12px;font:inherit}
+input[type=radio],input[type=checkbox]{accent-color:var(--blue);color-scheme:dark;width:18px;height:18px;flex:none;cursor:pointer}
+input:not([type=radio]):not([type=checkbox]),textarea,select{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:8px;color:var(--text);padding:11px 12px;font:inherit;color-scheme:dark}
 textarea{min-height:90px;resize:vertical}
 .field{margin:10px 0;max-width:560px}
 .field label{display:block;font-weight:600;margin-bottom:6px}
@@ -304,7 +304,7 @@ function businessCard(i){return `<div class="subpanel"><h3>Business #${i+1}</h3>
 <div class="field"><label>If other expenses, explain</label><textarea name="business_${i}_other_expenses_explanation" rows="3" placeholder="Describe the other business expenses..."></textarea></div>
 <h3>Car and Truck Expenses</h3><div class="field"><label>Vehicle description</label><input name="business_${i}_vehicle"></div>
 <div class="field"><label>Date placed in service</label><input type="date" name="business_${i}_date"></div>
-<h3>Mileage</h3>${field('Business miles',`business_${i}_miles`,'number','min="0" step="1"')}${field('Commuting miles',`business_${i}_commuting_miles`,'number','min="0" step="1"')}
+<h3>Mileage</h3><div class="mileage-2026"><div class="grid">${field('Business miles (January 1–June 30, 2026)',`business_${i}_miles_first_half`,'number','min="0" step="1"')}${field('Business miles (July 1–December 31, 2026)',`business_${i}_miles_second_half`,'number','min="0" step="1"')}</div></div><div class="mileage-other">${field(`Business miles (${yearSelect.value} full tax year)`,`business_${i}_miles`,'number','min="0" step="1"')}</div>${field('Commuting miles (full tax year)',`business_${i}_commuting_miles`,'number','min="0" step="1"')}
 ${['Other vehicle available?','Available off duty?','Evidence available?'].map((q,j)=>`<div class="question"><div class="prompt">${q}</div><div class="answers"><label class="option"><input type="radio" name="business_${i}_vehicle_q${j}" value="Yes">Yes</label><label class="option"><input type="radio" name="business_${i}_vehicle_q${j}" value="No">No</label></div></div>`).join('')}
 </div>`}
 function childCard(i){return `<div class="subpanel"><h3>Child #${i+1}</h3>
@@ -328,6 +328,17 @@ ${field('Additional qualified educational expenses ($)',`student_${i}_extra`,'nu
 <p id="student_${i}_calc" class="notice">Calculated qualified expenses: $0</p></div>`}
 function buildRepeater(inputId,containerId,fn,min,max){const input=document.getElementById(inputId),container=document.getElementById(containerId);function render(){let n=Math.max(min,Math.min(max,Number(input.value)||min));input.value=n;container.innerHTML=Array.from({length:n},(_,i)=>fn(i)).join('');refresh();container.querySelectorAll('input').forEach(el=>el.addEventListener('input',()=>{const m=el.name.match(/^student_(\\d+)_(box1|box5|extra)$/);if(m){const i=m[1],get=k=>Number(form.elements[`student_${i}_${k}`]?.value||0);const total=get('box1')+get('extra')-get('box5');document.getElementById(`student_${i}_calc`).textContent=`Calculated qualified expenses: $${total.toLocaleString()}`;}}));}input.addEventListener('change',render);render()}
 buildRepeater('business_count','businesses',businessCard,1,5);
+function updateBusinessMileage(){
+ const is2026=Number(yearSelect.value)===2026;
+ document.querySelectorAll('#businesses .subpanel').forEach(card=>{
+  card.querySelector('.mileage-2026')?.classList.toggle('hidden',!is2026);
+  const other=card.querySelector('.mileage-other');
+  other?.classList.toggle('hidden',is2026);
+  const label=other?.querySelector('label');
+  if(label) label.textContent=`Business miles (${yearSelect.value} full tax year)`;
+ });
+}
+updateBusinessMileage();
 buildRepeater('child_count','children',childCard,1,5);
 buildRepeater('student_count','students',studentCard,1,5);
 buildRepeater('ssa_year_count','ssaYears',i=>`<div class="subpanel"><h3>Prior Year #${i+1}</h3>
@@ -351,7 +362,7 @@ incomeQuestion('1099-G_Benefits','Did you receive unemployment or paid family le
 <div class="field conditional" data-show="Screening_1099-C_2:No"><label>How many 1099-C forms?</label><input type="number" min="0" name="Number_of_1099-C"></div>
 </div>`;
 function estimatedPaymentFields(){const y=Number(yearSelect.value);document.getElementById('estimatedPayments').innerHTML=[['Q1',`April 15, ${y}`],['Q2',`June 15, ${y}`],['Q3',`September 15, ${y}`],['Q4',`January 15, ${y+1}`]].map((q,i)=>`<div class="subpanel"><h3>${q[0]} — ${q[1]}</h3><div class="grid">${field('Federal payment ($)',`estimated_${i}_federal`,'number','min="0" step="50"')}${field('California payment ($)',`estimated_${i}_california`,'number','min="0" step="50"')}</div></div>`).join('')}
-estimatedPaymentFields();yearSelect.addEventListener('change',()=>{estimatedPaymentFields();buildRepeater('student_count','students',studentCard,1,5)});
+estimatedPaymentFields();yearSelect.addEventListener('change',()=>{estimatedPaymentFields();buildRepeater('student_count','students',studentCard,1,5);updateBusinessMileage()});
 form.addEventListener('input',e=>{if(e.target.id?.startsWith('child_')&&e.target.id.endsWith('_birthday')){const i=e.target.id.match(/child_(\\d+)_birthday/)[1],b=new Date(e.target.value),y=Number(yearSelect.value);if(e.target.value){let age=y-b.getFullYear();if(new Date(y,11,31)<new Date(y,b.getMonth(),b.getDate()))age--;document.getElementById(`child_${i}_age`).textContent=`Age as of December 31, ${y}: ${age}`}}});
 function sectionHasAnswers(section) {
   const fields = [...section.querySelectorAll('input[name], select[name], textarea[name]')];
