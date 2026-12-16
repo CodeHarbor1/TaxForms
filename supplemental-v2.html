@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Supplemental Tax Questionnaire V2</title>
+<style>
+:root{--bg:#101827;--panel:#1c293b;--panel2:#243449;--line:#40516a;--text:#f3f6fb;--muted:#aab8ca;--blue:#65a9ff;--green:#55c995;--red:#ff7777;--yellow:#f2c66d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{width:min(920px,100%);margin:auto;padding:24px 16px 60px}
+h1{font-size:clamp(1.6rem,4vw,2.25rem);margin:0 0 8px}
+h2{font-size:1.25rem;margin:0}
+h3{font-size:1.05rem;margin:22px 0 10px}
+p{margin:8px 0}
+.intro{color:var(--muted);margin-bottom:22px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:12px 0;overflow:hidden}
+summary{cursor:pointer;list-style:none;padding:17px 18px;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"＋";color:var(--blue);font-size:1.25rem}
+details[open]>summary:after{content:"−"}
+.content{padding:0 18px 20px;border-top:1px solid var(--line)}
+.question{padding:16px 0;border-bottom:1px solid #34445a}
+.question:last-child{border-bottom:0}
+.prompt{font-weight:600;margin-bottom:9px}
+.help{color:var(--muted);font-size:.9rem;margin-top:8px}
+.answers{display:flex;flex-wrap:wrap;gap:9px}
+.option{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:9px;padding:9px 12px;background:var(--panel2);cursor:pointer;min-height:42px}
+.option:has(input:checked){border-color:var(--blue);background:#203d5d}
+input[type=radio],input[type=checkbox]{accent-color:var(--blue);width:17px;height:17px;flex:none}
+input[type=text],input[type=email],input[type=tel],input[type=number],input[type=date],textarea,select{width:100%;background:#111d2c;border:1px solid var(--line);border-radius:8px;color:var(--text);padding:11px 12px;font:inherit}
+textarea{min-height:90px;resize:vertical}
+.field{margin:10px 0;max-width:560px}
+.field label{display:block;font-weight:600;margin-bottom:6px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.notice{padding:12px 14px;border-radius:9px;background:#29374a;border-left:4px solid var(--blue);margin:12px 0}
+.notice.warning{border-left-color:var(--yellow)}
+.notice.danger{border-left-color:var(--red)}
+.notice.success{border-left-color:var(--green)}
+.subpanel{border:1px solid var(--line);border-radius:10px;padding:14px;margin:14px 0;background:#182538}
+button{border:0;border-radius:9px;background:var(--blue);color:#102033;font-weight:700;padding:11px 16px;font:inherit;cursor:pointer}
+button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.small{font-size:.88rem;color:var(--muted)}
+.home-nav{display:flex;justify-content:flex-end;margin:0 0 18px}
+.home-link{display:inline-block;text-decoration:none;border:1px solid var(--line);border-radius:9px;background:var(--panel2);color:var(--text);font-weight:700;padding:10px 15px}
+.home-link:hover{border-color:var(--blue);background:#203d5d}
+
+@media print{body{background:#fff!important;color:#111!important}main{width:100%;padding:0}h1{color:#111}details{display:none!important}details.print-selected{display:block!important;break-inside:auto;background:#fff!important;color:#111!important;border:1px solid #bbb!important;margin:0 0 12px}details.print-selected>.content{display:block!important;color:#111!important;border-color:#bbb}details.print-selected summary{color:#111!important;padding:8px 12px}details.print-selected summary:after,.actions,.home-nav{display:none!important}.field,.question,.subpanel{break-inside:avoid}.option,input,textarea,select{color:#111!important;background:#fff!important;border-color:#aaa!important}.notice{background:#f4f4f4!important;color:#111!important}.help,.small{color:#444!important}}
+.hidden{display:none!important}
+@media(max-width:620px){main{padding:18px 12px 45px}.grid{grid-template-columns:1fr}.option{width:100%}}
+@media print{body{background:#fff;color:#111}details{break-inside:avoid;background:#fff;border-color:#bbb}.content{border-color:#bbb}.option,input,textarea{color:#111;background:#fff}.notice{background:#f4f4f4}}
+</style>
+</head>
+<body>
+<main>
+<nav class="home-nav"><a class="home-link" href="index.html">← Home</a></nav>
+<h1>Supplemental Tax Questionnaire V2</h1>
+<p class="intro">Please answer the questions as accurately as possible. Expand each section to complete it.</p>
+
+<details open data-no-save>
+<summary>Disclaimer</summary><div class="content">
+<p>This questionnaire is intended to help organize information for tax preparation.</p>
+<p>It asks basic questions about deductions, income, credits, and your personal tax situation. It also identifies situations that may require additional review.</p>
+<p>All information you provide is confidential and will only be used for preparing your tax questionnaire.</p>
+<p>It will not ask you for SSNs or EINs, but please have those handy for the volunteer.</p>
+<p>Please answer questions as accurately as possible.</p>
+</div></details>
+
+<details open data-no-save>
+<summary>Required Documents</summary><div class="content">
+<p>Before you start, please gather the following documents:</p>
+<ul>
+<li>Photo ID (driver's license, state ID, or passport) for you and your spouse.</li>
+<li>Social Security Card or ITIN documentation for yourself, your spouse, and dependents.</li>
+<li><b>Physical Social Security cards and identification cards must be present.</b></li>
+<li>The only exception to not having physical cards is if you have been at this  site in previous years.</li>
+<li>Income documents (W-2s, 1099s, unemployment forms, etc.).</li>
+<li>Deduction and credit documentation (charitable donations, education expenses, medical expenses, child care expenses, etc.).</li>
+<li>Health insurance information (Form 1095-A, 1095-B, or 1095-C).</li>
+<li>Previous year's tax return (optional, but helpful).</li>
+</ul><p>There may also be an upload-documents feature provided separately by your  site.</p>
+</div></details>
+
+<form id="taxForm">
+<details open>
+<summary>Basic Information</summary><div class="content">
+<div class="field"><label for="tax_year">Tax year</label><select id="tax_year" name="tax_year"></select></div>
+<div class="field"><label>First name</label><input name="name" type="text"></div>
+<div class="field"><label>Email</label><input name="email" type="email"></div>
+<div class="field"><label>Phone number</label><input name="phone" type="tel"></div>
+<div class="question"><div class="prompt">Select your filing status:</div><div class="answers" id="filing_status">
+<label class="option"><input type="radio" name="filing_status" value="Single">Single</label>
+<label class="option"><input type="radio" name="filing_status" value="Head of Household">Head of Household</label>
+<label class="option"><input type="radio" name="filing_status" value="Married Filing Jointly">Married Filing Jointly</label>
+<label class="option"><input type="radio" name="filing_status" value="Married Filing Separately">Married Filing Separately</label>
+<label class="option"><input type="radio" name="filing_status" value="Other">Other</label>
+<label class="option"><input type="radio" name="filing_status" value="Unsure">Unsure</label></div></div>
+<div class="field conditional" data-show="filing_status:Other,Unsure"><label>Explain your filing status</label><textarea name="filing_status_other" rows="3" placeholder="Please explain your filing status..."></textarea></div>
+<div id="mfsQuestions" class="conditional hidden" data-show="filing_status:Married Filing Separately">
+<div class="question"><div class="prompt">Were you legally married as of December 31 of the selected tax year?</div><div class="answers"><label class="option"><input type="radio" name="legally_married" value="Yes">Yes</label><label class="option"><input type="radio" name="legally_married" value="No">No</label></div><p class="help">You are considered married if you were legally separated under a divorce or separate maintenance agreement decree. Marriage status does not depend on where a spouse lives.</p></div>
+<div class="question conditional" data-show="legally_married:No"><div class="prompt">Did your spouse die in either of the two preceding tax years?</div><div class="answers"><label class="option"><input type="radio" name="spouse_died" value="Yes">Yes</label><label class="option"><input type="radio" name="spouse_died" value="No">No</label></div></div>
+<div class="question conditional" data-show="legally_married:Yes"><div class="prompt">Do you wish to file a joint return?</div><div class="answers"><label class="option"><input type="radio" name="file_jointly" value="Yes">Yes</label><label class="option"><input type="radio" name="file_jointly" value="No">No</label></div></div>
+<div class="question conditional" data-show="file_jointly:No"><div class="prompt">Do all of the following apply?</div><ul><li>You file a separate return from your spouse.</li><li>You paid more than half the cost of keeping up your home for the required period.</li><li>Your spouse did not live in your home during the last 6 months of the tax year.</li><li>Your home was the main home of your child, stepchild, or foster child for more than half the year (a grandchild does not meet this test).</li><li>You claim an exemption for the child, subject to the applicable rules for divorced or separated parents.</li></ul><div class="answers"><label class="option"><input type="radio" name="married_follow_up_questions" value="Yes">Yes</label><label class="option"><input type="radio" name="married_follow_up_questions" value="No">No</label></div></div>
+<div class="notice conditional" data-show="file_jointly:Yes">Your filing status is Married Filing Jointly.</div>
+<div class="notice warning conditional" data-show="married_follow_up_questions:Yes">You may be considered unmarried and qualify for Head of Household. Have a tax preparer review your situation.</div>
+<div class="notice danger conditional" data-show="married_follow_up_questions:No">Married Filing Separately may be out of scope.</div>
+</div>
+<div class="question"><div class="prompt">Can you or your spouse, if married, be claimed as a dependent?</div><div class="answers"><label class="option"><input type="radio" name="can_be_claimed_as_dependent" value="Yes">Yes</label><label class="option"><input type="radio" name="can_be_claimed_as_dependent" value="No">No</label><label class="option"><input type="radio" name="can_be_claimed_as_dependent" value="Unsure">Unsure</label></div></div>
+</div></details>
+
+<details open>
+<summary>Health Insurance</summary><div class="content">
+<div class="question"><div class="prompt">Did you have health insurance for any member of your household?</div><div class="answers"><label class="option"><input type="radio" name="insurance_status" value="Everyone all year">Yes, everyone in my household had coverage all year</label><label class="option"><input type="radio" name="insurance_status" value="Some members">Yes, some members had coverage for part or all of the year</label><label class="option"><input type="radio" name="insurance_status" value="None">No, no one in my household had health insurance</label><label class="option"><input type="radio" name="insurance_status" value="Unsure">I am unsure</label></div><p class="help">Household includes you and anyone you claim as a dependent on your tax return.</p></div>
+<div class="conditional" data-show="insurance_status:Everyone all year,Some members">
+<div class="question"><div class="prompt">Which forms do you have?</div><div class="answers"><label class="option"><input type="checkbox" name="health_forms" value="1095-A">1095-A</label><label class="option"><input type="checkbox" name="health_forms" value="1095-B">1095-B</label><label class="option"><input type="checkbox" name="health_forms" value="1095-C">1095-C</label></div></div>
+<div class="question"><div class="prompt">Type of health care coverage</div><div class="answers"><label class="option"><input type="checkbox" name="coverage_type" value="Marketplace">Marketplace</label><label class="option"><input type="checkbox" name="coverage_type" value="Medi-Cal">Medi-Cal</label><label class="option"><input type="checkbox" name="coverage_type" value="Medicaid">Medicaid</label><label class="option"><input type="checkbox" name="coverage_type" value="Medicare">Medicare</label><label class="option"><input type="checkbox" name="coverage_type" value="Employee Sponsored">Employee Sponsored</label><label class="option"><input type="checkbox" name="coverage_type" value="Other">Other</label></div></div>
+<div class="conditional" data-show="health_forms:1095-A">
+<p class="prompt">If you have Form 1095-A, check any that apply:</p>
+<div class="answers vertical">
+<label class="option"><input type="checkbox" name="1095-A_Warning" value="Some household members on my 1095-A have their own insurance">Some people in my household are listed on my 1095-A but some members have their own health insurance.</label>
+<label class="option"><input type="checkbox" name="1095-A_Warning" value="1095-A lists someone not on return">The 1095-A lists someone not on my tax return.</label>
+<label class="option"><input type="checkbox" name="1095-A_Warning" value="Person on return on another taxpayer's Marketplace coverage">A person on this tax return was enrolled in another taxpayer's Marketplace coverage.</label>
+<label class="option"><input type="checkbox" name="1095-A_Warning" value="Married during year alternative calculation">You got married during the tax year, were unmarried on January 1, and want to use an alternative calculation for the year of marriage.</label>
+<label class="option"><input type="checkbox" name="1095-A_Warning" value="Self-employed health insurance deduction">You are self-employed and want to deduct health insurance premiums.</label>
+</div><p class="help">See Publication 974, Form 4012 H-14, or ask a tax preparer for details.</p>
+<div class="notice warning">Some Form 1095-A situations may be out of scope. Ask a tax preparer to review any checked item.</div>
+</div></div>
+</div></details>
+
+<details open><summary>California Residency</summary><div class="content">
+<div class="question"><div class="prompt">Last year, did you rent in California for at least 6 months?</div><div class="answers"><label class="option"><input type="radio" name="renter_status" value="Yes">Yes</label><label class="option"><input type="radio" name="renter_status" value="No">No</label><label class="option"><input type="radio" name="renter_status" value="Unsure">Unsure</label></div></div>
+<div class="question"><div class="prompt">Which best describes your living situation last year?</div><div class="answers"><label class="option"><input type="radio" name="ca_residency" value="Full year">I lived in California for the whole year</label><label class="option"><input type="radio" name="ca_residency" value="Part year at least six months">I lived in California for part of the year but at least 6 months</label><label class="option"><input type="radio" name="ca_residency" value="Part year under six months">I lived in California for part of the year but less than 6 months</label><label class="option"><input type="radio" name="ca_residency" value="Unsure">Unsure</label></div></div>
+<div class="notice warning conditional" data-show="ca_residency:Part year under six months">You may be required to file another state's return. This site may not be able to assist with state taxes other than California.</div>
+</div></details>
+
+<details open><summary>Miscellaneous Questions</summary><div class="content">
+<div class="question"><div class="prompt">Are you an In-Home Supportive Services (IHSS) provider?</div><div class="answers"><label class="option"><input type="radio" name="IHSS" value="Yes">Yes</label><label class="option"><input type="radio" name="IHSS" value="No">No</label><label class="option"><input type="radio" name="IHSS" value="Unsure">Unsure</label></div></div>
+<div class="question conditional" data-show="IHSS:Yes"><div class="prompt">For IHSS, did you live with anyone you took care of?</div><div class="answers"><label class="option"><input type="radio" name="IHSS_live_with_anyone" value="Yes">Yes</label><label class="option"><input type="radio" name="IHSS_live_with_anyone" value="No">No</label><label class="option"><input type="radio" name="IHSS_live_with_anyone" value="Unsure">Unsure</label></div></div>
+<div class="question"><div class="prompt">Do you have an IRS-issued Identity Protection PIN (IP PIN)?</div><div class="answers"><label class="option"><input type="radio" name="IPPIN" value="Yes">Yes</label><label class="option"><input type="radio" name="IPPIN" value="No">No</label><label class="option"><input type="radio" name="IPPIN" value="Unsure">Unsure</label></div><p class="help">An IP PIN is a six-digit number the IRS issues to help prevent someone else from filing a fraudulent return using your Social Security number.</p></div>
+<div class="notice warning conditional" data-show="IPPIN:No,Unsure">If you have an IP PIN, it must be included with your return. Please check your IRS account or ask your volunteer if you are unsure.</div>
+<div class="question"><div class="prompt">Did you make estimated tax payments during the tax year?</div><div class="answers"><label class="option"><input type="radio" name="EstimatedTaxPayments" value="Yes">Yes</label><label class="option"><input type="radio" name="EstimatedTaxPayments" value="No">No</label><label class="option"><input type="radio" name="EstimatedTaxPayments" value="Unsure">Unsure</label></div><p class="help">Estimated tax payments are periodic payments made on income that is not automatically taxed through withholding, such as self-employment income.</p></div>
+<div class="conditional" data-show="EstimatedTaxPayments:Yes"><h3>Estimated Tax Payments</h3><div id="estimatedPayments"></div></div>
+</div></details>
+
+<details open><summary>Income: Wages, Dividends, and Interest</summary><div class="content">
+<div class="notice warning">Rental income is out of scope.</div>
+<div id="incomeQuestions"></div>
+</div></details>
+
+<details open><summary>Retirement Distributions: Form 1099-R</summary><div class="content">
+<div class="question"><div class="prompt">Do you have distributions from a retirement account (Form 1099-R)?</div><div class="answers"><label class="option"><input type="radio" name="1099-R" value="Yes">Yes</label><label class="option"><input type="radio" name="1099-R" value="No">No</label><label class="option"><input type="radio" name="1099-R" value="Unsure">Unsure</label></div></div>
+<div class="conditional" data-show="1099-R:Yes">
+<div class="question"><div class="prompt">Do all your 1099-R forms have code 7 in Box 7 AND is the IRA/SEP/SIMPLE box NOT checked?</div><div class="answers"><label class="option"><input type="radio" name="code_7_no_ira" value="Yes">Yes</label><label class="option"><input type="radio" name="code_7_no_ira" value="No">No</label><label class="option"><input type="radio" name="code_7_no_ira" value="Unsure">Unsure</label></div></div>
+
+<div class="conditional" data-show="code_7_no_ira:No,Unsure">
+<div class="question"><div class="prompt">Do any of your 1099-R forms involve a traditional IRA to Roth IRA conversion?</div><div class="answers"><label class="option"><input type="radio" name="1099_R_Conversions" value="Yes">Yes</label><label class="option"><input type="radio" name="1099_R_Conversions" value="No">No</label><label class="option"><input type="radio" name="1099_R_Conversions" value="Unsure">Unsure</label></div></div>
+<div class="notice danger conditional" data-show="1099_R_Conversions:Yes">Out of scope.</div>
+<div class="conditional" data-show="1099_R_Conversions:No">
+<div class="question"><div class="prompt">Do any of your 1099-R forms have code 1 in Box 7?</div><div class="answers"><label class="option"><input type="radio" name="code_1" value="Yes">Yes</label><label class="option"><input type="radio" name="code_1" value="No">No</label><label class="option"><input type="radio" name="code_1" value="Unsure">Unsure</label></div></div>
+<div class="field conditional" data-show="code_1:Yes"><label>What were the distribution funds used for?</label><input name="code_1_use"></div>
+<div class="question conditional" data-show="code_1:Yes,No"><div class="prompt">Do any 1099-R forms have any of these codes in Box 7: 5, 8, 9, A, E, J, K, N, P, R, T, U?</div><div class="answers"><label class="option"><input type="radio" name="bad_codes" value="Yes">Yes</label><label class="option"><input type="radio" name="bad_codes" value="No">No</label><label class="option"><input type="radio" name="bad_codes" value="Unsure">Unsure</label></div></div>
+<div class="notice danger conditional" data-show="bad_codes:Yes">Out of scope.</div>
+<div class="question conditional" data-show="bad_codes:No"><div class="prompt">Do any 1099-R forms have code 2 or 7 in Box 7 AND the IRA/SEP/SIMPLE box checked AND you made nondeductible contributions?</div><div class="answers"><label class="option"><input type="radio" name="code_2_or_7_ira_nondeduct" value="Yes">Yes</label><label class="option"><input type="radio" name="code_2_or_7_ira_nondeduct" value="No">No</label><label class="option"><input type="radio" name="code_2_or_7_ira_nondeduct" value="Unsure">Unsure</label></div></div>
+<div class="notice danger conditional" data-show="code_2_or_7_ira_nondeduct:Yes">Out of scope.</div>
+<div class="question conditional" data-show="code_2_or_7_ira_nondeduct:No"><div class="prompt">Do any 1099-R forms have code 2 in Box 7?</div><div class="answers"><label class="option"><input type="radio" name="code_2" value="Yes">Yes</label><label class="option"><input type="radio" name="code_2" value="No">No</label><label class="option"><input type="radio" name="code_2" value="Unsure">Unsure</label></div></div>
+<div class="question conditional" data-show="code_2:Yes"><div class="prompt">Is IRA/SEP/SIMPLE checked AND did you make nondeductible contributions?</div><div class="answers"><label class="option"><input type="radio" name="code_2_ira_nondeduct" value="Yes">Yes</label><label class="option"><input type="radio" name="code_2_ira_nondeduct" value="No">No</label><label class="option"><input type="radio" name="code_2_ira_nondeduct" value="Unsure">Unsure</label></div></div>
+<div class="notice danger conditional" data-show="code_2_ira_nondeduct:Yes">Out of scope.</div>
+<div class="notice success conditional" data-show="code_2_ira_nondeduct:No">This screening response may be in scope.</div>
+<div class="question conditional" data-show="code_2:No"><div class="prompt">Do any 1099-R forms have code 4 in Box 7?</div><div class="answers"><label class="option"><input type="radio" name="code_4" value="Yes">Yes</label><label class="option"><input type="radio" name="code_4" value="No">No</label><label class="option"><input type="radio" name="code_4" value="Unsure">Unsure</label></div></div>
+<div class="question conditional" data-show="code_4:Yes"><div class="prompt">Did they involve an inherited IRA?</div><div class="answers"><label class="option"><input type="radio" name="inherited_ira" value="Yes">Yes</label><label class="option"><input type="radio" name="inherited_ira" value="No">No</label><label class="option"><input type="radio" name="inherited_ira" value="Unsure">Unsure</label></div></div>
+<div class="question conditional" data-show="inherited_ira:Yes"><div class="prompt">For the inherited IRA, did it have a cost basis?</div><div class="answers"><label class="option"><input type="radio" name="cost_basis" value="Yes">Yes</label><label class="option"><input type="radio" name="cost_basis" value="No">No</label><label class="option"><input type="radio" name="cost_basis" value="Unsure">Unsure</label></div></div>
+<div class="notice danger conditional" data-show="cost_basis:Yes">Out of scope.</div><div class="notice success conditional" data-show="cost_basis:No">This screening response may be in scope.</div>
+<div class="notice success conditional" data-show="inherited_ira:No">May be in scope (survivor benefits). Ask a volunteer to review.</div>
+</div></div></div>
+</div></details>
+
+<details open><summary>Social Security: SSA-1099</summary><div class="content">
+<div class="question"><div class="prompt">Did you receive Social Security benefits (SSA-1099)?</div><div class="answers"><label class="option"><input type="radio" name="has_ssa" value="Yes">Yes</label><label class="option"><input type="radio" name="has_ssa" value="No">No</label></div></div>
+<div class="conditional" data-show="has_ssa:Yes">
+<div class="question"><div class="prompt">Does your Social Security form include payments for prior years (lump-sum payments)?</div><div class="answers"><label class="option"><input type="radio" name="ssa_prior_year" value="Yes">Yes</label><label class="option"><input type="radio" name="ssa_prior_year" value="No">No</label></div></div>
+<div class="conditional" data-show="ssa_prior_year:Yes">
+<div class="notice warning">You must provide details for each prior-year Social Security lump-sum payment as reported on previous tax returns (Form 1040).</div>
+<div class="field"><label>How many prior years are included? (1–5)</label><input type="number" min="1" max="5" value="1" id="ssa_year_count"></div><div id="ssaYears"></div>
+</div></div></div></details>
+
+<details open><summary>Other Income</summary><div class="content">
+<div class="question"><div class="prompt">Do you have any other income?</div><div class="answers"><label class="option"><input type="radio" name="other_income" value="Yes">Yes</label><label class="option"><input type="radio" name="other_income" value="No">No</label></div></div>
+<div class="field conditional" data-show="other_income:Yes"><label>Please briefly explain other income</label><textarea name="other_income_explaination" rows="3" placeholder="Describe the other income..."></textarea></div>
+</div></details>
+
+<details open><summary>Self-Employment: Schedule C</summary><div class="content">
+<div class="question"><div class="prompt">Do you have any 1099-Ks, 1099-MISCs, 1099-NECs, or cash income associated with self-employment?</div><div class="answers"><label class="option"><input type="radio" name="has_self_employent" value="Yes">Yes</label><label class="option"><input type="radio" name="has_self_employent" value="No">No</label></div></div>
+<div class="conditional" data-show="has_self_employent:Yes">
+<div class="notice warning">Businesses with asset purchases over $2,500 or net losses are out of scope. Do not enter actual car expenses such as gas, tires, and maintenance; the standard mileage rate may be available. Confirm the applicable rate with your tax preparer.</div>
+<div class="field"><label>How many self-employment businesses? (1–5)</label><input type="number" min="1" max="5" value="1" id="business_count"></div><div id="businesses"></div>
+</div></div></details>
+
+<details open><summary>Sale of Capital Assets: Schedule D</summary><div class="content">
+<div class="question"><div class="prompt">Did you sell stocks, mutual funds, or ETFs outside a retirement account?</div><div class="answers"><label class="option"><input type="radio" name="sold_stocks_or_etfs" value="Yes">Yes</label><label class="option"><input type="radio" name="sold_stocks_or_etfs" value="No">No</label><label class="option"><input type="radio" name="sold_stocks_or_etfs" value="Unsure">Unsure</label></div></div>
+<div class="question"><div class="prompt">Did you have transactions involving options, futures, or commodities?</div><div class="answers"><label class="option"><input type="radio" name="transactions" value="Yes">Yes</label><label class="option"><input type="radio" name="transactions" value="No">No</label><label class="option"><input type="radio" name="transactions" value="Unsure">Unsure</label></div></div><div class="notice danger conditional" data-show="transactions:Yes">Out of scope.</div>
+<div class="question"><div class="prompt">Did you sell cryptocurrency assets or earn cryptocurrency income (1099-DA)?</div><div class="answers"><label class="option"><input type="radio" name="crypto" value="Yes">Yes</label><label class="option"><input type="radio" name="crypto" value="No">No</label><label class="option"><input type="radio" name="crypto" value="Unsure">Unsure</label></div></div><div class="notice danger conditional" data-show="crypto:Yes">Out of scope.</div>
+<div class="conditional" data-show="sold_stocks_or_etfs:Yes">
+<div class="question"><div class="prompt">Do any of these codes appear on your 1099-B forms: C, D, N, Q, R, S, X, Y, or Z?</div><div class="answers"><label class="option"><input type="radio" name="SCH_D_Codes" value="Yes">Yes</label><label class="option"><input type="radio" name="SCH_D_Codes" value="No">No</label><label class="option"><input type="radio" name="SCH_D_Codes" value="Unsure">Unsure</label></div></div><div class="notice danger conditional" data-show="SCH_D_Codes:Yes">Out of scope.</div>
+<div class="question"><div class="prompt">Do you have complex basis adjustments such as noncovered securities, unreported cost basis, or wash sales (unless the wash sale adjustment is clearly reported)?</div><div class="answers"><label class="option"><input type="radio" name="complex_basis" value="Yes">Yes</label><label class="option"><input type="radio" name="complex_basis" value="No">No</label><label class="option"><input type="radio" name="complex_basis" value="Unsure">Unsure</label></div></div><div class="notice danger conditional" data-show="complex_basis:Yes">Out of scope.</div>
+</div></div></details>
+
+<details open><summary>Deductions</summary><div class="content">
+<div id="taxYearDeductions" class="hidden">
+<div class="question"><div class="prompt">Did you have tips not reported on W-2s or 1099s?</div><div class="answers"><label class="option"><input type="radio" name="no_tax_on_tip" value="Yes">Yes</label><label class="option"><input type="radio" name="no_tax_on_tip" value="No">No</label><label class="option"><input type="radio" name="no_tax_on_tip" value="Unsure">Unsure</label></div><p class="help">W-2 Box 7 reports tips; ask a volunteer about eligibility.</p></div><div class="field conditional" data-show="no_tax_on_tip:Yes"><label>How much in tips not already reported? ($)</label><input type="number" min="0" step="100" name="no_tax_on_tip_amount"></div>
+<div class="question"><div class="prompt">Did you have overtime not reported on your W-2s?</div><div class="answers"><label class="option"><input type="radio" name="no_tax_on_overtime" value="Yes">Yes</label><label class="option"><input type="radio" name="no_tax_on_overtime" value="No">No</label><label class="option"><input type="radio" name="no_tax_on_overtime" value="Unsure">Unsure</label></div><p class="help">May be identified as OT or similar in Box 14.</p></div><div class="field conditional" data-show="no_tax_on_overtime:Yes"><label>How much overtime not already reported? ($)</label><input type="number" min="0" step="100" name="no_tax_on_overtime_amount"></div>
+<div class="question"><div class="prompt">Did you have qualified car loan interest (1098-VLI)?</div><div class="answers"><label class="option"><input type="radio" name="no_tax_on_car_interest" value="Yes">Yes</label><label class="option"><input type="radio" name="no_tax_on_car_interest" value="No">No</label><label class="option"><input type="radio" name="no_tax_on_car_interest" value="Unsure">Unsure</label></div></div><div class="field conditional" data-show="no_tax_on_car_interest:Yes"><label>Qualified car loan interest paid ($)</label><input type="number" min="0" step="100" name="no_tax_on_car_interest_amount"></div>
+</div>
+<div class="question"><div class="prompt">Did you pay any student loan interest?</div><div class="answers"><label class="option"><input type="radio" name="student_loan_interest" value="Yes">Yes</label><label class="option"><input type="radio" name="student_loan_interest" value="No">No</label><label class="option"><input type="radio" name="student_loan_interest" value="Unsure">Unsure</label></div></div><div class="notice success conditional" data-show="student_loan_interest:Yes">In scope screening response. Have your Form 1098-E available.</div>
+<div class="question"><div class="prompt">Are you a K–12 teacher, instructor, counselor, aide, or principal who worked at least 900 hours during the school year?</div><div class="answers"><label class="option"><input type="radio" name="qualified_educator" value="Yes">Yes</label><label class="option"><input type="radio" name="qualified_educator" value="No">No</label><label class="option"><input type="radio" name="qualified_educator" value="Unsure">Unsure</label></div></div><div class="field conditional" data-show="qualified_educator:Yes"><label>Out-of-pocket classroom expenses ($)</label><input type="number" min="0" step="100" name="educator_amount"></div>
+<div class="question"><div class="prompt">Did you contribute to a Health Savings Account (HSA)?</div><div class="answers"><label class="option"><input type="radio" name="HSA_Deduction" value="Yes">Yes</label><label class="option"><input type="radio" name="HSA_Deduction" value="No">No</label><label class="option"><input type="radio" name="HSA_Deduction" value="Unsure">Unsure</label></div></div><div class="field conditional" data-show="HSA_Deduction:Yes"><label>HSA contributions ($)</label><input type="number" min="0" step="100" name="HSA_Deduction_Amount"></div>
+<div class="question"><div class="prompt">Did you contribute to a traditional IRA?</div><div class="answers"><label class="option"><input type="radio" name="IRA_Deduction" value="Yes">Yes</label><label class="option"><input type="radio" name="IRA_Deduction" value="No">No</label><label class="option"><input type="radio" name="IRA_Deduction" value="Unsure">Unsure</label></div></div><div class="field conditional" data-show="IRA_Deduction:Yes"><label>Traditional IRA contributions ($)</label><input type="number" min="0" step="100" name="IRA_Deduction_Amount"></div>
+<h3>Itemized Deductions</h3>
+<div class="question"><div class="prompt">Did you have cash gifts to charity?</div><div class="answers"><label class="option"><input type="radio" name="cash_gifts" value="Yes">Yes</label><label class="option"><input type="radio" name="cash_gifts" value="No">No</label></div></div><div class="field conditional" data-show="cash_gifts:Yes"><label>Cash gifts to charity ($)</label><input type="number" min="0" step="50" name="cash_gift_amounts"></div>
+<div class="question"><div class="prompt">Do you want to itemize deductions?</div><div class="answers"><label class="option"><input type="radio" name="itemize_question" value="Yes">Yes</label><label class="option"><input type="radio" name="itemize_question" value="No">No</label><label class="option"><input type="radio" name="itemize_question" value="Unsure">Unsure</label></div><p class="help">Many taxpayers take the standard deduction. Potential itemized expenses include mortgage interest, qualifying unreimbursed medical expenses, charitable gifts, and state and local taxes paid. Ask a volunteer if you are unsure.</p></div>
+<div class="conditional" data-show="itemize_question:Yes">
+<div class="field"><label>What was your filing status last tax year?</label><select name="last_years_filing_status"><option value="">Select</option><option>Single</option><option>Head of Household</option><option>Married Filing Jointly</option><option>Married Filing Separately</option><option>Qualified Surviving Spouse</option></select></div>
+<div class="question"><div class="prompt">Which of the following expenses do you have?</div><div class="answers">
+<label class="option"><input type="checkbox" name="itemized_expenses" value="Mortgage Interest">Mortgage Interest</label><label class="option"><input type="checkbox" name="itemized_expenses" value="Real Estate Taxes">Real Estate Taxes</label><label class="option"><input type="checkbox" name="itemized_expenses" value="Cash Gifts to Charity">Cash Gifts to Charity</label><label class="option"><input type="checkbox" name="itemized_expenses" value="Non-Cash Gifts to Charity">Non-Cash Gifts to Charity</label><label class="option"><input type="checkbox" name="itemized_expenses" value="DMV Tags">DMV Tags</label><label class="option"><input type="checkbox" name="itemized_expenses" value="Medical Expenses">Medical Expenses</label><label class="option"><input type="checkbox" name="itemized_expenses" value="Gambling Losses">Gambling Losses</label><label class="option"><input type="checkbox" name="itemized_expenses" value="Other">Other</label></div></div>
+<div class="notice warning">Please have forms and documentation available.</div>
+<div class="field conditional" data-show="itemized_expenses:Mortgage Interest"><label>Mortgage interest ($)</label><input type="number" min="0" step="50" name="sch_a_mortgage_interest"></div>
+<div class="field conditional" data-show="itemized_expenses:Real Estate Taxes"><label>Real estate taxes ($)</label><input type="number" min="0" step="50" name="sch_a_real_estate_taxes"></div>
+<div class="field conditional" data-show="itemized_expenses:Cash Gifts to Charity"><label>Cash gifts to charity ($)</label><input type="number" min="0" step="50" name="sch_a_cash_gifts_to_charity"></div>
+<div class="field conditional" data-show="itemized_expenses:Non-Cash Gifts to Charity"><label>Non-cash gifts to charity ($)</label><input type="number" min="0" step="50" name="sch_a_non_cash_gifts_to_charity"></div>
+<div class="field conditional" data-show="itemized_expenses:DMV Tags"><label>DMV tags/registration ($)</label><input type="number" min="0" step="50" name="sch_a_dmv_tags"></div>
+<div class="field conditional" data-show="itemized_expenses:Medical Expenses"><label>Medical expenses ($)</label><input type="number" min="0" step="50" name="sch_a_medical_expenses"></div>
+<div class="field conditional" data-show="itemized_expenses:Gambling Losses"><label>Gambling losses ($)</label><input type="number" min="0" step="50" name="sch_a_ambling_losses"></div>
+<div class="field conditional" data-show="itemized_expenses:Other"><label>Other expenses ($)</label><input type="number" min="0" step="50" name="sch_a_other_expenses"><label>Explain other expenses</label><textarea name="sch_a_other_expenses_explanation" rows="3" placeholder="Describe the other expenses..."></textarea></div>
+</div>
+</div></details>
+
+<details open><summary>Child and Dependent Care Credit (Form 2441)</summary><div class="content">
+<div class="question"><div class="prompt">Did you have child care expenses for children under age 13?</div><div class="answers"><label class="option"><input type="radio" name="child_care_expenses" value="Yes">Yes</label><label class="option"><input type="radio" name="child_care_expenses" value="No">No</label></div></div>
+<div class="conditional" data-show="child_care_expenses:Yes">
+<h3>Background Information</h3>
+<div class="question"><div class="prompt">Is your taxable income or tax liability $0?</div><div class="answers"><label class="option"><input type="radio" name="CDCC_tax_zero" value="Yes">Yes</label><label class="option"><input type="radio" name="CDCC_tax_zero" value="No">No</label></div></div>
+<div class="question"><div class="prompt">Did you receive dependent care benefits not reported on a W-2?</div><div class="answers"><label class="option"><input type="radio" name="CDCC_employer_benefits" value="Yes">Yes</label><label class="option"><input type="radio" name="CDCC_employer_benefits" value="No">No</label></div></div>
+<div class="question"><div class="prompt">Were you unable to work due to disability or school?</div><div class="answers"><label class="option"><input type="radio" name="CDCC_disability_student" value="Yes">Yes</label><label class="option"><input type="radio" name="CDCC_disability_student" value="No">No</label></div></div>
+<div class="field conditional" data-show="CDCC_disability_student:Yes"><label>Months YOU were unable to work (0–12)</label><input type="number" min="0" max="12" name="CDCC_months_you"></div>
+<div class="field conditional" data-show="CDCC_disability_student:Yes"><label>Months SPOUSE was unable to work (if married filing jointly)</label><input type="number" min="0" max="12" name="CDCC_months_spouse"></div>
+<h3>Child Information</h3><div class="field"><label>How many qualifying children? (1–5)</label><input type="number" id="child_count" min="1" max="5" value="1"></div><div id="children"></div>
+</div></div></details>
+
+<details open><summary>Education Credits (Form 1098-T)</summary><div class="content">
+<div class="question"><div class="prompt">Do you, your spouse, or any of your dependents have educational expenses?</div><div class="answers"><label class="option"><input type="radio" name="educational_expenses" value="Yes">Yes</label><label class="option"><input type="radio" name="educational_expenses" value="No">No</label></div></div>
+<div class="conditional" data-show="educational_expenses:Yes">
+<div class="field"><label>How many students in your household? (1–5)</label><input type="number" id="student_count" min="1" max="5" value="1"></div><div id="students"></div>
+</div></div></details>
+
+<details open><summary>Refund and Payment Method</summary><div class="content">
+<div class="question"><div class="prompt">Do you expect to owe or receive a refund from the IRS?</div><div class="answers"><label class="option"><input type="radio" name="irs_refund" value="I expected to owe">I expect to owe</label><label class="option"><input type="radio" name="irs_refund" value="I expect to get a refund">I expect to get a refund</label><label class="option"><input type="radio" name="irs_refund" value="I am unsure">I am unsure</label></div></div>
+<div class="question"><div class="prompt">Do you expect to owe or receive a refund from California?</div><div class="answers"><label class="option"><input type="radio" name="ca_refund" value="I expected to owe">I expect to owe</label><label class="option"><input type="radio" name="ca_refund" value="I expect to get a refund">I expect to get a refund</label><label class="option"><input type="radio" name="ca_refund" value="I am unsure">I am unsure</label></div></div>
+<div class="question"><div class="prompt">If you are due a refund, how would you like to receive it?</div><div class="answers"><label class="option"><input type="radio" name="refund_method" value="Direct Deposit (Bank)">Direct Deposit (Bank)</label><label class="option"><input type="radio" name="refund_method" value="CFR Card">CFR Card</label></div><p class="help">A CFR Card is a prepaid debit card that is mailed to you.</p></div>
+<div class="notice conditional" data-show="refund_method:CFR Card">Please have your email, phone number, and address ready for the volunteer.</div>
+<div class="question"><div class="prompt">If you have a balance due, how would you like to pay it?</div><div class="answers"><label class="option"><input type="radio" name="payment_method" value="Direct Debit (Bank)">Direct Debit (Bank)</label><label class="option"><input type="radio" name="payment_method" value="Setup installment plan">Set up installment plan</label><label class="option"><input type="radio" name="payment_method" value="Mail Payment">Mail payment</label><label class="option"><input type="radio" name="payment_method" value="Unsure">Unsure</label></div></div>
+<div class="notice conditional" data-show="payment_method:Direct Debit (Bank),refund_method:Direct Deposit (Bank)">Please have bank information ready for the volunteer.</div>
+</div></details>
+
+<details open><summary>Final Notes</summary><div class="content"><div class="field"><label>Please write any other notes</label><textarea name="final_notes"></textarea></div></div></details>
+<details open data-no-save data-no-print><summary>Final Disclaimer</summary><div class="content">
+<p>You are ultimately responsible for your tax return. tax preparers will prepare the return based on the information you provide.</p>
+<p>Please ensure all information provided is accurate and complete. You are responsible for reviewing the completed return before signing and e-filing.</p>
+<p>tax preparers cannot provide legal or tax advice beyond the scope of the program.</p>
+<p>By submitting, you confirm that the information provided is true and complete to the best of your knowledge.</p>
+</div></details>
+
+<div class="actions">
+<button type="button" class="secondary" id="printBtn">Print Questionnaire</button>
+<button type="reset" class="secondary" id="clearBtn">Clear Form</button>
+</div>
+</form>
+</main>
+<script>
+const form=document.getElementById('taxForm');
+const currentYear=new Date().getFullYear();
+const yearSelect=document.getElementById('tax_year');
+// All questionnaire sections start expanded.
+const questionnaireSections=[...form.querySelectorAll('details')];
+questionnaireSections.forEach(section=>{ section.open=true; });
+
+for(let y=currentYear;y>=currentYear-4;y--){const o=document.createElement('option');o.value=y;o.textContent=y;yearSelect.append(o)}
+function valueOf(name){const els=[...form.querySelectorAll(`[name="${CSS.escape(name)}"]`)];if(!els.length)return '';if(els[0].type==='checkbox')return els.filter(e=>e.checked).map(e=>e.value);if(els[0].type==='radio')return els.find(e=>e.checked)?.value||'';return els[0].value}
+function refresh(){
+ document.querySelectorAll('[data-show]').forEach(el=>{
+  const rules=el.dataset.show.split(';').map(x=>x.trim()).filter(Boolean);
+  const show=rules.some(rule=>{const [key,vals='']=rule.split(':');const actual=valueOf(key);const allowed=vals.split(',');return Array.isArray(actual)?actual.some(v=>allowed.includes(v)):allowed.includes(actual)});
+  el.classList.toggle('hidden',!show);
+ });
+}
+form.addEventListener('change',e=>{refresh();if(e.target.name==='tax_year')document.getElementById('taxYearDeductions').classList.toggle('hidden',Number(e.target.value)<2025)});
+form.addEventListener('input',refresh);
+function field(label,name,type='number',attrs=''){return `<div class="field"><label>${label}</label><input type="${type}" name="${name}" ${attrs}></div>`}
+function businessCard(i){return `<div class="subpanel"><h3>Business #${i+1}</h3>
+<div class="field"><label>Business description</label><select name="business_${i}_type"><option value="">Select</option><option>Taxi & limousine service (Uber / Lyft)</option><option>Other</option></select></div>
+<div class="field"><label>If other, describe the business</label><input name="business_${i}_other"></div>
+<div class="grid">${field('Number of 1099-NEC forms',`business_${i}_nec`)}${field('Number of 1099-K forms',`business_${i}_k`)}${field('Number of 1099-MISC forms',`business_${i}_misc`)}${field('Other cash income ($)',`business_${i}_cash`,'number','step="50"')}</div>
+<h3>Business Expenses</h3><div class="grid">${['Advertising','Commission','Health Insurance','Insurance (other than health)','Other Interest','Legal expenses','Office expenses','Rent or lease of property/equipment','Repairs','Supplies','Taxes and licenses','Travel','Utilities','Wages','Other expenses'].map((x,j)=>field(x+' ($)',`business_${i}_expense_${j}`,'number','step="50"')).join('')}</div>
+<div class="field"><label>If other expenses, explain</label><textarea name="business_${i}_other_expenses_explanation" rows="3" placeholder="Describe the other business expenses..."></textarea></div>
+<h3>Car and Truck Expenses</h3><div class="field"><label>Vehicle description</label><input name="business_${i}_vehicle"></div>
+<div class="field"><label>Date placed in service</label><input type="date" name="business_${i}_date"></div>
+<h3>Mileage</h3>${field('Business miles',`business_${i}_miles`,'number','min="0" step="1"')}${field('Commuting miles',`business_${i}_commuting_miles`,'number','min="0" step="1"')}
+${['Other vehicle available?','Available off duty?','Evidence available?'].map((q,j)=>`<div class="question"><div class="prompt">${q}</div><div class="answers"><label class="option"><input type="radio" name="business_${i}_vehicle_q${j}" value="Yes">Yes</label><label class="option"><input type="radio" name="business_${i}_vehicle_q${j}" value="No">No</label></div></div>`).join('')}
+</div>`}
+function childCard(i){return `<div class="subpanel"><h3>Child #${i+1}</h3>
+<div class="field"><label>Child's name</label><input name="child_${i}_name"></div>
+<div class="field"><label>Child's birthday</label><input type="date" name="child_${i}_birthday" id="child_${i}_birthday"></div>
+<p class="small" id="child_${i}_age">Age as of December 31 of selected tax year: —</p>
+<div class="question"><div class="prompt">Provider ID type</div><div class="answers"><label class="option"><input type="radio" name="child_${i}_provider_id_type" value="EIN">EIN</label><label class="option"><input type="radio" name="child_${i}_provider_id_type" value="SSN">SSN</label></div></div>
+<div class="notice warning">Please have your provider's information handy.</div>
+<div class="field"><label>Provider name</label><input name="child_${i}_provider_name"></div><div class="field"><label>Provider address</label><textarea name="child_${i}_provider_address"></textarea></div><div class="field"><label>Provider phone</label><input type="tel" name="child_${i}_provider_phone"></div>
+<div class="question"><div class="prompt">Provider information</div><div class="answers"><label class="option"><input type="checkbox" name="child_${i}_flags" value="Tax Exempt">Provider is tax exempt</label><label class="option"><input type="checkbox" name="child_${i}_flags" value="Household Employee">Provider is my household employee</label><label class="option"><input type="checkbox" name="child_${i}_flags" value="Foreign Provider">I was living abroad and used a foreign provider</label></div></div>
+${field('Amount paid during tax year ($)',`child_${i}_amount_paid`,'number','min="0" step="100')}</div>`}
+function studentCard(i){return `<div class="subpanel"><h3>Student #${i+1}</h3>
+<div class="field"><label>Student name</label><input name="student_${i}_name"></div><div class="field"><label>Relationship to you (e.g., Self, Daughter, Son)</label><input name="student_${i}_relationship"></div>
+${field(`Age as of December 31, ${yearSelect.value}`,`student_${i}_age`,'number','min="18"')}
+${[['Student status (enrollment)',['Below Part Time','Part Time','Full Time']],['Student level',['Graduate','Undergraduate','Neither']],['Felony drug conviction?',['Yes','No']],['Claimed AOTC for more than 4 years?',['Yes','No']],['Any amounts in Box 4 or Box 6?',['Yes','No']]].map((x,j)=>`<div class="question"><div class="prompt">${x[0]}</div><div class="answers">${x[1].map(v=>`<label class="option"><input type="radio" name="student_${i}_q${j}" value="${v}">${v}</label>`).join('')}</div></div>`).join('')}
+${field(`Years of post-secondary school completed as of December 31, ${yearSelect.value}`,`student_${i}_years`,'number','min="0"')}
+${field('Payments received (Box 1) ($)',`student_${i}_box1`,'number','min="0" step="100"')}
+${field('Scholarships or grants (Box 5) ($)',`student_${i}_box5`,'number','min="0" step="100"')}
+${field('Additional qualified educational expenses ($)',`student_${i}_extra`,'number','min="0"')}
+<div class="notice">Qualified educational expenses include tuition, fees, books, and supplies required for school. Do not include rent or living expenses.</div>
+<p id="student_${i}_calc" class="notice">Calculated qualified expenses: $0</p></div>`}
+function buildRepeater(inputId,containerId,fn,min,max){const input=document.getElementById(inputId),container=document.getElementById(containerId);function render(){let n=Math.max(min,Math.min(max,Number(input.value)||min));input.value=n;container.innerHTML=Array.from({length:n},(_,i)=>fn(i)).join('');refresh();container.querySelectorAll('input').forEach(el=>el.addEventListener('input',()=>{const m=el.name.match(/^student_(\\d+)_(box1|box5|extra)$/);if(m){const i=m[1],get=k=>Number(form.elements[`student_${i}_${k}`]?.value||0);const total=get('box1')+get('extra')-get('box5');document.getElementById(`student_${i}_calc`).textContent=`Calculated qualified expenses: $${total.toLocaleString()}`;}}));}input.addEventListener('change',render);render()}
+buildRepeater('business_count','businesses',businessCard,1,5);
+buildRepeater('child_count','children',childCard,1,5);
+buildRepeater('student_count','students',studentCard,1,5);
+buildRepeater('ssa_year_count','ssaYears',i=>`<div class="subpanel"><h3>Prior Year #${i+1}</h3>
+<div class="field"><label>Tax year</label><input name="ssa_${i}_tax_year"></div>
+<div class="field"><label>Filing status</label><select name="ssa_${i}_filing_status"><option>Single</option><option>Married Filing Jointly</option><option>Married Filing Separately</option><option>Head of Household</option></select></div>
+${['Total Social Security received that year ($)','Portion of this year’s benefits for that year ($)','AGI (Form 1040 Line 11) ($)','Adjustments/exclusions (Form 1040 Line 10) ($)','Tax-exempt interest (Form 1040 Line 2a) ($)','Taxable Social Security (Form 1040 Line 6b) ($)'].map((x,j)=>field(x,`ssa_${i}_amount_${j}`,'number','min="0" step="100"')).join('')}</div>`,1,5);
+function incomeQuestion(name,prompt){return `<div class="question"><div class="prompt">${prompt}</div><div class="answers"><label class="option"><input type="radio" name="${name}" value="Yes">Yes</label><label class="option"><input type="radio" name="${name}" value="No">No</label><label class="option"><input type="radio" name="${name}" value="Unsure">Unsure</label></div></div><div class="field conditional" data-show="${name}:Yes"><label>How many forms?</label><input type="number" min="0" step="1" name="Number_of_${name}"></div>`}
+document.getElementById('incomeQuestions').innerHTML=
+incomeQuestion('W-2s','Do you have any W-2s?')+
+incomeQuestion('1099-Div','Do you have dividend income (1099-DIV)?')+
+incomeQuestion('1099-Int','Do you have any interest income (1099-INT)?')+
+incomeQuestion('W-2G','Do you have any gambling winnings (W-2G)?')+
+incomeQuestion('1099-G_Refunds','Did you receive a refund of state or local income taxes?')+
+incomeQuestion('1099-G_Benefits','Did you receive unemployment or paid family leave payments?')+
+`<div class="question"><div class="prompt">Do you have cancellation of debt (Form 1099-C)?</div><div class="answers"><label class="option"><input type="radio" name="1099-C" value="Yes">Yes</label><label class="option"><input type="radio" name="1099-C" value="No">No</label><label class="option"><input type="radio" name="1099-C" value="Unsure">Unsure</label></div></div>
+<div class="conditional" data-show="1099-C:Yes">
+<div class="question"><div class="prompt">Does the cancellation of debt include nonbusiness credit card debt (including interest in Box 3) when you were solvent (more assets than liabilities) before cancellation?</div><div class="answers"><label class="option"><input type="radio" name="Screening_1099-C" value="Yes">Yes</label><label class="option"><input type="radio" name="Screening_1099-C" value="No">No</label><label class="option"><input type="radio" name="Screening_1099-C" value="Unsure">Unsure</label></div></div>
+<div class="notice danger conditional" data-show="Screening_1099-C:Yes">Out of scope.</div>
+<div class="question conditional" data-show="Screening_1099-C:No"><div class="prompt">Does the cancellation of debt include an amount for interest?</div><div class="answers"><label class="option"><input type="radio" name="Screening_1099-C_2" value="Yes">Yes</label><label class="option"><input type="radio" name="Screening_1099-C_2" value="No">No</label><label class="option"><input type="radio" name="Screening_1099-C_2" value="Unsure">Unsure</label></div></div>
+<div class="notice danger conditional" data-show="Screening_1099-C_2:Yes">Out of scope.</div>
+<div class="field conditional" data-show="Screening_1099-C_2:No"><label>How many 1099-C forms?</label><input type="number" min="0" name="Number_of_1099-C"></div>
+</div>`;
+function estimatedPaymentFields(){const y=Number(yearSelect.value);document.getElementById('estimatedPayments').innerHTML=[['Q1',`April 15, ${y}`],['Q2',`June 15, ${y}`],['Q3',`September 15, ${y}`],['Q4',`January 15, ${y+1}`]].map((q,i)=>`<div class="subpanel"><h3>${q[0]} — ${q[1]}</h3><div class="grid">${field('Federal payment ($)',`estimated_${i}_federal`,'number','min="0" step="50"')}${field('California payment ($)',`estimated_${i}_california`,'number','min="0" step="50"')}</div></div>`).join('')}
+estimatedPaymentFields();yearSelect.addEventListener('change',()=>{estimatedPaymentFields();buildRepeater('student_count','students',studentCard,1,5)});
+form.addEventListener('input',e=>{if(e.target.id?.startsWith('child_')&&e.target.id.endsWith('_birthday')){const i=e.target.id.match(/child_(\\d+)_birthday/)[1],b=new Date(e.target.value),y=Number(yearSelect.value);if(e.target.value){let age=y-b.getFullYear();if(new Date(y,11,31)<new Date(y,b.getMonth(),b.getDate()))age--;document.getElementById(`child_${i}_age`).textContent=`Age as of December 31, ${y}: ${age}`}}});
+function sectionHasAnswers(section) {
+  const fields = [...section.querySelectorAll('input[name], select[name], textarea[name]')];
+  return fields.some(el => {
+    if (el.disabled || el.closest('.hidden') || el.closest('[data-no-save]')) return false;
+    if (el.type === 'radio' || el.type === 'checkbox') return el.checked;
+    if (el.tagName === 'SELECT') return el.value.trim() !== '';
+    return String(el.value ?? '').trim() !== '';
+  });
+}
+
+document.getElementById('printBtn').addEventListener('click', () => {
+  document.querySelectorAll('form details').forEach(section => {
+    const summary = section.querySelector(':scope > summary');
+    const isFinalDisclaimer = section.hasAttribute('data-no-print') ||
+      summary?.textContent.trim().startsWith('Final Disclaimer');
+    section.classList.toggle('print-selected', !isFinalDisclaimer && sectionHasAnswers(section));
+  });
+  window.print();
+});
+
+form.addEventListener('reset',event=>{if(!confirm('Clear all questionnaire answers? This cannot be undone.')){event.preventDefault();return;}setTimeout(()=>{refresh();document.querySelectorAll('details').forEach(section=>{section.open=true;section.classList.remove('print-selected')})},0)});
+refresh();document.getElementById('taxYearDeductions').classList.toggle('hidden',Number(yearSelect.value)<2025);
+</script>
+</body>
+</html>
