@@ -522,74 +522,41 @@ function createCoverageCell(personId, monthIndex){
 
     const label = document.createElement("label");
 
-    const checkbox = document.createElement("input");
-    checkbox.type = "checkbox";
-    checkbox.name = personId + "_" + monthIndex;
-    checkbox.value = type;
+    const radio = document.createElement("input");
+    radio.type = "radio";
+    radio.name = personId + "_" + monthIndex;
+    radio.value = type;
 
-    checkbox.addEventListener("change", () => {
+    radio.addEventListener("change", () => {
 
-      // ALL YEAR SELECTION
+      const row = cell.parentElement;
+
+      // ALL YEAR SELECTION: apply the chosen option to every month.
       if(monthIndex === 0){
-
-        // None clears A, B, and C.
-        if(type === "None" && checkbox.checked){
-          group.querySelectorAll('input:not([value="None"])')
-            .forEach(input => input.checked = false);
-        }
-
-        // A, B, or C clears None.
-        if(type !== "None" && checkbox.checked){
-          group.querySelector('input[value="None"]').checked = false;
-        }
-
-        // Get the complete All Year selection.
-        const allYearSelections = Array.from(
-          group.querySelectorAll("input")
-        )
-        .filter(input => input.checked)
-        .map(input => input.value);
-
-        // Apply the selection to all 12 months.
-        const row = cell.parentElement;
 
         for(let month = 1; month <= 12; month++){
 
           const monthCell = row.cells[month + 1];
-          const monthInputs = monthCell.querySelectorAll("input");
+          const monthRadio = monthCell.querySelector(
+            'input[value="' + type + '"]'
+          );
 
-          monthInputs.forEach(input => {
-            input.checked = allYearSelections.includes(input.value);
-          });
+          if(monthRadio) monthRadio.checked = true;
         }
 
       } else {
 
-        // INDIVIDUAL MONTH SELECTION
-
-        // None clears A, B, and C.
-        if(type === "None" && checkbox.checked){
-          group.querySelectorAll('input:not([value="None"])')
-            .forEach(input => input.checked = false);
-        }
-
-        // A, B, or C clears None.
-        if(type !== "None" && checkbox.checked){
-          group.querySelector('input[value="None"]').checked = false;
-        }
-
-        // Any manual monthly change clears All Year.
-        const row = cell.parentElement;
+        // A manual monthly selection clears the All Year selection.
         const allYearCell = row.cells[1];
 
-        allYearCell.querySelectorAll("input").forEach(input => {
+        allYearCell.querySelectorAll('input[type="radio"]').forEach(input => {
           input.checked = false;
         });
       }
 
     });
 
-    label.appendChild(checkbox);
+    label.appendChild(radio);
     label.appendChild(document.createTextNode(type));
 
     group.appendChild(label);
