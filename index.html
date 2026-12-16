@@ -1,4 +1,5 @@
 
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -68,6 +69,58 @@ h1{
   font-weight:bold;
 }
 
+.download-buttons{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:12px;
+  margin:30px auto 10px;
+}
+
+.download-all{
+  padding:14px 24px;
+  border:1px solid #3985e8;
+  border-radius:8px;
+  background:#2563eb;
+  color:white;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.download-folder{
+  padding:14px 24px;
+  border:1px solid #40516a;
+  border-radius:8px;
+  background:#243449;
+  color:#f1f5f9;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.download-all:hover{
+  background:#1d4ed8;
+}
+
+.download-folder:hover{
+  background:#344b66;
+}
+
+.download-all:disabled,
+.download-folder:disabled{
+  opacity:.6;
+  cursor:wait;
+}
+
+.download-status{
+  text-align:center;
+  color:#aab7c8;
+  font-size:13px;
+  min-height:20px;
+  margin-bottom:20px;
+}
+
 @media(max-width:600px){
   .cards{
     grid-template-columns:1fr;
@@ -75,6 +128,14 @@ h1{
 
   body{
     padding:14px;
+  }
+
+  .download-buttons{
+    flex-direction:column;
+  }
+
+  .download-buttons button{
+    width:100%;
   }
 }
 </style>
@@ -150,7 +211,217 @@ h1{
 </a>
 
 </section>
+
+<!-- Download Options -->
+
+<div class="download-buttons">
+
+<button class="download-all" id="downloadAll">
+↓ Download as ZIP
+</button>
+
+<button class="download-folder" id="downloadFolder">
+↓ Download as Folder
+</button>
+
+</div>
+
+<p class="download-status" id="downloadStatus"></p>
+
 </main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+<script>
+
+const username = "codeharbor1";
+const repository = "TaxForms";
+
+const api = `https://api.github.com/repos/${username}/${repository}/contents/`;
+
+const zipButton = document.getElementById("downloadAll");
+const folderButton = document.getElementById("downloadFolder");
+const statusText = document.getElementById("downloadStatus");
+
+async function getHTMLFiles(){
+
+  const response = await fetch(api);
+
+  if(!response.ok){
+    throw new Error("Unable to access the GitHub repository.");
+  }
+
+  const files = await response.json();
+
+  const htmlFiles = files.filter(file =>
+    file.type === "file" &&
+    file.name.toLowerCase().endsWith(".html")
+  );
+
+  if(htmlFiles.length === 0){
+    throw new Error("No HTML files found.");
+  }
+
+  return htmlFiles;
+}
+
+async function getFileContent(file){
+
+  const response = await fetch(file.download_url);
+
+  if(!response.ok){
+    throw new Error("Unable to download " + file.name);
+  }
+
+  return await response.blob();
+}
+
+// DOWNLOAD AS ZIP
+
+zipButton.addEventListener("click", async function(){
+
+  zipButton.disabled = true;
+  folderButton.disabled = true;
+
+  zipButton.textContent = "Preparing ZIP...";
+  statusText.textContent = "";
+
+  try{
+
+    const files = await getHTMLFiles();
+
+    const zip = new JSZip();
+
+    for(let i = 0; i < files.length; i++){
+
+      zipButton.textContent =
+        `Downloading ${i + 1} of ${files.length}...`;
+
+      const content = await getFileContent(files[i]);
+
+      zip.file(files[i].name, content);
+
+    }
+
+    zipButton.textContent = "Creating ZIP...";
+
+    const blob = await zip.generateAsync({
+      type:"blob"
+    });
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "TaxForms.zip";
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+    zipButton.textContent = "✓ ZIP Downloaded";
+
+    statusText.textContent =
+      `${files.length} HTML files included in TaxForms.zip`;
+
+  }catch(error){
+
+    alert(error.message);
+    zipButton.textContent = "↓ Download as ZIP";
+
+  }finally{
+
+    zipButton.disabled = false;
+    folderButton.disabled = false;
+
+  }
+
+});
+
+// DOWNLOAD AS FOLDER
+
+folderButton.addEventListener("click", async function(){
+
+  if(!window.showDirectoryPicker){
+    alert("Folder downloads are not supported by this browser. Please use Chrome or Edge.");
+    return;
+  }
+
+  zipButton.disabled = true;
+  folderButton.disabled = true;
+
+  folderButton.textContent = "Select destination...";
+  statusText.textContent = "";
+
+  try{
+
+    // Ask user where to save the folder
+
+    const parentFolder = await window.showDirectoryPicker({
+      mode:"readwrite"
+    });
+
+    // Create TaxForms folder
+
+    const taxFolder = await parentFolder.getDirectoryHandle(
+      "TaxForms",
+      {create:true}
+    );
+
+    const files = await getHTMLFiles();
+
+    // Download each HTML file
+
+    for(let i = 0; i < files.length; i++){
+
+      const file = files[i];
+
+      folderButton.textContent =
+        `Saving ${i + 1} of ${files.length}...`;
+
+      const content = await getFileContent(file);
+
+      const fileHandle = await taxFolder.getFileHandle(
+        file.name,
+        {create:true}
+      );
+
+      const writable = await fileHandle.createWritable();
+
+      await writable.write(content);
+
+      await writable.close();
+
+    }
+
+    folderButton.textContent = "✓ Folder Downloaded";
+
+    statusText.textContent =
+      `${files.length} HTML files saved in your TaxForms folder.`;
+
+  }catch(error){
+
+    if(error.name === "AbortError"){
+      statusText.textContent = "Folder selection cancelled.";
+    }else{
+      alert(error.message);
+      statusText.textContent = "Folder download failed.";
+    }
+
+    folderButton.textContent = "↓ Download as Folder";
+
+  }finally{
+
+    zipButton.disabled = false;
+    folderButton.disabled = false;
+
+  }
+
+});
+
+</script>
 
 </body>
 </html>
