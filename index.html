@@ -69,12 +69,51 @@ h1{
   font-weight:bold;
 }
 
+/* Download Instructions */
+
+.download-note{
+  max-width:650px;
+  margin:30px auto 18px;
+  border:1px solid #40516a;
+  border-radius:10px;
+  background:#1c293b;
+  overflow:hidden;
+}
+
+.download-note summary{
+  padding:15px 18px;
+  color:#75b4ff;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.download-note summary:hover{
+  background:#243449;
+}
+
+.download-note-content{
+  padding:0 18px 14px;
+  color:#aab7c8;
+  font-size:14px;
+  line-height:1.6;
+}
+
+.download-note-content p{
+  margin:10px 0;
+}
+
+.download-note-content strong{
+  color:#f1f5f9;
+}
+
+/* Download Buttons */
+
 .download-buttons{
   display:flex;
   justify-content:center;
   flex-wrap:wrap;
   gap:12px;
-  margin:30px auto 10px;
+  margin:20px auto 10px;
 }
 
 .download-all{
@@ -122,6 +161,7 @@ h1{
 }
 
 @media(max-width:600px){
+
   .cards{
     grid-template-columns:1fr;
   }
@@ -211,6 +251,35 @@ h1{
 </a>
 
 </section>
+
+<!-- Collapsible Download Instructions -->
+
+<details class="download-note">
+
+<summary>Download Instructions</summary>
+
+<div class="download-note-content">
+
+<p>
+You can download these files as either a <strong>.ZIP file</strong>
+or all at once as a <strong>folder</strong>.
+</p>
+
+
+<p>
+<strong>ZIP download:</strong>
+Make sure to extract the files after downloading to maintain the desired functionality.
+</p>
+
+<p>
+<strong>Folder download:</strong>
+The folder cannot be exported directly to a system folder like Downloads.
+You must select a destination folder when prompted.
+</p>
+
+</div>
+
+</details>
 
 <!-- Download Options -->
 
@@ -357,13 +426,9 @@ folderButton.addEventListener("click", async function(){
 
   try{
 
-    // Ask user where to save the folder
-
     const parentFolder = await window.showDirectoryPicker({
       mode:"readwrite"
     });
-
-    // Create TaxForms folder
 
     const taxFolder = await parentFolder.getDirectoryHandle(
       "TaxForms",
@@ -371,8 +436,6 @@ folderButton.addEventListener("click", async function(){
     );
 
     const files = await getHTMLFiles();
-
-    // Download each HTML file
 
     for(let i = 0; i < files.length; i++){
 
