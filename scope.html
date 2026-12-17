@@ -1,0 +1,1825 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Tax Preparation Guide</title>
+
+<style>
+*{box-sizing:border-box}
+
+:root{
+--bg:#101827;
+--panel:#1c293b;
+--panel2:#243449;
+--line:#40516a;
+--text:#f1f5f9;
+--muted:#a8b7ca;
+--blue:#3b82f6;
+}
+
+body{
+margin:0;padding:22px;background:var(--bg);
+color:var(--text);font-family:Arial,sans-serif;
+}
+
+.wrap{max-width:950px;margin:auto}
+h1{font-size:27px;margin:0 0 8px}
+h2{font-size:21px;margin:0 0 15px}
+h3{font-size:16px;margin:0 0 10px}
+p{line-height:1.55}
+.muted{color:var(--muted);font-size:13px;line-height:1.5}
+
+.card{
+background:var(--panel);border:1px solid var(--line);
+border-radius:12px;padding:19px;margin-bottom:17px;
+}
+
+.hero{
+padding:25px;
+background:linear-gradient(135deg,#1c293b,#263d5a);
+}
+
+.hero p{color:#cbd5e1;margin-bottom:0}
+
+.hero-top{
+display:flex;
+justify-content:space-between;
+align-items:flex-start;
+gap:15px;
+margin-bottom:8px;
+}
+
+.hero-top h1{margin:0}
+
+.home-btn{
+display:inline-block;
+flex-shrink:0;
+background:var(--blue);
+color:white;
+text-decoration:none;
+padding:9px 14px;
+border-radius:7px;
+font-size:13px;
+font-weight:bold;
+border:1px solid var(--blue);
+}
+
+.home-btn:hover{
+background:#2563eb;
+text-decoration:none;
+}
+
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:17px 0}
+
+button{
+border:1px solid var(--line);background:var(--panel2);
+color:var(--text);padding:11px 15px;border-radius:7px;
+font-size:14px;cursor:pointer;
+}
+
+button:hover{filter:brightness(1.2)}
+button.active,button.primary{background:var(--blue);border-color:var(--blue)}
+button.secondary{background:#334155}
+button:disabled{opacity:.5;cursor:not-allowed}
+
+.tag{
+display:inline-block;font-size:11px;font-weight:bold;
+padding:5px 9px;border-radius:5px;background:#334155;
+}
+
+.good{background:#14543e;color:#a7f3d0}
+.warn{background:#684b19;color:#fde68a}
+.bad{background:#642e38;color:#fecaca}
+.blue{background:#1e477d;color:#bfdbfe}
+
+.tab-content{display:none}
+.tab-content.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+
+.program{
+background:var(--panel2);border:1px solid var(--line);
+padding:17px;border-radius:10px;
+}
+
+.program ul{padding-left:19px;line-height:1.8;font-size:13px}
+
+.item{
+display:flex;align-items:flex-start;gap:10px;
+padding:11px 10px;border-bottom:1px solid #35465c;
+cursor:pointer;line-height:1.45;
+}
+
+.item:last-child{border-bottom:0}
+
+.item input{
+width:17px;height:17px;margin:2px 0 0;
+flex-shrink:0;accent-color:#3b82f6;cursor:pointer;
+}
+
+.item small{
+display:block;color:var(--muted);margin-top:4px;font-size:12px;
+}
+
+.item strong{font-size:14px}
+.category{margin-top:17px;margin-bottom:8px;color:#93c5fd;font-size:14px;font-weight:bold}
+
+.result{
+border:1px solid var(--line);border-radius:9px;
+padding:15px;margin:12px 0;background:var(--panel2);
+}
+
+.result p{font-size:13px;color:#cbd5e1;line-height:1.6}
+
+.note{
+padding:13px;border-left:4px solid #3b82f6;
+background:#1b344e;border-radius:5px;
+font-size:13px;line-height:1.55;margin:13px 0;
+}
+
+.note.warning{border-color:#d69e32;background:#44351e}
+.note.danger{border-color:#ef6464;background:#492a32}
+.hidden{display:none!important}
+
+.search{
+width:100%;padding:12px;background:#101827;
+border:1px solid var(--line);border-radius:7px;
+color:white;font-size:14px;margin-bottom:12px;
+}
+
+.progress{height:9px;background:#334155;border-radius:20px;overflow:hidden;margin:12px 0}
+.progress div{height:100%;width:0;background:#3b82f6;transition:width .2s}
+
+a{color:#93c5fd;text-decoration:none}
+a:hover{text-decoration:underline}
+
+footer{text-align:center;color:var(--muted);font-size:12px;margin:30px 0;line-height:1.7}
+
+/* COMPARISON TABLE */
+
+.comparison-table{
+width:100%;
+border-collapse:collapse;
+font-size:13px;
+min-width:650px;
+}
+
+.comparison-table th{
+padding:12px;
+text-align:left;
+background:#263d5a;
+}
+
+.comparison-table td{
+padding:11px;
+border-bottom:1px solid #40516a;
+vertical-align:top;
+line-height:1.5;
+}
+
+.comparison-table td:first-child{font-weight:bold}
+.comparison-table td:nth-child(2){color:#bfdbfe}
+
+.comparison-table .section-header td{
+background:#243449;
+color:#93c5fd;
+font-size:14px;
+font-weight:bold;
+padding:13px 11px;
+border-top:2px solid #40516a;
+}
+
+/* CHECKLIST NOTES */
+
+.notes-area{
+width:100%;
+min-height:120px;
+resize:vertical;
+padding:12px;
+background:#101827;
+border:1px solid var(--line);
+border-radius:7px;
+color:var(--text);
+font-family:Arial,sans-serif;
+font-size:14px;
+line-height:1.5;
+}
+
+.notes-area:focus{
+outline:2px solid var(--blue);
+}
+
+/* PRINT CHECKLIST */
+
+#printArea{
+display:none;
+}
+
+@media print{
+body.print-checklist{
+background:white!important;
+color:black!important;
+padding:0!important;
+}
+
+body.print-checklist .wrap > *{
+display:none!important;
+}
+
+body.print-checklist #printArea{
+display:block!important;
+}
+
+#printArea{
+color:black;
+background:white;
+padding:20px;
+font-family:Arial,sans-serif;
+}
+
+#printArea h1{
+font-size:22px;
+margin-bottom:5px;
+}
+
+#printArea h2{
+font-size:16px;
+margin:20px 0 8px;
+}
+
+#printArea .print-category{
+font-weight:bold;
+font-size:15px;
+margin-top:17px;
+border-bottom:1px solid #999;
+padding-bottom:5px;
+}
+
+#printArea .print-item{
+font-size:13px;
+padding:5px 0;
+line-height:1.5;
+}
+
+#printArea .print-notes{
+white-space:pre-wrap;
+font-size:13px;
+line-height:1.6;
+border:1px solid #aaa;
+padding:12px;
+margin-top:8px;
+}
+
+#printArea .print-empty{
+font-size:13px;
+color:#555;
+}
+}
+
+@media(max-width:650px){
+body{padding:12px}
+.grid{grid-template-columns:1fr}
+.card{padding:15px}
+h1{font-size:23px}
+.hero-top{align-items:center}
+.home-btn{padding:8px 10px;font-size:12px}
+}
+
+@media(max-width:420px){
+.hero-top{align-items:flex-start}
+.hero-top h1{font-size:21px}
+}
+
+@media print{
+body{background:white;color:black;padding:0}
+.card,.program,.result{background:white;color:black;border:1px solid #ccc}
+.muted,.item small{color:#555}
+.tabs,button,.hero-top .home-btn,.hero{display:none!important}
+.tab-content{display:block!important}
+.note{background:#f5f5f5!important;color:black!important}
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
+<div class="card hero">
+<div class="hero-top">
+<h1>Tax Preparation Guide</h1>
+<a href="index.html" class="home-btn">← Home</a>
+</div>
+<p>
+Find out which tax situations and documents can be handled by
+IRS Volunteer Income Tax Assistance (VITA) and AARP Foundation
+Tax-Aide, and when you may need a professional tax preparer.
+</p>
+<p class="muted">Tax Year 2026 · Filing Season 2027 · United States</p>
+</div>
+
+<div class="tabs">
+<button class="active" data-tab="compare">Program Comparison & Scope</button>
+<button data-tab="check">My Tax Situation</button>
+<button data-tab="docs">Document Checklist</button>
+</div>
+
+<!-- ==========================================
+PROGRAM COMPARISON AND TAX PREPARATION SCOPE
+========================================== -->
+
+<div id="compare" class="tab-content active">
+
+<div class="card">
+<h2>Which program should I use?</h2>
+
+<div class="grid">
+
+<div class="program">
+<span class="tag blue">IRS PROGRAM</span>
+<h3 style="margin-top:12px">VITA</h3>
+<p class="muted">Volunteer Income Tax Assistance</p>
+<ul>
+<li>Generally intended for low-to-moderate income taxpayers.</li>
+<li>Also serves people with disabilities.</li>
+<li>Also serves taxpayers with limited English proficiency.</li>
+<li>IRS-certified volunteer tax preparers.</li>
+<li>Free federal and often state tax preparation.</li>
+</ul>
+<a href="https://www.irs.gov/individuals/free-tax-return-preparation-for-qualifying-taxpayers" target="_blank">IRS VITA information →</a>
+</div>
+
+<div class="program">
+<span class="tag good">AARP FOUNDATION</span>
+<h3 style="margin-top:12px">AARP Tax-Aide</h3>
+<p class="muted">AARP Foundation Tax-Aide</p>
+<ul>
+<li>Free tax preparation for qualifying taxpayers.</li>
+<li>Special focus on people age 50+ with low-to-moderate income.</li>
+<li>You do not need to be an AARP member.</li>
+<li>IRS-certified volunteer tax preparers.</li>
+<li>Returns receive a separate quality review.</li>
+</ul>
+<a href="https://taxaide.aarpfoundation.org/" target="_blank">AARP Tax-Aide information →</a>
+</div>
+
+</div>
+
+<div class="note">
+<strong>Important:</strong> Neither program guarantees that every
+location can prepare every type of return. Individual locations
+have different certifications, restrictions and capabilities.
+Always confirm that the location can prepare your entire return.
+</div>
+</div>
+
+<div class="card">
+<h2>Quick Comparison</h2>
+<div style="overflow-x:auto">
+<table class="comparison-table">
+<thead>
+<tr>
+<th>Feature</th>
+<th>Form(s)</th>
+<th>VITA</th>
+<th>AARP</th>
+</tr>
+</thead>
+<tbody id="comparisonTable"></tbody>
+</table>
+</div>
+<p class="muted" style="margin-top:12px">
+Forms listed are common examples. Additional forms or schedules may
+be required depending on the specific tax situation.
+Availability can vary by site, volunteer certification, and tax year.
+</p>
+</div>
+
+<div class="card">
+<h2>What Tax Situations Can They Handle?</h2>
+<p class="muted">
+General guidelines. Actual availability depends on the program,
+location, tax year and volunteer certification.
+</p>
+<div id="scopeContent"></div>
+</div>
+
+<!-- SPECIFIC FORM RESTRICTIONS -->
+
+<div class="card">
+<h2>Specific Form Restrictions</h2>
+
+<p class="muted">
+Certain forms are accepted only when specific conditions are met.
+These restrictions can determine whether a VITA or AARP Tax-Aide
+location can prepare the entire return.
+</p>
+
+<div class="note danger">
+<strong>Important: One issue may disqualify the entire return.</strong>
+Having even one tax situation or form that is outside the program's
+scope may prevent the VITA or AARP Tax-Aide location from preparing
+your complete tax return. The site generally cannot simply skip that
+part of the return. You may need to use a professional tax preparer
+for the entire return.
+</div>
+
+<div class="result">
+<h3>Form 1099-C — Cancellation of Debt</h3>
+<span class="tag warn">Strict limitations</span>
+
+<ul style="line-height:1.8;font-size:13px;padding-left:20px">
+<li>Generally limited to cancellation of nonbusiness personal credit card debt.</li>
+<li>The taxpayer must have been <strong>solvent immediately before the cancellation</strong> of the debt.</li>
+<li>The taxpayer cannot have been in bankruptcy when the debt was canceled.</li>
+<li>Insolvency-related exclusions and other complicated cancellation-of-debt situations are outside the regular volunteer scope.</li>
+<li>Business debt and most other types of canceled debt generally require referral to a professional.</li>
+</ul>
+
+<p class="muted">
+A taxpayer is insolvent when total liabilities exceed the fair market
+value of total assets immediately before the debt cancellation.
+The insolvency calculation can be complicated and is generally outside
+the regular volunteer scope.
+</p>
+</div>
+
+<div class="result">
+<h3>Limited Self-Employment — Schedule C</h3>
+<span class="tag warn">Strict limitations</span>
+
+<ul style="line-height:1.8;font-size:13px;padding-left:20px">
+<li>The business must have <strong>no net loss</strong>.</li>
+<li>Business vehicle expenses must use the <strong>standard mileage rate</strong>.</li>
+<li>Actual vehicle expenses cannot be used in place of the standard mileage rate.</li>
+<li>Business depreciation, employees, inventory, and other complicated business situations may be outside the program's scope.</li>
+<li>The return must meet the applicable income, expense, and certification requirements.</li>
+</ul>
+</div>
+
+<div class="result">
+<h3>Form 1099-R — Retirement Distributions</h3>
+<span class="tag warn">Certain distribution codes are out of scope</span>
+
+<p style="font-size:13px;line-height:1.6">
+The distribution code in Box 7 must be reviewed using the current
+IRS Publication 4012. Certain distribution codes are outside the
+volunteer program's scope.
+</p>
+
+<strong style="font-size:13px">Generally out-of-scope codes include:</strong>
+
+<ul style="line-height:1.8;font-size:13px;padding-left:20px">
+<li><strong>Code 5:</strong> Prohibited transaction.</li>
+<li><strong>Code 9:</strong> Cost of current life insurance protection.</li>
+<li><strong>Code A:</strong> May be eligible for the 10-year tax option.</li>
+<li><strong>Code E:</strong> Distributions under Employee Plans Compliance Resolution System.</li>
+<li><strong>Code J:</strong> Early Roth IRA distribution.</li>
+<li><strong>Code K:</strong> Distribution of traditional IRA assets without readily available fair market value.</li>
+<li><strong>Code N:</strong> Recharacterized IRA contribution.</li>
+<li><strong>Code P:</strong> Excess contributions taxable in a prior year.</li>
+<li><strong>Code R:</strong> Recharacterized IRA contribution from a prior year.</li>
+<li><strong>Code T:</strong> Roth IRA distribution, exception applies.</li>
+<li><strong>Code U:</strong> ESOP dividend distribution.</li>
+</ul>
+
+<p style="font-size:13px;line-height:1.6">
+Additional restrictions apply to Codes 2 and 7 when the IRA/SEP/SIMPLE
+box is checked and the taxpayer has nondeductible contributions.
+Always consult the current Publication 4012 rather than relying
+on the distribution code alone.
+</p>
+</div>
+
+<div class="result">
+<h3>Form 1098-T — Tuition Statement</h3>
+<span class="tag warn">Prior-year adjustments restricted</span>
+
+<ul style="line-height:1.8;font-size:13px;padding-left:20px">
+<li>Generally accepted when the form does not report prior-year adjustments.</li>
+<li><strong>Box 4:</strong> Adjustments to scholarships or grants reported for a prior year are out of scope.</li>
+<li><strong>Box 6:</strong> Adjustments to scholarships or grants reported for a prior year are out of scope.</li>
+<li>Returns requiring the calculation or handling of these prior-year adjustments should be referred to a qualified preparer.</li>
+</ul>
+</div>
+
+<div class="note warning">
+<strong>Remember:</strong> These are scope limitations, not simply
+additional paperwork requirements. If a return includes an
+out-of-scope issue, the volunteer site may be unable to prepare
+the complete return.
+</div>
+
+<p class="muted">
+Reference:
+<a href="https://www.irs.gov/pub/irs-pdf/p4012.pdf" target="_blank">
+IRS Publication 4012 — Volunteer Resource Guide
+</a>.
+See the current tax-year version for the complete rules and updates.
+</p>
+</div>
+
+<!-- DETAILED OOS REFERENCE -->
+
+<div class="card">
+<h2>Detailed Out-of-Scope (OOS) Reference</h2>
+
+<p class="muted">
+The following are common examples of situations that may be outside
+the preparation scope of VITA and AARP Tax-Aide. Some topics may be
+accepted in limited circumstances by appropriately certified sites.
+The current-year program guidance controls.
+</p>
+
+<div class="note danger">
+<strong>Whole-return consideration:</strong> A return can be outside
+the volunteer program's scope because of just one transaction,
+deduction, form, or tax calculation. The volunteer generally cannot
+prepare only the simple portions and leave the out-of-scope issue
+for the taxpayer to handle separately.
+</div>
+
+<div class="result">
+<h3>1. Rental Income and Expenses — Schedule E</h3>
+<span class="tag bad">Generally out of scope</span>
+
+<p><strong>What it involves</strong></p>
+<p>
+Rental income is generally reported on Schedule E. The return may
+require reporting rent received, rental expenses, depreciation,
+property improvements, passive activity rules, and other calculations.
+</p>
+
+<p><strong>Examples that may trigger referral</strong></p>
+<ul style="font-size:13px;line-height:1.8;padding-left:20px">
+<li>Income from renting a house, condominium, apartment, or other property.</li>
+<li>Rental expenses such as repairs, insurance, property taxes, and management fees.</li>
+<li>Depreciation of rental property and improvements.</li>
+<li>Passive activity loss limitations and suspended losses.</li>
+<li>Rental property sold during the tax year.</li>
+<li>Short-term rental activity or rental activity involving personal use of the property.</li>
+</ul>
+
+<p><strong>Why it may be out of scope</strong></p>
+<p>
+Rental reporting can involve depreciation schedules, basis calculations,
+passive activity limitations, and recapture of previously claimed
+depreciation. These calculations require additional expertise and
+are generally beyond routine volunteer preparation.
+</p>
+
+<p><strong>Whole-return implication</strong></p>
+<p>
+If the rental activity is outside the site's scope, the site may be
+unable to prepare the taxpayer's entire return, even if the taxpayer
+also has straightforward W-2 income.
+</p>
+</div>
+
+<div class="result">
+<h3>2. Business Income and Expenses — Schedule C</h3>
+<span class="tag warn">Limited cases may be accepted</span>
+
+<p><strong>What it involves</strong></p>
+<p>
+Schedule C reports income and expenses from a sole proprietorship
+or other qualifying self-employment activity. Some programs allow
+only relatively simple business returns that meet specific limits.
+</p>
+
+<p><strong>Examples that may trigger referral</strong></p>
+<ul style="font-size:13px;line-height:1.8;padding-left:20px">
+<li>A business that reports a net loss.</li>
+<li>Business employees, payroll, or contractor-related complications.</li>
+<li>Inventory, cost of goods sold, or complex accounting.</li>
+<li>Business depreciation or sale of business assets.</li>
+<li>Actual vehicle expenses instead of the permitted standard mileage method.</li>
+<li>Home-office deductions.</li>
+<li>Complex business expenses, business credits, or accounting adjustments.</li>
+<li>Multiple businesses or complicated business records.</li>
+</ul>
+
+<p><strong>Why it may be out of scope</strong></p>
+<p>
+Business returns can require depreciation, inventory accounting,
+asset basis calculations, business-use allocations, and additional
+tax forms. Volunteer programs may accept only a limited type of
+Schedule C prepared by volunteers with the appropriate certification.
+</p>
+
+<p><strong>Whole-return implication</strong></p>
+<p>
+A business issue that exceeds the site's permitted Schedule C scope
+may prevent preparation of the entire return.
+</p>
+</div>
+
+<div class="result">
+<h3>3. Partnerships and S Corporations — Schedule K-1</h3>
+<span class="tag warn">Limited cases may be accepted</span>
+
+<p><strong>What it involves</strong></p>
+<p>
+Partnerships and S corporations issue Schedule K-1 forms to report
+a taxpayer's share of income, deductions, credits, and other tax items.
+</p>
+
+<p><strong>Examples that may trigger referral</strong></p>
+<ul style="font-size:13px;line-height:1.8;padding-left:20px">
+<li>Complex partnership or S corporation K-1 entries.</li>
+<li>Outside basis calculations or stock and debt basis calculations.</li>
+<li>Suspended passive activity losses.</li>
+<li>Partnership distributions and liability changes.</li>
+<li>Sale or disposition of a partnership or S corporation interest.</li>
+<li>Multiple K-1s or K-1s requiring complex adjustments.</li>
+</ul>
+
+<p><strong>Why it may be out of scope</strong></p>
+<p>
+K-1 reporting may require basis calculations, passive activity
+limitations, at-risk rules, and other specialized tax treatment.
+Some simple K-1 situations may be accepted under specific program
+rules, but complex K-1s generally require referral.
+</p>
+
+<p><strong>Whole-return implication</strong></p>
+<p>
+A K-1 that cannot be handled within the site's scope may prevent
+the site from preparing the complete return.
+</p>
+</div>
+
+<div class="result">
+<h3>4. Complex Investments and Capital Transactions</h3>
+<span class="tag warn">Simple transactions may be accepted</span>
+
+<p><strong>What it involves</strong></p>
+<p>
+Investment income may include interest, dividends, stock sales,
+mutual fund distributions, and other capital transactions.
+Some straightforward investment sales are commonly supported.
+</p>
+
+<p><strong>Examples that may trigger referral</strong></p>
+<ul style="font-size:13px;line-height:1.8;padding-left:20px">
+<li>Stock options and employee stock compensation requiring complex basis calculations.</li>
+<li>Futures, commodities, and options transactions.</li>
+<li>Short sales and complicated investment positions.</li>
+<li>Complex wash sale adjustments.</li>
+<li>Investment sales with missing or uncertain cost basis.</li>
+<li>Complex capital gain and loss carryovers.</li>
+<li>Transactions involving specialized investment tax treatment.</li>
+</ul>
+
+<p><strong>Why it may be out of scope</strong></p>
+<p>
+These transactions may require specialized basis calculations,
+adjustments, and tax treatment beyond ordinary stock sales.
+A simple Form 1099-B does not necessarily mean every transaction
+on the statement is within scope.
+</p>
+
+<p><strong>Whole-return implication</strong></p>
+<p>
+If an investment transaction is outside the site's scope, the
+entire return may need to be referred to a professional.
+</p>
+</div>
+
+<div class="result">
+<h3>5. Cryptocurrency and Digital Assets</h3>
+<span class="tag bad">Generally out of scope when taxable transactions occur</span>
+
+<p><strong>What it involves</strong></p>
+<p>
+Digital asset activity can include cryptocurrency sales, exchanges,
+payments, mining, staking, rewards, and other transactions.
+</p>
+
+<p><strong>Examples that may trigger referral</strong></p>
+<ul style="font-size:13px;line-height:1.8;padding-left:20px">
+<li>Selling cryptocurrency for cash.</li>
+<li>Exchanging one cryptocurrency for another.</li>
+<li>Using cryptocurrency to purchase goods or services.</li>
+<li>Mining or staking rewards.</li>
+<li>Hard forks and airdrops.</li>
+<li>DeFi transactions and complicated digital asset activity.</li>
+<li>Missing or incomplete transaction histories and cost basis records.</li>
+</ul>
+
+<p><strong>Why it may be out of scope</strong></p>
+<p>
+Digital asset transactions can require tracking acquisition dates,
+cost basis, fair market value, and the tax treatment of different
+types of transactions. Complex activity may require specialized
+reporting and reconciliation.
+</p>
+
+<p><strong>Whole-return implication</strong></p>
+<p>
+A taxable digital asset transaction that is outside the site's
+scope may prevent preparation of the entire return.
+</p>
+</div>
+
+<div class="result">
+<h3>6. Foreign Income and Financial Assets</h3>
+<span class="tag bad">Generally out of scope when complex reporting is required</span>
+
+<p><strong>What it involves</strong></p>
+<p>
+Foreign tax matters can include foreign employment income, foreign
+investments, foreign bank accounts, foreign tax credits, and
+international information-reporting requirements.
+</p>
+
+<p><strong>Examples that may trigger referral</strong></p>
+<ul style="font-size:13px;line-height:1.8;padding-left:20px">
+<li>Foreign bank or financial accounts requiring FBAR reporting.</li>
+<li>Foreign financial assets requiring Form 8938.</li>
+<li>Foreign income requiring specialized reporting.</li>
+<li>Foreign tax credit calculations involving complex income.</li>
+<li>Foreign pensions and retirement accounts.</li>
+<li>Foreign business ownership or investments.</li>
+<li>International tax treaty issues.</li>
+</ul>
+
+<p><strong>Why it may be out of scope</strong></p>
+<p>
+International tax reporting can involve additional forms, foreign
+currency conversions, treaty provisions, and reporting requirements
+that exceed ordinary volunteer preparation.
+</p>
+
+<p><strong>Whole-return implication</strong></p>
+<p>
+A required international tax form or calculation outside the site's
+scope may prevent the site from preparing the entire return.
+</p>
+</div>
+
+<div class="result">
+<h3>7. Additional Taxes and Specialized Calculations</h3>
+<span class="tag bad">Generally requires referral</span>
+
+<p><strong>What it involves</strong></p>
+<p>
+Certain tax situations require additional calculations beyond
+ordinary income tax and common credits.
+</p>
+
+<p><strong>Examples that may trigger referral</strong></p>
+<ul style="font-size:13px;line-height:1.8;padding-left:20px">
+<li>Alternative Minimum Tax (AMT).</li>
+<li>Net Investment Income Tax (NIIT).</li>
+<li>Additional Medicare Tax.</li>
+<li>Kiddie Tax and specialized dependent investment income calculations.</li>
+<li>Complex household employment taxes.</li>
+<li>Specialized excise taxes and other additional tax calculations.</li>
+</ul>
+
+<p><strong>Why it may be out of scope</strong></p>
+<p>
+These taxes can require additional forms, income thresholds,
+specialized calculations, and tax treatment that may not be
+covered by the site's volunteer certifications.
+</p>
+
+<p><strong>Whole-return implication</strong></p>
+<p>
+If the additional tax calculation is outside the site's scope,
+the complete return may require professional preparation.
+</p>
+</div>
+
+<div class="result">
+<h3>8. Retirement Contributions and Distributions</h3>
+<span class="tag warn">Certain situations are restricted</span>
+
+<p><strong>What it involves</strong></p>
+<p>
+Retirement reporting can include IRA contributions, rollovers,
+distributions, Roth conversions, and nondeductible contribution basis.
+</p>
+
+<p><strong>Examples that may trigger referral</strong></p>
+<ul style="font-size:13px;line-height:1.8;padding-left:20px">
+<li>Excess IRA contributions and corrective distributions.</li>
+<li>Complicated IRA rollovers or indirect rollovers.</li>
+<li>Nondeductible IRA basis issues requiring complex Form 8606 calculations.</li>
+<li>Roth conversions involving multiple accounts or complicated basis.</li>
+<li>Retirement distribution codes identified as out of scope in the current Publication 4012.</li>
+<li>Distributions involving prohibited transactions or specialized tax treatment.</li>
+</ul>
+
+<p><strong>Why it may be out of scope</strong></p>
+<p>
+Retirement transactions can require historical contribution records,
+basis tracking, rollover timing rules, and specialized distribution
+treatment. A Form 1099-R may be acceptable in one situation and
+out of scope in another.
+</p>
+
+<p><strong>Whole-return implication</strong></p>
+<p>
+A restricted retirement transaction may prevent the site from
+preparing the entire return.
+</p>
+</div>
+
+<div class="result">
+<h3>9. Farm Income and Expenses — Schedule F</h3>
+<span class="tag bad">Generally out of scope</span>
+
+<p><strong>What it involves</strong></p>
+<p>
+Farm income and expenses may include agricultural sales, livestock,
+equipment, supplies, depreciation, and other farm-related deductions.
+</p>
+
+<p><strong>Examples that may trigger referral</strong></p>
+<ul style="font-size:13px;line-height:1.8;padding-left:20px">
+<li>Farm income and operating expenses.</li>
+<li>Livestock purchases and sales.</li>
+<li>Farm equipment depreciation.</li>
+<li>Crop insurance proceeds and government payments.</li>
+<li>Farm asset sales and basis calculations.</li>
+<li>Complex agricultural deductions and accounting.</li>
+</ul>
+
+<p><strong>Why it may be out of scope</strong></p>
+<p>
+Farm returns can require specialized accounting, depreciation,
+inventory, and other agricultural tax rules.
+</p>
+
+<p><strong>Whole-return implication</strong></p>
+<p>
+A Schedule F activity outside the site's scope may require
+professional preparation of the entire return.
+</p>
+</div>
+
+<div class="result">
+<h3>10. Estates and Trusts</h3>
+<span class="tag bad">Generally out of scope</span>
+
+<p><strong>What it involves</strong></p>
+<p>
+Estates and trusts may have their own income tax filing obligations.
+Beneficiaries may also receive income and tax information through
+Schedule K-1.
+</p>
+
+<p><strong>Examples that may trigger referral</strong></p>
+<ul style="font-size:13px;line-height:1.8;padding-left:20px">
+<li>Estate or trust income reported on Form 1041.</li>
+<li>Distributions from estates and trusts.</li>
+<li>Beneficiary Schedule K-1 reporting.</li>
+<li>Complex inherited investment and property transactions.</li>
+<li>Estate-related basis adjustments.</li>
+</ul>
+
+<p><strong>Why it may be out of scope</strong></p>
+<p>
+Estate and trust taxation involves specialized filing rules,
+income allocation, basis calculations, and beneficiary reporting.
+</p>
+
+<p><strong>Whole-return implication</strong></p>
+<p>
+A beneficiary's individual return may also be affected by an
+out-of-scope K-1 or other estate-related tax issue.
+</p>
+</div>
+
+<div class="result">
+<h3>11. Casualty and Disaster Losses</h3>
+<span class="tag warn">Special restrictions apply</span>
+
+<p><strong>What it involves</strong></p>
+<p>
+Casualty and disaster losses may involve damage or destruction
+of personal or business property and can require specialized
+calculations.
+</p>
+
+<p><strong>Examples that may trigger referral</strong></p>
+<ul style="font-size:13px;line-height:1.8;padding-left:20px">
+<li>Property damaged or destroyed by a federally declared disaster.</li>
+<li>Loss calculations involving insurance reimbursements.</li>
+<li>Casualty loss deductions requiring Form 4684.</li>
+<li>Business or income-producing property losses.</li>
+<li>Complex basis and fair market value calculations.</li>
+</ul>
+
+<p><strong>Why it may be out of scope</strong></p>
+<p>
+These claims can involve specialized valuation, insurance,
+basis, and disaster-related tax rules. Confirm whether the
+current program guidance permits the specific situation.
+</p>
+
+<p><strong>Whole-return implication</strong></p>
+<p>
+A casualty or disaster loss outside the site's scope may prevent
+preparation of the complete return.
+</p>
+</div>
+
+<div class="note warning">
+<strong>Important distinction:</strong> These examples are not a
+universal list of automatic exclusions for every site. Some simple
+situations may be permitted under specific IRS or AARP guidelines.
+Always check the current tax-year scope chart and the site's
+volunteer certification before deciding that a return is eligible.
+</div>
+</div>
+
+<div class="card">
+<h2>Situations That May Require a Professional</h2>
+<ul style="line-height:1.9;font-size:14px;padding-left:20px">
+<li>Rental property income and expenses.</li>
+<li>Complex business returns, employees and depreciation.</li>
+<li>Business use of a home.</li>
+<li>Complex partnership or S corporation K-1s.</li>
+<li>Futures, options and complicated investment transactions.</li>
+<li>Cryptocurrency and other digital asset transactions.</li>
+<li>Foreign financial asset reporting requirements.</li>
+<li>Alternative Minimum Tax (AMT).</li>
+<li>Net Investment Income Tax (NIIT).</li>
+<li>Additional Medicare Tax.</li>
+<li>Farm income and expenses.</li>
+<li>Complex estate and trust tax returns.</li>
+<li>Complicated retirement contribution or distribution issues.</li>
+<li>Casualty and disaster loss calculations.</li>
+</ul>
+<div class="note warning">
+One complicated tax issue can put an otherwise simple return
+outside a volunteer program's scope.
+</div>
+</div>
+
+<div class="card">
+<h2>Official Resources</h2>
+<p><a href="https://www.irs.gov/individuals/free-tax-return-preparation-for-qualifying-taxpayers" target="_blank">IRS VITA information →</a></p>
+<p><a href="https://www.irs.gov/pub/irs-pdf/p4012.pdf" target="_blank">IRS Publication 4012 – Volunteer Resource Guide →</a></p>
+<p><a href="https://taxaide.aarpfoundation.org/types-of-tax-returns-tax-aide-can-prepare" target="_blank">AARP Tax-Aide – Types of returns they can prepare →</a></p>
+<p><a href="https://www.irs.gov/individuals/what-to-bring-to-your-vita-or-tce-appointment" target="_blank">What to bring to your appointment →</a></p>
+<p><a href="https://irs.treasury.gov/rpo/rpo.jsf" target="_blank">IRS Directory of Federal Tax Return Preparers →</a></p>
+</div>
+
+</div>
+
+<!-- ==========================================
+MY TAX SITUATION
+========================================== -->
+
+<div id="check" class="tab-content">
+
+<div class="card">
+<h2>Check My Tax Situation</h2>
+<p class="muted">
+Select all situations that apply to your tax return.
+The tool will identify which program is the best place to start.
+</p>
+
+<div class="note">
+This is a preliminary screening tool, not an official eligibility
+determination. A program must review your complete tax return.
+</div>
+
+<div id="situations"></div>
+
+<div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:18px">
+<button class="primary" type="button" id="checkResults">Check My Results</button>
+<button class="secondary" type="button" id="clearSituations">Clear Selections</button>
+</div>
+</div>
+
+<div id="results" class="card hidden">
+<h2>My Preparation Results</h2>
+<div id="resultSummary"></div>
+</div>
+
+</div>
+
+<!-- ==========================================
+DOCUMENT CHECKLIST
+========================================== -->
+
+<div id="docs" class="tab-content">
+
+<div class="card">
+<h2>Tax Document Checklist</h2>
+<p class="muted">
+Check off the documents you have collected. Not every taxpayer
+needs every document.
+</p>
+
+<strong id="docCount">0 of 0 collected</strong>
+<div class="progress"><div id="docBar"></div></div>
+
+<input class="search" id="docSearch" placeholder="Search documents...">
+
+<div id="documents"></div>
+
+<div class="category">Additional Notes</div>
+
+<p class="muted">
+Add any reminders, questions, missing documents, or other
+information you want to bring to your tax preparation appointment.
+Notes will only appear on the printed checklist when something
+has been entered.
+</p>
+
+<textarea
+id="checklistNotes"
+class="notes-area"
+placeholder="Enter notes here..."
+></textarea>
+
+<div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:18px">
+<button class="secondary" type="button" id="resetDocs">Reset Checklist</button>
+<button class="primary" type="button" id="printDocs">Print Checklist</button>
+</div>
+</div>
+
+</div>
+
+<!-- PRINT-ONLY CHECKLIST CONTENT -->
+
+<div id="printArea"></div>
+
+<footer>
+VITA & AARP Tax Preparation Guide<br>
+Tax Year 2026 · Filing Season 2027<br>
+Confirm current program requirements before scheduling.
+</footer>
+
+</div>
+
+<script>
+
+// ============================================
+// NAVIGATION
+// ============================================
+
+document.querySelectorAll("[data-tab]").forEach(button=>{
+button.addEventListener("click",()=>{
+document.querySelectorAll(".tab-content").forEach(x=>x.classList.remove("active"));
+document.querySelectorAll("[data-tab]").forEach(x=>x.classList.remove("active"));
+
+document.getElementById(button.dataset.tab).classList.add("active");
+button.classList.add("active");
+
+window.scrollTo({top:0,behavior:"smooth"});
+});
+});
+
+// ============================================
+// COMPARISON
+// ============================================
+
+const comparison = [
+{
+category:"General Program Information",
+rows:[
+["Free tax preparation","—","Yes","Yes"],
+["IRS-certified volunteers","—","Yes","Yes"]
+]
+},
+{
+category:"Income",
+rows:[
+["Wage income","Form W-2","Generally yes","Generally yes"],
+["IHSS income","Form W-2","Generally yes","Generally yes"],
+["Interest and dividends","Forms 1099-INT, 1099-DIV","Generally yes","Generally yes"],
+["Social Security income","Form SSA-1099","Generally yes","Generally yes"],
+["Prior-year Social Security benefits","Form SSA-1099","Generally yes","Generally yes"],
+["Retirement distributions","Form 1099-R","With some restrictions","With some restrictions"],
+["Cancellation of debt","Form 1099-C","Strict restrictions","Strict restrictions"],
+["Simple stock sales","Form 1099-B, Schedule D","With restrictions","With restrictions"],
+["Limited self-employment","Forms 1099-NEC, 1099-MISC; Schedules C and SE","With restrictions","With restrictions"]
+]
+},
+{
+category:"Deductions and Credits",
+rows:[
+["Education credits","Form 1098-T","Generally yes","Generally yes"],
+["Child and dependent credits","Forms 2441, 8812; Schedule 3","Generally yes","Generally yes"],
+["Healthcare Marketplace insurance","Forms 1095-A, 8962","With restrictions","With restrictions"],
+["Itemized deductions","Schedule A","Yes","Yes"],
+["Above-the-line deductions","Schedule 1-A","With restrictions","With restrictions"]
+]
+},
+{
+category:"Other Tax Situations",
+rows:[
+["Married filing separately","Form 1040; Form 8958 if applicable","With restrictions","With restrictions"],
+["Rental property","Schedule E","No","No"],
+["Cryptocurrency sales","Form 8949, Schedule D","No","No"],
+["Stock options","Forms W-2, 1099-B; Form 8949","No","No"],
+["Prior-year returns","Prior-year Form 1040 and supporting forms","Site dependent","Site dependent"]
+]
+}
+];
+
+document.getElementById("comparisonTable").innerHTML=
+comparison.map(section=>`
+<tr class="section-header">
+<td colspan="4">${section.category}</td>
+</tr>
+${section.rows.map(row=>`
+<tr>
+<td>${row[0]}</td>
+<td>${row[1]}</td>
+<td>${row[2]}</td>
+<td>${row[3]}</td>
+</tr>
+`).join("")}
+`).join("");
+
+// ============================================
+// TAX PREPARATION SCOPE
+// ============================================
+
+const scopeGroups=[
+
+{
+title:"Generally Supported by Both Programs",
+status:"good",
+items:[
+"Regular W-2 employment income.",
+"Bank interest and ordinary dividends.",
+"Social Security benefits.",
+"Unemployment income.",
+"Ordinary pension and retirement distributions.",
+"Common filing statuses and dependent claims.",
+"Earned Income Tax Credit.",
+"Child Tax Credit and other dependent credits.",
+"Education credits.",
+"Child and Dependent Care Credit.",
+"Retirement Savings Contributions Credit.",
+"Many common adjustments and deductions."
+]
+},
+
+{
+title:"Supported with Restrictions or Additional Certification",
+status:"warn",
+items:[
+"Stock sales and capital gains.",
+"Self-employment and contractor income.",
+"Certain 1099-MISC and 1099-NEC income.",
+"Limited Schedule K-1 income.",
+"Health Savings Accounts.",
+"Marketplace health insurance and Form 1095-A.",
+"Itemized deductions.",
+"Qualified Business Income deduction.",
+"IRA contributions and distributions.",
+"Prior-year returns and amended returns.",
+"Qualified tips deduction.",
+"Qualified overtime deduction.",
+"Enhanced senior deduction.",
+"Qualified vehicle loan interest deduction."
+]
+},
+
+{
+title:"Generally Outside Volunteer Preparation Scope",
+status:"bad",
+items:[
+"Rental property income and expenses.",
+"Complex business income and expenses.",
+"Businesses with employees.",
+"Business depreciation and business use of home.",
+"Farm income and expenses.",
+"Complicated investment transactions.",
+"Options and futures.",
+"Sale or proceeds of cryptocurrency and digital asset transactions.",
+"Complex Schedule K-1s.",
+"Foreign financial asset reporting.",
+"Alternative Minimum Tax.",
+"Additional Medicare Tax.",
+"Net Investment Income Tax.",
+"Kiddie Tax.",
+"Certain excess IRA contribution issues.",
+"Complex estate and trust tax matters."
+]
+}
+
+];
+
+document.getElementById("scopeContent").innerHTML=
+scopeGroups.map(group=>`
+<div class="result">
+<h3>
+${group.title}
+<span class="tag ${group.status}">
+${group.status==="good"?"Generally in scope":group.status==="warn"?"Restrictions":"Out of scope"}
+</span>
+</h3>
+<ul style="line-height:1.85;font-size:13px;padding-left:20px">
+${group.items.map(item=>`<li>${item}</li>`).join("")}
+</ul>
+</div>
+`).join("");
+
+// ============================================
+// TAX SITUATION DATA
+// ============================================
+
+const situations=[
+
+{
+category:"Employment and Income",
+items:[
+["W-2 wages and employment income","both","Generally supported by both programs."],
+["Bank interest (1099-INT)","both","Generally supported."],
+["Dividends (1099-DIV)","both","Generally supported."],
+["Unemployment compensation (1099-G)","both","Generally supported."],
+["Social Security benefits (SSA-1099)","both","Generally supported."],
+["Pensions and retirement distributions (1099-R)","both","Generally supported; complex issues may require review."],
+["Gambling winnings (W-2G)","limited","Generally supported with restrictions."],
+["Qualified tips deduction","limited","Confirm current-year certification and program scope."],
+["Qualified overtime deduction","limited","Confirm current-year certification and program scope."],
+["Simple Schedule K-1","limited","Certain limited K-1 situations may be accepted."]
+]
+},
+
+{
+category:"Investments and Assets",
+items:[
+["Ordinary stock and mutual fund sales (1099-B)","limited","Simple capital gains and losses may be supported."],
+["Cryptocurrency sales or trades","pro","Generally outside volunteer preparation scope."],
+["Stock options, futures and complex investments","pro","Generally outside both programs."],
+["Foreign financial accounts and reporting","pro","Generally outside both programs."],
+["Foreign income and complex international tax issues","pro","Specialized expertise may be necessary."]
+]
+},
+
+{
+category:"Self-Employment and Business",
+items:[
+["Simple self-employment income","limited","May be supported with restrictions and certification."],
+["1099-NEC contractor income","limited","May be supported in limited circumstances."],
+["Basic business expenses","limited","Depends on complexity and certification."],
+["Business operating at a loss","pro","Generally outside volunteer scope."],
+["Business with employees or payroll","pro","Generally outside both programs."],
+["Business depreciation","pro","Generally outside both programs."],
+["Business use of a home","pro","Generally outside both programs."],
+["Rental property income","pro","Generally outside both programs."],
+["Farm income and expenses","pro","Generally outside both programs."]
+]
+},
+
+{
+category:"Retirement and Health",
+items:[
+["Traditional or Roth IRA contributions","both","Generally supported."],
+["IRA distributions","both","Generally supported when straightforward."],
+["Nondeductible IRA basis (Form 8606)","limited","Confirm site capabilities."],
+["Health Savings Account (HSA)","limited","Generally supported with appropriate certification."],
+["Simple retirement account rollover","limited","Complex rollovers may require professional review."],
+["Excess IRA contributions","pro","Generally outside volunteer scope."],
+["Additional Medicare Tax","pro","Generally outside volunteer scope."],
+["Net Investment Income Tax","pro","Generally outside volunteer scope."],
+["Marketplace insurance (1095-A)","limited","Supported with appropriate certification."]
+]
+},
+
+{
+category:"Credits and Deductions",
+items:[
+["Earned Income Tax Credit","both","Generally supported."],
+["Child Tax Credit","both","Generally supported."],
+["Credit for Other Dependents","both","Generally supported."],
+["Education credits (1098-T)","both","Generally supported."],
+["Child and Dependent Care Credit","both","Generally supported."],
+["Retirement Savings Contributions Credit","both","Generally supported."],
+["Charitable contributions","both","Generally supported within program limits."],
+["Medical and dental expenses","limited","Itemized deductions may be supported."],
+["Mortgage interest and property taxes","limited","Itemized deductions may be supported."],
+["Qualified Business Income deduction","limited","Restrictions and certification apply."],
+["Enhanced senior deduction","limited","Confirm current-year program scope."],
+["Vehicle loan interest deduction","limited","Confirm current-year program scope."],
+["Amended tax return","limited","Availability depends on location and complexity."]
+]
+},
+
+{
+category:"Other Tax Situations",
+items:[
+["Dependents and filing status","both","Generally supported."],
+["Multiple W-2 and 1099 forms","both","Generally supported when underlying income is in scope."],
+["Estimated tax payments","both","Generally supported."],
+["IRS notices and correspondence","limited","Certain basic assistance may be available; representation is not guaranteed."],
+["Unfiled prior-year tax returns","limited","Availability varies by program and location."],
+["Amended prior-year returns","limited","Availability depends on site and complexity."],
+["Kiddie Tax","pro","Generally outside volunteer scope."],
+["Casualty and disaster losses","pro","Confirm program limitations."],
+["Estate and trust tax matters","pro","Generally outside volunteer scope."]
+]
+}
+
+];
+
+// ============================================
+// RENDER TAX SITUATIONS
+// ============================================
+
+function renderSituations(){
+
+let html="";
+
+situations.forEach((group,index)=>{
+html+=`<div class="category">${group.category}</div>`;
+
+group.items.forEach((item,i)=>{
+const id="situation_"+index+"_"+i;
+
+html+=`
+<label class="item">
+<input type="checkbox"
+class="situation"
+id="${id}"
+data-status="${item[1]}">
+<span>
+<strong>${item[0]}</strong>
+<small>${item[2]}</small>
+</span>
+</label>`;
+});
+});
+
+document.getElementById("situations").innerHTML=html;
+}
+
+renderSituations();
+
+// ============================================
+// RESULTS FUNCTION
+// ============================================
+
+function runTaxCheck(){
+
+const selected=[
+...document.querySelectorAll(".situation:checked")
+];
+
+if(selected.length===0){
+alert("Please select at least one tax situation.");
+return;
+}
+
+const statuses=selected.map(x=>x.dataset.status);
+
+const hasPro=statuses.includes("pro");
+const hasLimited=statuses.includes("limited");
+
+let headline="";
+let recommendation="";
+let color="";
+
+if(hasPro){
+
+headline="Professional Tax Preparation May Be Necessary";
+recommendation=
+"At least one selected situation is generally outside the scope of VITA and AARP Tax-Aide. Consider a CPA, Enrolled Agent (EA), or another qualified tax professional. You may still use a volunteer program for general tax questions, but it may not be able to prepare your complete return.";
+color="bad";
+
+}else if(hasLimited){
+
+headline="Your Return Needs a Site-Specific Review";
+recommendation=
+"Some selected situations have restrictions or require additional certifications. Contact both programs and ask whether they can handle every tax form and tax issue on your return before scheduling.";
+color="warn";
+
+}else{
+
+headline="Your Return Appears Suitable for Volunteer Preparation";
+recommendation=
+"Based on your selections, your return generally consists of tax topics commonly handled by both programs. Confirm that your local site has the appropriate volunteer certification.";
+color="good";
+
+}
+
+let html=`
+<div class="result">
+<span class="tag ${color}">${headline}</span>
+<p>${recommendation}</p>
+</div>
+
+<div class="result">
+<h3>Selected Tax Situations (${selected.length})</h3>
+<ul style="line-height:1.9;font-size:13px;padding-left:20px">
+${selected.map(x=>`
+<li>${x.parentElement.querySelector("strong").textContent}</li>
+`).join("")}
+</ul>
+</div>
+`;
+
+if(hasPro){
+
+html+=`
+<div class="result">
+<h3>Recommended Next Step</h3>
+<p>Consider a qualified tax professional with experience in your specific tax issue.</p>
+<p><a href="https://irs.treasury.gov/rpo/rpo.jsf" target="_blank">IRS Directory of Federal Tax Return Preparers →</a></p>
+</div>
+`;
+
+}else{
+
+html+=`
+<div class="result">
+<h3>VITA</h3>
+<p>VITA may be an option. Confirm your income eligibility and whether the location can handle all selected tax situations.</p>
+<p><a href="https://www.irs.gov/individuals/free-tax-return-preparation-for-qualifying-taxpayers" target="_blank">VITA information →</a></p>
+</div>
+
+<div class="result">
+<h3>AARP Tax-Aide</h3>
+<p>AARP Tax-Aide may also be an option. Confirm the site's current scope and whether it can prepare your return.</p>
+<p><a href="https://taxaide.aarpfoundation.org/" target="_blank">AARP Tax-Aide information →</a></p>
+</div>
+`;
+
+}
+
+html+=`
+<div class="note warning">
+<strong>Important:</strong> This screening is not an official
+acceptance decision. The complete return must be reviewed by
+the actual preparation site. Having one out-of-scope issue may
+prevent the site from preparing the entire return.
+</div>
+`;
+
+document.getElementById("resultSummary").innerHTML=html;
+
+const resultBox=document.getElementById("results");
+resultBox.classList.remove("hidden");
+
+resultBox.scrollIntoView({behavior:"smooth",block:"start"});
+
+}
+
+document.getElementById("checkResults").addEventListener("click",runTaxCheck);
+
+document.getElementById("clearSituations").addEventListener("click",()=>{
+document.querySelectorAll(".situation").forEach(x=>x.checked=false);
+document.getElementById("results").classList.add("hidden");
+});
+
+// ============================================
+// DOCUMENT CHECKLIST
+// ============================================
+
+const documents=[
+
+{
+category:"Identification and Personal Information",
+items:[
+["Photo ID","Government-issued identification for taxpayer and spouse."],
+["Social Security numbers","Cards or official documentation for taxpayer, spouse and dependents."],
+["ITIN documentation","ITIN assignment letters, if applicable."],
+["Prior-year tax return","Copy of last year's federal and state tax returns."],
+["Dependent information","Names, dates of birth, Social Security numbers and residency information."]
+]
+},
+
+{
+category:"Employment and Income",
+items:[
+["W-2 forms","All employers and corrected W-2s."],
+["1099-NEC","Nonemployee compensation."],
+["1099-MISC","Miscellaneous income."],
+["1099-INT","Bank and other interest income."],
+["1099-DIV","Dividends and distributions."],
+["1099-B","Brokerage statements and investment sales."],
+["1099-G","Unemployment compensation and state tax refunds."],
+["SSA-1099","Social Security benefits."],
+["1099-R","IRA, pension and retirement distributions."],
+["W-2G","Gambling winnings."],
+["1099-K","Payment card and third-party network transactions."],
+["Other income records","Cash income, tips, awards and side income."]
+]
+},
+
+{
+category:"Investments and Retirement",
+items:[
+["Brokerage year-end statement","Annual account summary and realized gains and losses."],
+["Stock transaction details","Purchase dates, cost basis and sales information."],
+["IRA contribution records","Traditional and Roth IRA contributions."],
+["IRA rollover documentation","Distribution and rollover deposit statements."],
+["Form 5498","IRA contribution information, if available."],
+["Form 8606","Nondeductible IRA basis records, if applicable."],
+["Retirement account statements","401(k), 403(b), 457(b), pension and other accounts."]
+]
+},
+
+{
+category:"Health Insurance and Medical",
+items:[
+["Form 1095-A","Health Insurance Marketplace coverage statement."],
+["Form 1095-B","Health coverage information, if applicable."],
+["Form 1095-C","Employer-provided health insurance information."],
+["Form 1099-SA","HSA distributions."],
+["Form 5498-SA","HSA contribution information."],
+["HSA contribution records","Personal and employer HSA contributions."],
+["Medical expense receipts","Eligible out-of-pocket expenses if itemizing."]
+]
+},
+
+{
+category:"Education",
+items:[
+["Form 1098-T","Tuition statement from college or university."],
+["Student account statement","Tuition, fees, scholarships and grants."],
+["Form 1098-E","Student loan interest."],
+["Education receipts","Books, supplies and qualifying education expenses."]
+]
+},
+
+{
+category:"Home, Property and Deductions",
+items:[
+["Form 1098","Mortgage interest statement."],
+["Property tax statement","Annual real estate property tax bill."],
+["Charitable donation receipts","Qualifying charitable contributions."],
+["Noncash donation records","Donated clothing, furniture and other property."],
+["Sales tax records","Information for applicable itemized deductions."],
+["Mortgage documents","Other relevant property-related tax information."]
+]
+},
+
+{
+category:"Children and Dependents",
+items:[
+["Childcare expenses","Provider name, address, tax ID and amounts paid."],
+["Dependent care statements","Employer dependent care benefits."],
+["Child residency records","Information establishing where children lived."],
+["Education records","School and student information."],
+["Dependent support information","Information needed to establish dependency."]
+]
+},
+
+{
+category:"Self-Employment",
+items:[
+["Business income records","1099s, sales records and other business income."],
+["Business expense records","Receipts and categorized expense summaries."],
+["Mileage records","Business mileage log and total annual mileage."],
+["Business asset records","Equipment purchases and sales."],
+["Estimated tax payments","Quarterly federal and state estimated payments."]
+]
+},
+
+{
+category:"Tax Payments and Filing",
+items:[
+["Federal estimated tax payments","Quarterly estimated tax confirmations."],
+["State estimated tax payments","State estimated payment confirmations."],
+["Prior-year refund information","Carryforward credits and overpayments."],
+["IRS correspondence","Letters and notices from the IRS."],
+["State tax correspondence","Letters and notices from state authorities."],
+["Bank account information","Routing and account numbers for direct deposit or payment."],
+["Taxpayer intake questionnaire","Completed VITA or AARP intake forms."]
+]
+}
+
+];
+
+// ============================================
+// RENDER DOCUMENTS
+// ============================================
+
+function renderDocuments(){
+
+let html="";
+
+documents.forEach(group=>{
+
+html+=`<div class="category">${group.category}</div>`;
+
+group.items.forEach(item=>{
+
+html+=`
+<label class="item doc-item">
+<input type="checkbox" class="doc-check">
+<span>
+<strong>${item[0]}</strong>
+<small>${item[1]}</small>
+</span>
+</label>
+`;
+
+});
+
+});
+
+document.getElementById("documents").innerHTML=html;
+updateDocProgress();
+
+}
+
+function updateDocProgress(){
+
+const all=[...document.querySelectorAll(".doc-check")];
+const checked=all.filter(x=>x.checked).length;
+
+document.getElementById("docCount").textContent=
+`${checked} of ${all.length} collected`;
+
+document.getElementById("docBar").style.width=
+(all.length?checked/all.length*100:0)+"%";
+
+}
+
+document.getElementById("documents").addEventListener("change",event=>{
+if(event.target.classList.contains("doc-check")){
+updateDocProgress();
+}
+});
+
+// ============================================
+// DOCUMENT SEARCH
+// ============================================
+
+document.getElementById("docSearch").addEventListener("input",()=>{
+
+const search=document.getElementById("docSearch").value.toLowerCase();
+
+document.querySelectorAll("#documents .category").forEach(category=>{
+
+let next=category.nextElementSibling;
+let visible=false;
+
+while(next && !next.classList.contains("category")){
+
+const match=next.textContent.toLowerCase().includes(search);
+next.classList.toggle("hidden",!match);
+
+if(match)visible=true;
+next=next.nextElementSibling;
+
+}
+
+category.classList.toggle("hidden",!visible);
+
+});
+
+});
+
+// ============================================
+// RESET CHECKLIST
+// ============================================
+
+document.getElementById("resetDocs").addEventListener("click",()=>{
+
+if(!confirm("Clear all document checklist selections and notes?"))return;
+
+document.querySelectorAll(".doc-check").forEach(x=>x.checked=false);
+
+document.getElementById("checklistNotes").value="";
+document.getElementById("docSearch").value="";
+
+document.querySelectorAll("#documents .hidden").forEach(x=>{
+x.classList.remove("hidden");
+});
+
+updateDocProgress();
+
+});
+
+// ============================================
+// PRINT CHECKED DOCUMENTS AND NOTES
+// ============================================
+
+function escapePrintText(value){
+
+return value.replace(/[&<>"']/g,char=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+})[char]);
+
+}
+
+document.getElementById("printDocs").addEventListener("click",()=>{
+
+const printArea=document.getElementById("printArea");
+const notes=document.getElementById("checklistNotes").value.trim();
+
+let html=`
+<h1>Tax Document Checklist</h1>
+<p style="font-size:12px;color:#555">
+VITA & AARP Tax Preparation Guide
+</p>
+`;
+
+let checkedCount=0;
+
+// Include only categories containing checked documents
+
+document.querySelectorAll("#documents .category").forEach(category=>{
+
+let next=category.nextElementSibling;
+let checkedItems=[];
+
+while(next && !next.classList.contains("category")){
+
+const checkbox=next.querySelector(".doc-check");
+
+if(checkbox && checkbox.checked){
+
+const title=next.querySelector("strong").textContent;
+const description=next.querySelector("small").textContent;
+
+checkedItems.push({title,description});
+checkedCount++;
+
+}
+
+next=next.nextElementSibling;
+
+}
+
+if(checkedItems.length){
+
+html+=`
+<div class="print-category">${escapePrintText(category.textContent)}</div>
+`;
+
+checkedItems.forEach(item=>{
+
+html+=`
+<div class="print-item">
+&#9745; <strong>${escapePrintText(item.title)}</strong>
+<br>
+<span>${escapePrintText(item.description)}</span>
+</div>
+`;
+
+});
+
+}
+
+});
+
+// Require at least one checked document or notes
+
+if(checkedCount===0 && !notes){
+
+alert("Please check at least one document or enter notes before printing.");
+return;
+
+}
+
+// Include notes only when the notes field contains text
+
+if(notes){
+
+html+=`
+<h2>Additional Notes</h2>
+<div class="print-notes">${escapePrintText(notes)}</div>
+`;
+
+}
+
+html+=`
+<p style="font-size:11px;color:#666;margin-top:25px">
+${checkedCount} document(s) checked
+</p>
+`;
+
+printArea.innerHTML=html;
+
+document.body.classList.add("print-checklist");
+
+window.print();
+
+});
+
+// Restore normal page after printing
+
+window.addEventListener("afterprint",()=>{
+document.body.classList.remove("print-checklist");
+});
+
+// ============================================
+// INITIALIZE
+// ============================================
+
+renderDocuments();
+
+</script>
+</body>
+</html>
