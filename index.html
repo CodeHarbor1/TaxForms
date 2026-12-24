@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -117,6 +118,28 @@ h1 {
 .download-note-content strong,
 .patch-content strong {
   color: #f1f5f9;
+}
+
+/* SECURITY AND PRIVACY */
+
+.privacy-note {
+  border-color: #40516a;
+}
+
+.privacy-note summary {
+  color: #75b4ff;
+}
+
+.privacy-note summary:hover {
+  background: #243449;
+}
+
+.privacy-note .download-note-content {
+  padding-bottom: 16px;
+}
+
+.privacy-note .download-note-content p {
+  margin: 12px 0;
 }
 
 /* QR CODE */
@@ -322,75 +345,120 @@ h1 {
 <section class="cards">
 
 <a class="card" href="questionnaire.html">
-<h2>Supplemental Questionnaire</h2>
-<p>Complete the supplemental tax questionnaire.</p>
-<span class="go">Open Questionnaire →</span>
+  <h2>Supplemental Questionnaire</h2>
+  <p>Complete the supplemental tax questionnaire.</p>
+  <span class="go">Open Questionnaire →</span>
 </a>
 
 <a class="card" href="supplemental-v2.html">
-<h2>Supplemental Tax Questionnaire V2</h2>
-<p>Complete the "all in one" supplemental tax questionnaire.</p>
-<span class="go">Open Supplemental Questionnaire V2 →</span>
+  <h2>Supplemental Tax Questionnaire V2</h2>
+  <p>Complete the "all in one" supplemental tax questionnaire.</p>
+  <span class="go">Open Supplemental Questionnaire V2 →</span>
 </a>
 
 <a class="card" href="health-insurance.html">
-<h2>Health Insurance</h2>
-<p>Report health insurance coverage, Marketplace insurance (Form 1095-A), premiums, and potential Premium Tax Credit eligibility.</p>
-<span class="go">Open Health Insurance →</span>
+  <h2>Health Insurance</h2>
+  <p>Report health insurance coverage, Marketplace insurance (Form 1095-A), premiums, and potential Premium Tax Credit eligibility.</p>
+  <span class="go">Open Health Insurance →</span>
 </a>
 
 <a class="card" href="self-employment.html">
-<h2>Self Employment</h2>
-<p>Report self-employment income, business expenses, and vehicle mileage.</p>
-<span class="go">Open Self Employment →</span>
+  <h2>Self Employment</h2>
+  <p>Report self-employment income, business expenses, and vehicle mileage.</p>
+  <span class="go">Open Self Employment →</span>
 </a>
 
 <a class="card" href="above-the-line-adjustments.html">
-<h2>Above-the-Line Adjustments</h2>
-<p>Report eligible adjustments and deductions, including student loan interest, educator expenses, and other potential tax benefits.</p>
-<span class="go">Open Above-the-Line Adjustments →</span>
+  <h2>Above-the-Line Adjustments</h2>
+  <p>Report eligible adjustments and deductions, including student loan interest, educator expenses, and other potential tax benefits.</p>
+  <span class="go">Open Above-the-Line Adjustments →</span>
 </a>
 
 <a class="card" href="capital-gains.html">
-<h2>Stocks &amp; Investments</h2>
-<p>Report investment sales, capital loss carryovers, and transaction details.</p>
-<span class="go">Open Stocks &amp; Investments →</span>
+  <h2>Stocks &amp; Investments</h2>
+  <p>Report investment sales, capital loss carryovers, and transaction details.</p>
+  <span class="go">Open Stocks &amp; Investments →</span>
 </a>
 
 <a class="card" href="itemized-deductions.html">
-<h2>Itemized Deductions</h2>
-<p>Report mortgage interest, taxes, charitable gifts, medical expenses, and other potential itemized deductions.</p>
-<span class="go">Open Itemized Deductions →</span>
+  <h2>Itemized Deductions</h2>
+  <p>Report mortgage interest, taxes, charitable gifts, medical expenses, and other potential itemized deductions.</p>
+  <span class="go">Open Itemized Deductions →</span>
 </a>
 
 <a class="card" href="social-security-lump-sum.html">
-<h2>Social Security Lump-Sum</h2>
-<p>Report Social Security benefits received this year for one or more prior tax years.</p>
-<span class="go">Open Social Security Worksheet →</span>
+  <h2>Social Security Lump-Sum</h2>
+  <p>Report Social Security benefits received this year for one or more prior tax years.</p>
+  <span class="go">Open Social Security Worksheet →</span>
 </a>
 
 <a class="card" href="education-credits.html">
-<h2>Education Credits</h2>
-<p>Collect student eligibility, Form 1098-T amounts, qualified education expenses, and volunteer determination.</p>
-<span class="go">Open Education Credits →</span>
+  <h2>Education Credits</h2>
+  <p>Collect student eligibility, Form 1098-T amounts, qualified education expenses, and volunteer determination.</p>
+  <span class="go">Open Education Credits →</span>
 </a>
 
 <a class="card" href="child-dependent-care.html">
-<h2>Child and Dependent Care</h2>
-<p>Provide child and care provider information and expenses for the Child and Dependent Care Credit.</p>
-<span class="go">Open Child and Dependent Care →</span>
+  <h2>Child and Dependent Care</h2>
+  <p>Provide child and care provider information and expenses for the Child and Dependent Care Credit.</p>
+  <span class="go">Open Child and Dependent Care →</span>
 </a>
 
 <a class="card" href="scope.html">
-<h2>Out of Scope Guide and Tax List</h2>
-<p>
-Detailed reference covering tax situations, forms, and transactions
-that may exceed VITA and AARP Tax-Aide preparation guidelines.
-</p>
-<span class="go">Open Guide and Tax List →</span>
+  <h2>Out of Scope Guide and Tax List</h2>
+  <p>
+    Detailed reference covering tax situations, forms, and transactions
+    that may exceed VITA and AARP Tax-Aide preparation guidelines.
+  </p>
+  <span class="go">Open Guide and Tax List →</span>
 </a>
 
 </section>
+
+
+
+<!-- SECURITY AND PRIVACY -->
+
+<details class="download-note privacy-note">
+
+<summary>Security &amp; Privacy</summary>
+
+<div class="download-note-content">
+
+<p>
+<strong>Your privacy matters.</strong>
+These supplemental forms run directly in your web browser.
+</p>
+
+<p>
+<strong>No online storage:</strong>
+Your answers are not uploaded to a server, transmitted to a database,
+or saved online by this website.
+</p>
+
+<p>
+<strong>Local processing:</strong>
+Information you enter is temporarily held in your browser while
+you complete the forms.
+</p>
+
+<p>
+<strong>Closing your browser:</strong>
+Your answers are not automatically saved. Closing or refreshing
+the page may cause you to lose your information.
+</p>
+
+<p>
+<strong>Important:</strong>
+Please print your completed forms or save them as a PDF before
+closing your browser so you have a copy of your answers.
+</p>
+
+
+</div>
+
+</details>
+
 
 <!-- DOWNLOAD INSTRUCTIONS -->
 
@@ -419,7 +487,6 @@ You must select a destination folder when prompted.
 </div>
 
 </details>
-
 <!-- DOWNLOAD OPTIONS -->
 
 <div class="download-buttons">
@@ -441,9 +508,9 @@ You must select a destination folder when prompted.
 <section class="resource-links">
 
 <a class="resource-card"
-   href="https://drive.google.com/drive/folders/1zho_3-dZAEX9wYnTGcO2lWLg3hqHhyPm?usp=sharing"
-   target="_blank"
-   rel="noopener noreferrer">
+  href="https://drive.google.com/drive/folders/1zho_3-dZAEX9wYnTGcO2lWLg3hqHhyPm?usp=sharing"
+  target="_blank"
+  rel="noopener noreferrer">
 
 <h3>Procedures ↗</h3>
 <p>Access tax preparation procedures and reference materials.</p>
@@ -451,9 +518,9 @@ You must select a destination folder when prompted.
 </a>
 
 <a class="resource-card"
-   href="https://drive.google.com/drive/folders/11hRv_mxh4XD9rI4PisAvOv07DGcQ58AB?usp=drive_link"
-   target="_blank"
-   rel="noopener noreferrer">
+  href="https://drive.google.com/drive/folders/11hRv_mxh4XD9rI4PisAvOv07DGcQ58AB?usp=drive_link"
+  target="_blank"
+  rel="noopener noreferrer">
 
 <h3>Forms ↗</h3>
 <p>Access supplemental tax forms and documents.</p>
@@ -488,8 +555,8 @@ You must select a destination folder when prompted.
 
 <p>
 <a href="https://codeharbor1.github.io/TaxForms/"
-   target="_blank"
-   rel="noopener noreferrer">
+  target="_blank"
+  rel="noopener noreferrer">
 https://codeharbor1.github.io/TaxForms/
 </a>
 </p>
@@ -510,6 +577,7 @@ https://codeharbor1.github.io/TaxForms/
 <p>• Google Drive Links</p>
 <p>• QR Code</p>
 <p>• Modified Health Insurance 1095-A Questions and "O" option</p>
+<p>• Added Security &amp; Privacy Information</p>
 
 </div>
 
