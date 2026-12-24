@@ -1,181 +1,310 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#101827">
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💰</text></svg>">
+
 <title>Tax Forms</title>
 
 <style>
-*{box-sizing:border-box}
-
-body{
-  margin:0;
-  padding:24px;
-  font-family:Arial,sans-serif;
-  background:#101827;
-  color:#f1f5f9;
+* {
+  box-sizing: border-box;
 }
 
-.wrap{
-  max-width:800px;
-  margin:auto;
+body {
+  margin: 0;
+  padding: 24px;
+  font-family: Arial, sans-serif;
+  background: #101827;
+  color: #f1f5f9;
 }
 
-h1{
-  text-align:center;
-  margin:20px 0 8px;
+.wrap {
+  max-width: 800px;
+  margin: auto;
 }
 
-.sub{
-  text-align:center;
-  color:#aab7c8;
-  margin-bottom:28px;
+h1 {
+  text-align: center;
+  margin: 20px 0 8px;
 }
 
-.cards{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:16px;
+.sub {
+  text-align: center;
+  color: #aab7c8;
+  margin-bottom: 28px;
 }
 
-.card{
-  display:block;
-  padding:24px;
-  border:1px solid #40516a;
-  border-radius:12px;
-  background:#1c293b;
-  color:inherit;
-  text-decoration:none;
+/* FORM CARDS */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
 }
 
-.card:hover{
-  border-color:#3985e8;
-  background:#243449;
+.card {
+  display: block;
+  padding: 24px;
+  border: 1px solid #40516a;
+  border-radius: 12px;
+  background: #1c293b;
+  color: inherit;
+  text-decoration: none;
 }
 
-.card h2{
-  margin:0 0 10px;
+.card:hover {
+  border-color: #3985e8;
+  background: #243449;
 }
 
-.card p{
-  color:#aab7c8;
-  line-height:1.5;
+.card h2 {
+  margin: 0 0 10px;
 }
 
-.go{
-  color:#75b4ff;
-  font-weight:bold;
+.card p {
+  color: #aab7c8;
+  line-height: 1.5;
 }
 
-/* Download Instructions */
-
-.download-note{
-  max-width:650px;
-  margin:30px auto 18px;
-  border:1px solid #40516a;
-  border-radius:10px;
-  background:#1c293b;
-  overflow:hidden;
+.go {
+  color: #75b4ff;
+  font-weight: bold;
 }
 
-.download-note summary{
-  padding:15px 18px;
-  color:#75b4ff;
-  font-weight:bold;
-  cursor:pointer;
+/* COLLAPSIBLE SECTIONS */
+
+.download-note,
+.patch-notes,
+.qr-section {
+  max-width: 650px;
+  margin: 30px auto 18px;
+  border: 1px solid #40516a;
+  border-radius: 10px;
+  background: #1c293b;
+  overflow: hidden;
 }
 
-.download-note summary:hover{
-  background:#243449;
+.download-note summary,
+.patch-notes summary {
+  padding: 15px 18px;
+  color: #75b4ff;
+  font-weight: bold;
+  cursor: pointer;
 }
 
-.download-note-content{
-  padding:0 18px 14px;
-  color:#aab7c8;
-  font-size:14px;
-  line-height:1.6;
+.download-note summary:hover,
+.patch-notes summary:hover {
+  background: #243449;
 }
 
-.download-note-content p{
-  margin:10px 0;
+.download-note-content,
+.patch-content {
+  padding: 0 18px 14px;
+  color: #aab7c8;
+  font-size: 14px;
+  line-height: 1.6;
 }
 
-.download-note-content strong{
-  color:#f1f5f9;
+.download-note-content p,
+.patch-content p {
+  margin: 10px 0;
 }
 
-/* Download Buttons */
-
-.download-buttons{
-  display:flex;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:12px;
-  margin:20px auto 10px;
+.download-note-content strong,
+.patch-content strong {
+  color: #f1f5f9;
 }
 
-.download-all{
-  padding:14px 24px;
-  border:1px solid #3985e8;
-  border-radius:8px;
-  background:#2563eb;
-  color:white;
-  font-size:15px;
-  font-weight:bold;
-  cursor:pointer;
+/* QR CODE */
+
+.qr-section {
+  padding: 0;
 }
 
-.download-folder{
-  padding:14px 24px;
-  border:1px solid #40516a;
-  border-radius:8px;
-  background:#243449;
-  color:#f1f5f9;
-  font-size:15px;
-  font-weight:bold;
-  cursor:pointer;
+.qr-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 15px 18px;
+  border: none;
+  background: transparent;
+  color: #75b4ff;
+  font-size: 15px;
+  font-weight: bold;
+  text-align: left;
+  cursor: pointer;
 }
 
-.download-all:hover{
-  background:#1d4ed8;
+.qr-toggle:hover {
+  background: #243449;
 }
 
-.download-folder:hover{
-  background:#344b66;
+.qr-arrow {
+  display: inline-block;
+  width: 14px;
+  font-size: 12px;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+
+.qr-toggle[aria-expanded="true"] .qr-arrow {
+  transform: rotate(90deg);
+}
+
+.qr-content {
+  padding: 10px 18px 22px;
+  text-align: center;
+}
+
+.qr-content img {
+  display: block;
+  width: 220px;
+  max-width: 100%;
+  height: auto;
+  margin: 10px auto 14px;
+  padding: 10px;
+  background: white;
+  border-radius: 8px;
+}
+
+.qr-content p {
+  color: #aab7c8;
+  font-size: 14px;
+  margin: 8px 0;
+}
+
+.qr-content a {
+  color: #75b4ff;
+  font-weight: bold;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.qr-content a:hover {
+  text-decoration: underline;
+}
+
+.hidden {
+  display: none;
+}
+
+/* DOWNLOAD BUTTONS */
+
+.download-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px auto 10px;
+}
+
+.download-all {
+  padding: 14px 24px;
+  border: 1px solid #3985e8;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.download-folder {
+  padding: 14px 24px;
+  border: 1px solid #40516a;
+  border-radius: 8px;
+  background: #243449;
+  color: #f1f5f9;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.download-all:hover {
+  background: #1d4ed8;
+}
+
+.download-folder:hover {
+  background: #344b66;
 }
 
 .download-all:disabled,
-.download-folder:disabled{
-  opacity:.6;
-  cursor:wait;
+.download-folder:disabled {
+  opacity: .6;
+  cursor: wait;
 }
 
-.download-status{
-  text-align:center;
-  color:#aab7c8;
-  font-size:13px;
-  min-height:20px;
-  margin-bottom:20px;
+.download-status {
+  text-align: center;
+  color: #aab7c8;
+  font-size: 13px;
+  min-height: 20px;
+  margin-bottom: 20px;
 }
 
-@media(max-width:600px){
+/* RESOURCE LINKS */
 
-  .cards{
-    grid-template-columns:1fr;
+.resource-links {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin: 30px auto;
+}
+
+.resource-card {
+  display: block;
+  padding: 20px;
+  border: 1px solid #40516a;
+  border-radius: 10px;
+  background: #1c293b;
+  color: inherit;
+  text-decoration: none;
+}
+
+.resource-card:hover {
+  border-color: #3985e8;
+  background: #243449;
+}
+
+.resource-card h3 {
+  margin: 0 0 8px;
+  color: #75b4ff;
+}
+
+.resource-card p {
+  margin: 0;
+  color: #aab7c8;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* MOBILE */
+
+@media(max-width: 600px) {
+  .cards,
+  .resource-links {
+    grid-template-columns: 1fr;
   }
 
-  body{
-    padding:14px;
+  body {
+    padding: 14px;
   }
 
-  .download-buttons{
-    flex-direction:column;
+  .download-buttons {
+    flex-direction: column;
   }
 
-  .download-buttons button{
-    width:100%;
+  .download-buttons button {
+    width: 100%;
+  }
+
+  .qr-content img {
+    width: 200px;
   }
 }
 </style>
@@ -187,6 +316,8 @@ h1{
 
 <h1>Tax Forms</h1>
 <p class="sub">Select a form to get started.</p>
+
+<!-- TAX FORM CARDS -->
 
 <section class="cards">
 
@@ -261,7 +392,7 @@ that may exceed VITA and AARP Tax-Aide preparation guidelines.
 
 </section>
 
-<!-- Collapsible Download Instructions -->
+<!-- DOWNLOAD INSTRUCTIONS -->
 
 <details class="download-note">
 
@@ -273,7 +404,6 @@ that may exceed VITA and AARP Tax-Aide preparation guidelines.
 You can download these files as either a <strong>.ZIP file</strong>
 or all at once as a <strong>folder</strong>.
 </p>
-
 
 <p>
 <strong>ZIP download:</strong>
@@ -290,7 +420,7 @@ You must select a destination folder when prompted.
 
 </details>
 
-<!-- Download Options -->
+<!-- DOWNLOAD OPTIONS -->
 
 <div class="download-buttons">
 
@@ -306,11 +436,92 @@ You must select a destination folder when prompted.
 
 <p class="download-status" id="downloadStatus"></p>
 
+<!-- RESOURCE LINKS -->
+
+<section class="resource-links">
+
+<a class="resource-card"
+   href="https://drive.google.com/drive/folders/1zho_3-dZAEX9wYnTGcO2lWLg3hqHhyPm?usp=sharing"
+   target="_blank"
+   rel="noopener noreferrer">
+
+<h3>Procedures ↗</h3>
+<p>Access tax preparation procedures and reference materials.</p>
+
+</a>
+
+<a class="resource-card"
+   href="https://drive.google.com/drive/folders/11hRv_mxh4XD9rI4PisAvOv07DGcQ58AB?usp=drive_link"
+   target="_blank"
+   rel="noopener noreferrer">
+
+<h3>Forms ↗</h3>
+<p>Access supplemental tax forms and documents.</p>
+
+</a>
+
+</section>
+
+<!-- SHOW / HIDE QR CODE -->
+
+<section class="qr-section">
+
+<button
+  class="qr-toggle"
+  id="qrToggle"
+  type="button"
+  aria-expanded="false"
+  aria-controls="qrContent">
+
+  <span class="qr-arrow" aria-hidden="true">▶</span>
+  <span id="qrLabel">Show QR Code</span>
+
+</button>
+
+<div class="qr-content hidden" id="qrContent">
+
+<img
+  src="TaxForms.png"
+  alt="QR Code for the Tax Forms website">
+
+<p>Scan to open Tax Forms</p>
+
+<p>
+<a href="https://codeharbor1.github.io/TaxForms/"
+   target="_blank"
+   rel="noopener noreferrer">
+https://codeharbor1.github.io/TaxForms/
+</a>
+</p>
+
+</div>
+
+</section>
+
+<!-- PATCH NOTES -->
+
+<details class="patch-notes">
+
+<summary>Last Updated : 12/24/26</summary>
+
+<div class="patch-content">
+
+<p><strong>12/24/26</strong></p>
+<p>• Google Drive Links</p>
+<p>• QR Code</p>
+<p>• Modified Health Insurance 1095-A Questions and "O" option</p>
+
+</div>
+
+</details>
+
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 
 <script>
+
+/* REPOSITORY SETTINGS */
 
 const username = "codeharbor1";
 const repository = "TaxForms";
@@ -321,42 +532,67 @@ const zipButton = document.getElementById("downloadAll");
 const folderButton = document.getElementById("downloadFolder");
 const statusText = document.getElementById("downloadStatus");
 
-async function getHTMLFiles(){
+/* QR CODE SHOW / HIDE */
+
+const qrToggle = document.getElementById("qrToggle");
+const qrContent = document.getElementById("qrContent");
+const qrLabel = document.getElementById("qrLabel");
+
+qrToggle.addEventListener("click", function() {
+
+  const isHidden = qrContent.classList.toggle("hidden");
+
+  qrLabel.textContent = isHidden
+    ? "Show QR Code"
+    : "Hide QR Code";
+
+  qrToggle.setAttribute("aria-expanded", String(!isHidden));
+
+});
+
+/* GET DOWNLOADABLE FILES */
+
+async function getDownloadFiles() {
 
   const response = await fetch(api);
 
-  if(!response.ok){
+  if (!response.ok) {
     throw new Error("Unable to access the GitHub repository.");
   }
 
   const files = await response.json();
 
-  const htmlFiles = files.filter(file =>
+  const downloadFiles = files.filter(file =>
     file.type === "file" &&
-    file.name.toLowerCase().endsWith(".html")
+    (
+      file.name.toLowerCase().endsWith(".html") ||
+      file.name.toLowerCase() === "taxforms.png"
+    )
   );
 
-  if(htmlFiles.length === 0){
-    throw new Error("No HTML files found.");
+  if (downloadFiles.length === 0) {
+    throw new Error("No downloadable files found.");
   }
 
-  return htmlFiles;
+  return downloadFiles;
 }
 
-async function getFileContent(file){
+/* DOWNLOAD FILE CONTENT */
+
+async function getFileContent(file) {
 
   const response = await fetch(file.download_url);
 
-  if(!response.ok){
+  if (!response.ok) {
     throw new Error("Unable to download " + file.name);
   }
 
   return await response.blob();
 }
 
-// DOWNLOAD AS ZIP
+/* DOWNLOAD AS ZIP */
 
-zipButton.addEventListener("click", async function(){
+zipButton.addEventListener("click", async function() {
 
   zipButton.disabled = true;
   folderButton.disabled = true;
@@ -364,13 +600,13 @@ zipButton.addEventListener("click", async function(){
   zipButton.textContent = "Preparing ZIP...";
   statusText.textContent = "";
 
-  try{
+  try {
 
-    const files = await getHTMLFiles();
+    const files = await getDownloadFiles();
 
     const zip = new JSZip();
 
-    for(let i = 0; i < files.length; i++){
+    for (let i = 0; i < files.length; i++) {
 
       zipButton.textContent =
         `Downloading ${i + 1} of ${files.length}...`;
@@ -384,7 +620,7 @@ zipButton.addEventListener("click", async function(){
     zipButton.textContent = "Creating ZIP...";
 
     const blob = await zip.generateAsync({
-      type:"blob"
+      type: "blob"
     });
 
     const url = URL.createObjectURL(blob);
@@ -402,14 +638,14 @@ zipButton.addEventListener("click", async function(){
     zipButton.textContent = "✓ ZIP Downloaded";
 
     statusText.textContent =
-      `${files.length} HTML files included in TaxForms.zip`;
+      `${files.length} files included in TaxForms.zip`;
 
-  }catch(error){
+  } catch (error) {
 
     alert(error.message);
     zipButton.textContent = "↓ Download as ZIP";
 
-  }finally{
+  } finally {
 
     zipButton.disabled = false;
     folderButton.disabled = false;
@@ -418,11 +654,11 @@ zipButton.addEventListener("click", async function(){
 
 });
 
-// DOWNLOAD AS FOLDER
+/* DOWNLOAD AS FOLDER */
 
-folderButton.addEventListener("click", async function(){
+folderButton.addEventListener("click", async function() {
 
-  if(!window.showDirectoryPicker){
+  if (!window.showDirectoryPicker) {
     alert("Folder downloads are not supported by this browser. Please use Chrome or Edge.");
     return;
   }
@@ -433,20 +669,20 @@ folderButton.addEventListener("click", async function(){
   folderButton.textContent = "Select destination...";
   statusText.textContent = "";
 
-  try{
+  try {
 
     const parentFolder = await window.showDirectoryPicker({
-      mode:"readwrite"
+      mode: "readwrite"
     });
 
     const taxFolder = await parentFolder.getDirectoryHandle(
       "TaxForms",
-      {create:true}
+      { create: true }
     );
 
-    const files = await getHTMLFiles();
+    const files = await getDownloadFiles();
 
-    for(let i = 0; i < files.length; i++){
+    for (let i = 0; i < files.length; i++) {
 
       const file = files[i];
 
@@ -457,7 +693,7 @@ folderButton.addEventListener("click", async function(){
 
       const fileHandle = await taxFolder.getFileHandle(
         file.name,
-        {create:true}
+        { create: true }
       );
 
       const writable = await fileHandle.createWritable();
@@ -471,20 +707,20 @@ folderButton.addEventListener("click", async function(){
     folderButton.textContent = "✓ Folder Downloaded";
 
     statusText.textContent =
-      `${files.length} HTML files saved in your TaxForms folder.`;
+      `${files.length} files saved in your TaxForms folder.`;
 
-  }catch(error){
+  } catch (error) {
 
-    if(error.name === "AbortError"){
+    if (error.name === "AbortError") {
       statusText.textContent = "Folder selection cancelled.";
-    }else{
+    } else {
       alert(error.message);
       statusText.textContent = "Folder download failed.";
     }
 
     folderButton.textContent = "↓ Download as Folder";
 
-  }finally{
+  } finally {
 
     zipButton.disabled = false;
     folderButton.disabled = false;
