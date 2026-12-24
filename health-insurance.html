@@ -357,7 +357,8 @@ th:first-child{
   <p class="note">
     Identify which type of Marketplace coverage each person had
     during the year. Select all applicable coverage types (1095-A, 1095-B, or 1095-C).
-    Select None if the individual did not have Marketplace coverage.
+    Select O for out-of-state coverage or out of state residency.
+    Select None if the individual did not have health insurance coverage.
   </p>
 
   <div class="people-actions">
@@ -403,14 +404,64 @@ th:first-child{
 </section>
 
 <!-- MARKETPLACE QUESTIONS -->
+<!-- MARKETPLACE QUESTIONS -->
 
 <section class="panel">
   <h2>1095-A Marketplace Coverage Questions</h2>
 
+  <!-- QUESTION 1 -->
   <div class="question">
     <div class="prompt">
-      1. Is anyone on your tax return covered by anyone else's
-      Marketplace coverage (i.e., listed on someone else's Form 1095-A)?
+      1. Did you receive Form 1095-A (Health Insurance Marketplace Statement)?
+    </div>
+
+    <div class="answers">
+      <label class="option">
+        <input type="radio" name="has1095" value="yes"
+          onchange="showFollowup('question1095A',true)">
+        Yes
+      </label>
+
+      <label class="option">
+        <input type="radio" name="has1095" value="no"
+          onchange="
+            showFollowup('question1095A',false);
+            showFollowup('1095Warning',false);
+          ">
+        No
+      </label>
+    </div>
+  </div>
+
+  <!-- QUESTION 1a -->
+  <div class="question followup" id="question1095A">
+    <div class="prompt">
+      1a. Does your Form 1095-A list anyone who is not included on your tax return?
+    </div>
+
+    <div class="answers">
+      <label class="option">
+        <input type="radio" name="otherPerson1095" value="yes"
+          onchange="showFollowup('1095Warning',true)">
+        Yes
+      </label>
+
+      <label class="option">
+        <input type="radio" name="otherPerson1095" value="no"
+          onchange="showFollowup('1095Warning',false)">
+        No
+      </label>
+    </div>
+
+    <div class="warning" id="1095Warning">
+      If yes, this situation is out of scope.
+    </div>
+  </div>
+
+  <!-- QUESTION 2 -->
+  <div class="question">
+    <div class="prompt">
+      2. Is anyone, including yourself, on your tax return covered by someone else's Marketplace insurance policy (i.e., listed on someone else's Form 1095-A)?
     </div>
 
     <div class="answers">
@@ -428,57 +479,11 @@ th:first-child{
     </div>
 
     <div class="warning" id="otherCoverageWarning">
-      If yes, this is out of scope.
+      If yes, this situation is out of scope.
     </div>
   </div>
 
-  <hr style="border-color:var(--line);margin:20px 0">
-
-  <div class="question">
-    <div class="prompt">
-      2. Do you have a Form 1095-A?
-    </div>
-
-    <div class="answers">
-      <label class="option">
-        <input type="radio" name="has1095" value="yes"
-          onchange="showFollowup('has1095Followup',true)">
-        Yes
-      </label>
-
-      <label class="option">
-        <input type="radio" name="has1095" value="no"
-          onchange="showFollowup('has1095Followup',false)">
-        No
-      </label>
-    </div>
-
-    <div class="followup" id="has1095Followup">
-      <div class="prompt">
-        3. Does the Form 1095-A list a person who is not on your tax return?
-      </div>
-
-      <div class="answers">
-        <label class="option">
-          <input type="radio" name="otherPerson1095" value="yes"
-            onchange="showFollowup('1095Warning',true)">
-          Yes
-        </label>
-
-        <label class="option">
-          <input type="radio" name="otherPerson1095" value="no"
-            onchange="showFollowup('1095Warning',false)">
-          No
-        </label>
-      </div>
-
-      <div class="warning" id="1095Warning">
-        If yes, this is out of scope.
-      </div>
-    </div>
-  </div>
 </section>
-
 <!-- ADDITIONAL NOTES -->
 
 <section class="panel" id="notesSection">
@@ -518,7 +523,7 @@ function createCoverageCell(personId, monthIndex){
   const group = document.createElement("div");
   group.className = "coverage";
 
-  ["A","B","C","None"].forEach(type => {
+  ["A","B","C","O","None"].forEach(type => {
 
     const label = document.createElement("label");
 
