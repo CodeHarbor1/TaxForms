@@ -7,6 +7,9 @@
 <meta name="theme-color" content="#101827">
 <title>Social Security Lump-Sum Worksheet | Tax Forms</title>
 
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💵</text></svg>">
+
+
 <style>
 :root{
 --bg:#101827;
@@ -41,7 +44,10 @@ flex-wrap:wrap;
 margin-bottom:12px
 }
 
-.top h1{margin:8px 0 5px}
+.top h1{
+font-size:1.7rem;
+margin:8px 0 5px
+}
 
 .top .btn{
 display:inline-block;
@@ -56,8 +62,6 @@ white-space:nowrap
 }
 
 a{color:var(--blue)}
-
-h1{font-size:1.7rem;margin:12px 0 4px}
 
 .intro{color:var(--muted);margin:0 0 20px}
 
@@ -155,12 +159,16 @@ font-size:.85rem;
 margin-top:4px
 }
 
+/* ACTIONS */
+
 .actions{
 display:flex;
 gap:10px;
 flex-wrap:wrap;
 margin:18px 0 30px
 }
+
+/* BUTTONS */
 
 button{
 border:0;
@@ -172,6 +180,8 @@ cursor:pointer;
 background:#2876cf;
 color:white
 }
+
+button:hover{filter:brightness(1.1)}
 
 button.secondary{background:#34465e}
 button.danger{background:#873f49}
@@ -192,9 +202,15 @@ body{padding:12px}
 .grid{grid-template-columns:1fr}
 .panel{padding:14px}
 .year-card{padding:12px}
+.top h1{font-size:1.4rem}
 }
 
 @media print{
+@page{
+size:letter;
+margin:.55in;
+}
+
 body{
 background:white;
 color:#111;
@@ -227,6 +243,8 @@ a,.top,.actions,.remove-year{display:none!important}
 .example{background:#f3f6fa;color:#111}
 
 .choices label{color:#111}
+
+.required{color:#111}
 }
 </style>
 </head>
@@ -236,7 +254,7 @@ a,.top,.actions,.remove-year{display:none!important}
 <main class="wrap">
 
 <div class="top">
-<h1>Social Security Lump-Sum Worksheet</h1>
+<h1>💵 Social Security Lump-Sum Worksheet</h1>
 <a class="btn" href="index.html">← Home</a>
 </div>
 
@@ -248,7 +266,7 @@ Use this worksheet when the current-year Social Security statement includes bene
 
 <div class="actions">
 <button type="button" onclick="window.print()">Save as PDF</button>
-<button type="button" class="danger" id="clearForm">Clear Form</button>
+<button type="button" class="secondary" id="clearForm">Clear</button>
 </div>
 
 <section class="panel">

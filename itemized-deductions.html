@@ -6,60 +6,427 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#101827">
 <title>Itemized Deductions</title>
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧾</text></svg>">
+
 <style>
-:root{--bg:#101827;--panel:#1c293b;--panel2:#243449;--line:#3a4b62;--text:#f4f7fb;--muted:#b8c4d4;--accent:#72b7ff;--input:#111d2c;--warn:#f4c66a}
+:root{
+  --bg:#101827;
+  --panel:#1c293b;
+  --panel2:#243449;
+  --line:#3a4b62;
+  --text:#f4f7fb;
+  --muted:#b8c4d4;
+  --accent:#72b7ff;
+  --input:#111d2c;
+  --warn:#f4c66a;
+}
+
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:18px;padding-bottom:40px}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  padding:18px;
+  padding-bottom:40px;
+}
+
 main{max-width:900px;margin:0 auto}
-h1{font-size:clamp(1.55rem,4vw,2rem);margin:8px 0 5px}
+
+h1{
+  font-size:clamp(1.55rem,4vw,2rem);
+  margin:8px 0 5px;
+}
+
 .intro{color:var(--muted);margin:0 0 20px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px;margin:14px 0}
+
+.card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:17px;
+  margin:14px 0;
+}
+
 .question{font-weight:700;margin:0 0 12px}
-.hint{color:var(--muted);font-size:.92rem;margin:8px 0}
-.note{background:var(--panel2);border-left:3px solid var(--accent);padding:11px 13px;border-radius:7px;color:#e3edf9;margin:12px 0}
+
+.hint{
+  color:var(--muted);
+  font-size:.92rem;
+  margin:8px 0;
+}
+
+.note{
+  background:var(--panel2);
+  border-left:3px solid var(--accent);
+  padding:11px 13px;
+  border-radius:7px;
+  color:#e3edf9;
+  margin:12px 0;
+}
+
 .warning{border-left-color:var(--warn)}
-.options{display:flex;gap:18px;flex-wrap:wrap;margin:10px 0}
-.options label{display:inline-flex;align-items:center;gap:7px;min-height:32px}
-input[type=radio]{width:19px;height:19px;accent-color:var(--accent)}
-input[type=text],input[type=number],textarea{width:100%;min-height:44px;background:var(--input);border:1px solid var(--line);border-radius:8px;color:var(--text);padding:9px 11px;font:inherit}
+
+.options{
+  display:flex;
+  gap:18px;
+  flex-wrap:wrap;
+  margin:10px 0;
+}
+
+.options label{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  min-height:32px;
+}
+
+input[type=radio]{
+  width:19px;
+  height:19px;
+  accent-color:var(--accent);
+}
+
+input[type=text],
+input[type=number],
+textarea{
+  width:100%;
+  min-height:44px;
+  background:var(--input);
+  border:1px solid var(--line);
+  border-radius:8px;
+  color:var(--text);
+  padding:9px 11px;
+  font:inherit;
+}
+
 textarea{min-height:110px;resize:vertical}
+
 .field{margin:12px 0}
-.field label{display:block;font-weight:600;font-size:.94rem;margin-bottom:5px}
-.status-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:15px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}
+
+.field label{
+  display:block;
+  font-weight:600;
+  font-size:.94rem;
+  margin-bottom:5px;
+}
+
+.status-row{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:15px;
+  align-items:center;
+  border-bottom:1px solid var(--line);
+  padding:10px 0;
+}
+
 .status-row:last-child{border-bottom:0}
-.status-row .options{margin:0;gap:12px}
+
+.status-row .options{
+  margin:0;
+  gap:12px;
+}
+
 .expense-list{display:grid;gap:12px}
-.expense{display:grid;grid-template-columns:minmax(0,1fr) minmax(130px,.55fr);gap:12px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}
+
+.expense{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(130px,.55fr);
+  gap:12px;
+  align-items:start;
+  padding:12px 0;
+  border-bottom:1px solid var(--line);
+}
+
 .expense:last-child{border-bottom:0}
+
 .expense strong{display:block}
-.expense small{display:block;color:var(--muted);margin-top:3px}
+
+.expense small{
+  display:block;
+  color:var(--muted);
+  margin-top:3px;
+}
+
 .expense input{margin-top:2px}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
-button{border:0;border-radius:9px;padding:12px 16px;font:600 15px system-ui;cursor:pointer;background:var(--accent);color:#071525}
-button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
-.home{display:inline-block;color:var(--accent);text-decoration:none;margin-bottom:12px}
+
+.actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin:22px 0;
+}
+
+button{
+  border:0;
+  border-radius:9px;
+  padding:12px 16px;
+  font:600 15px system-ui;
+  cursor:pointer;
+  background:var(--accent);
+  color:#071525;
+}
+
+button.secondary{
+  background:var(--panel2);
+  color:var(--text);
+  border:1px solid var(--line);
+}
+
+.home{
+  display:inline-block;
+  color:var(--accent);
+  text-decoration:none;
+  margin-bottom:12px;
+}
+
+ul{padding-left:22px;margin:8px 0}
+li{margin:7px 0}
+
+.top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:12px;
+}
+
+.top h1{margin:8px 0 5px}
+
+.top .btn{
+  display:inline-block;
+  padding:11px 15px;
+  border:1px solid var(--line);
+  border-radius:7px;
+  background:var(--panel2);
+  color:var(--text);
+  text-decoration:none;
+  font-weight:700;
+  white-space:nowrap;
+}
 
 @media(max-width:600px){
-body{padding:12px}
-.card{padding:14px}
-.status-row{grid-template-columns:1fr;gap:5px}
-.expense{grid-template-columns:1fr}
-.expense input{max-width:none}
+  body{padding:12px}
+  .card{padding:14px}
+  .status-row{grid-template-columns:1fr;gap:5px}
+  .expense{grid-template-columns:1fr}
+  .expense input{max-width:none}
+}
+
+/* PRINT / SAVE AS PDF */
+@page{
+  size:letter portrait;
+  margin:0.45in;
 }
 
 @media print{
-body{background:white;color:black;padding:0}
-.card{background:white;color:black;border:1px solid #aaa;break-inside:avoid}
-.hint,.intro,.expense small{color:#333}
-.note{background:#f2f2f2;color:black;border-color:#555}
-input,textarea{background:white;color:black;border:1px solid #777}
-button,.home{display:none}
-.status-row,.expense{border-color:#aaa}
-}
 
-.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-.top h1{margin:8px 0 5px}
-.top .btn{display:inline-block;padding:11px 15px;border:1px solid var(--line);border-radius:7px;background:var(--panel2);color:var(--text);text-decoration:none;font-weight:700;white-space:nowrap}
+  *{
+    box-shadow:none !important;
+    text-shadow:none !important;
+  }
+
+  html,body{
+    background:#fff !important;
+    color:#000 !important;
+    padding:0 !important;
+    margin:0 !important;
+    font-family:Arial,Helvetica,sans-serif !important;
+    font-size:10pt !important;
+    line-height:1.35 !important;
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+  }
+
+  main{
+    max-width:none !important;
+    width:100% !important;
+    margin:0 !important;
+  }
+
+  h1{
+    color:#000 !important;
+    font-size:17pt !important;
+    margin:0 0 5pt !important;
+  }
+
+  .intro{
+    color:#333 !important;
+    font-size:9pt !important;
+    margin:0 0 12pt !important;
+  }
+
+  .top{
+    display:block !important;
+    margin-bottom:12pt !important;
+    border-bottom:2px solid #333;
+    padding-bottom:8pt;
+  }
+
+  .top .btn,
+  .actions,
+  button,
+  .home{
+    display:none !important;
+  }
+
+  .card{
+    background:#fff !important;
+    color:#000 !important;
+    border:1px solid #888 !important;
+    border-radius:0 !important;
+    padding:10pt !important;
+    margin:0 0 10pt !important;
+    break-inside:auto !important;
+    page-break-inside:auto !important;
+  }
+
+  .question{
+    color:#000 !important;
+    font-size:10pt !important;
+    font-weight:bold !important;
+    margin:0 0 7pt !important;
+  }
+
+  .hint,
+  .expense small{
+    color:#333 !important;
+    font-size:9pt !important;
+  }
+
+  .options{
+    gap:12pt !important;
+    margin:5pt 0 !important;
+  }
+
+  .options label{
+    color:#000 !important;
+    min-height:0 !important;
+    font-size:9.5pt !important;
+  }
+
+  input[type=radio]{
+    width:12px !important;
+    height:12px !important;
+    accent-color:#000 !important;
+  }
+
+  input[type=text],
+  input[type=number],
+  textarea{
+    background:#fff !important;
+    color:#000 !important;
+    border:1px solid #777 !important;
+    border-radius:0 !important;
+    min-height:25px !important;
+    padding:4px 6px !important;
+    font-size:9.5pt !important;
+    width:100% !important;
+  }
+
+  textarea{
+    min-height:65px !important;
+    resize:none !important;
+  }
+
+  .field{
+    margin:7pt 0 !important;
+    break-inside:avoid;
+    page-break-inside:avoid;
+  }
+
+  .field label{
+    color:#000 !important;
+    font-size:9pt !important;
+    margin-bottom:3pt !important;
+  }
+
+  .status-row{
+    grid-template-columns:minmax(0,1fr) auto !important;
+    gap:10pt !important;
+    border-color:#999 !important;
+    padding:7pt 0 !important;
+    break-inside:avoid;
+    page-break-inside:avoid;
+  }
+
+  .status-row strong{
+    color:#000 !important;
+    font-size:9.5pt !important;
+  }
+
+  .status-row .options{
+    gap:9pt !important;
+    flex-wrap:wrap !important;
+  }
+
+  .expense-list{gap:0 !important}
+
+  .expense{
+    grid-template-columns:minmax(0,1fr) minmax(125px,.45fr) !important;
+    gap:12pt !important;
+    align-items:center !important;
+    padding:8pt 0 !important;
+    border-color:#999 !important;
+    break-inside:avoid;
+    page-break-inside:avoid;
+  }
+
+  .expense strong{
+    color:#000 !important;
+    font-size:9.5pt !important;
+  }
+
+  .expense small{
+    color:#333 !important;
+    font-size:8.5pt !important;
+    margin-top:2pt !important;
+  }
+
+  .expense input{
+    margin:0 !important;
+  }
+
+  .note{
+    background:#f1f1f1 !important;
+    color:#000 !important;
+    border:1px solid #888 !important;
+    border-left:3px solid #555 !important;
+    border-radius:0 !important;
+    padding:8pt !important;
+    margin:8pt 0 !important;
+    font-size:9pt !important;
+  }
+
+  .warning{border-left-color:#555 !important}
+
+  ul{
+    padding-left:18pt !important;
+    margin:5pt 0 !important;
+  }
+
+  li{
+    color:#000 !important;
+    margin:3pt 0 !important;
+    font-size:9pt !important;
+  }
+
+  strong{color:#000 !important}
+
+  a{
+    color:#000 !important;
+    text-decoration:none !important;
+  }
+
+  input::placeholder,
+  textarea::placeholder{
+    color:#777 !important;
+    opacity:1 !important;
+  }
+}
 </style>
 </head>
 
@@ -67,138 +434,142 @@ button,.home{display:none}
 <main>
 
 <div class="top">
-<h1>Itemized Deductions</h1>
-<a class="btn" href="index.html">← Home</a>
+  <h1>🧾 Itemized Deductions</h1>
+  <a class="btn" href="index.html">← Home</a>
 </div>
 
-<p class="intro">Use this form to report potential itemized deductions. Enter the amounts paid during the tax year and include supporting documentation.</p>
+<p class="intro">
+  Use this form to report potential itemized deductions. Enter the amounts paid during the tax year and include supporting documentation.
+</p>
 
 <form id="itemizedForm">
 
 <div class="actions">
-<button type="button" onclick="window.print()">Save as PDF</button>
-<button type="button" class="secondary" id="clearForm">Clear</button>
+  <button type="button" onclick="window.print()">Save as PDF</button>
+  <button type="button" class="secondary" id="clearForm">Clear</button>
 </div>
 
 <section class="card">
 
-<div class="status-row">
-<strong>Last Year's Filing Status</strong>
-<div class="options">
-<label><input type="radio" name="last_year_status" value="S"> S</label>
-<label><input type="radio" name="last_year_status" value="HOH"> HOH</label>
-<label><input type="radio" name="last_year_status" value="QSS"> QSS</label>
-<label><input type="radio" name="last_year_status" value="MFJ"> MFJ</label>
-<label><input type="radio" name="last_year_status" value="MFS"> MFS</label>
-</div>
-</div>
+  <div class="status-row">
+    <strong>Last Year's Filing Status</strong>
+    <div class="options">
+      <label><input type="radio" name="last_year_status" value="S"> S</label>
+      <label><input type="radio" name="last_year_status" value="HOH"> HOH</label>
+      <label><input type="radio" name="last_year_status" value="QSS"> QSS</label>
+      <label><input type="radio" name="last_year_status" value="MFJ"> MFJ</label>
+      <label><input type="radio" name="last_year_status" value="MFS"> MFS</label>
+    </div>
+  </div>
 
-<div class="status-row">
-<strong>This Year's Filing Status</strong>
-<div class="options">
-<label><input type="radio" name="this_year_status" value="S"> S</label>
-<label><input type="radio" name="this_year_status" value="HOH"> HOH</label>
-<label><input type="radio" name="this_year_status" value="QSS"> QSS</label>
-<label><input type="radio" name="this_year_status" value="MFJ"> MFJ</label>
-<label><input type="radio" name="this_year_status" value="MFS"> MFS</label>
-</div>
-</div>
+  <div class="status-row">
+    <strong>This Year's Filing Status</strong>
+    <div class="options">
+      <label><input type="radio" name="this_year_status" value="S"> S</label>
+      <label><input type="radio" name="this_year_status" value="HOH"> HOH</label>
+      <label><input type="radio" name="this_year_status" value="QSS"> QSS</label>
+      <label><input type="radio" name="this_year_status" value="MFJ"> MFJ</label>
+      <label><input type="radio" name="this_year_status" value="MFS"> MFS</label>
+    </div>
+  </div>
 
-<p class="hint">S = Single · HOH = Head of Household · QSS = Qualifying Surviving Spouse · MFJ = Married Filing Jointly · MFS = Married Filing Separately</p>
+  <p class="hint">
+    S = Single · HOH = Head of Household · QSS = Qualifying Surviving Spouse · MFJ = Married Filing Jointly · MFS = Married Filing Separately
+  </p>
 
 </section>
 
 <section class="card">
 
-<p class="question">Itemized Expenses</p>
+  <p class="question">Itemized Expenses</p>
 
-<div class="expense-list">
+  <div class="expense-list">
 
-<div class="expense">
-<div>
-<strong>Mortgage Interest Paid</strong>
-<small>On Form 1098, Mortgage Interest Statement.</small>
-</div>
-<input type="number" min="0" step="0.01" name="mortgage_interest" placeholder="$ Amount" aria-label="Mortgage Interest Paid">
-</div>
+    <div class="expense">
+      <div>
+        <strong>Mortgage Interest Paid</strong>
+        <small>On Form 1098, Mortgage Interest Statement.</small>
+      </div>
+      <input type="number" min="0" step="0.01" name="mortgage_interest" placeholder="$ Amount" aria-label="Mortgage Interest Paid">
+    </div>
 
-<div class="expense">
-<div>
-<strong>Real Estate Taxes Paid</strong>
-<small>On Form 1098, Mortgage Interest Statement or property tax records.</small>
-</div>
-<input type="number" min="0" step="0.01" name="real_estate_taxes" placeholder="$ Amount" aria-label="Real Estate Taxes Paid">
-</div>
+    <div class="expense">
+      <div>
+        <strong>Real Estate Taxes Paid</strong>
+        <small>On Form 1098, Mortgage Interest Statement or property tax records.</small>
+      </div>
+      <input type="number" min="0" step="0.01" name="real_estate_taxes" placeholder="$ Amount" aria-label="Real Estate Taxes Paid">
+    </div>
 
-<div class="expense">
-<div>
-<strong>DMV Tags</strong>
-<small>Use DMV receipts. Enter the potentially deductible vehicle license fee portion.</small>
-</div>
-<input type="number" min="0" step="0.01" name="dmv_tags" placeholder="$ Amount" aria-label="DMV Tags">
-</div>
+    <div class="expense">
+      <div>
+        <strong>DMV Tags</strong>
+        <small>Use DMV receipts. Enter the potentially deductible vehicle license fee portion.</small>
+      </div>
+      <input type="number" min="0" step="0.01" name="dmv_tags" placeholder="$ Amount" aria-label="DMV Tags">
+    </div>
 
-<div class="expense">
-<div>
-<strong>Gifts to Charity</strong>
-<small>Cash or non-cash donations. Receipts required; up to $500 as specified by this worksheet.</small>
-</div>
-<input type="number" min="0" step="0.01" name="charitable_gifts" placeholder="$ Amount" aria-label="Gifts to Charity">
-</div>
+    <div class="expense">
+      <div>
+        <strong>Gifts to Charity</strong>
+        <small>Cash or non-cash donations. Receipts required; up to $500 as specified by this worksheet.</small>
+      </div>
+      <input type="number" min="0" step="0.01" name="charitable_gifts" placeholder="$ Amount" aria-label="Gifts to Charity">
+    </div>
 
-<div class="expense">
-<div>
-<strong>Gambling Losses</strong>
-<small>Cannot exceed gambling winnings reported on Form W-2G.</small>
-</div>
-<input type="number" min="0" step="0.01" name="gambling_losses" placeholder="$ Amount" aria-label="Gambling Losses">
-</div>
+    <div class="expense">
+      <div>
+        <strong>Gambling Losses</strong>
+        <small>Cannot exceed gambling winnings reported on Form W-2G.</small>
+      </div>
+      <input type="number" min="0" step="0.01" name="gambling_losses" placeholder="$ Amount" aria-label="Gambling Losses">
+    </div>
 
-<div class="expense">
-<div>
-<strong>Medical Expenses</strong>
-<small>Include out-of-pocket medical, dental, vision, and premiums. Only the amount exceeding 7.5% of AGI is included in the final calculation.</small>
-</div>
-<input type="number" min="0" step="0.01" name="medical_expenses" placeholder="$ Amount" aria-label="Medical Expenses">
-</div>
+    <div class="expense">
+      <div>
+        <strong>Medical Expenses</strong>
+        <small>Include out-of-pocket medical, dental, vision, and premiums. Only the amount exceeding 7.5% of AGI is included in the final calculation.</small>
+      </div>
+      <input type="number" min="0" step="0.01" name="medical_expenses" placeholder="$ Amount" aria-label="Medical Expenses">
+    </div>
 
-</div>
+  </div>
 
-<div class="field">
-<label for="other_expenses">Other Qualified Expenses</label>
-<textarea id="other_expenses" name="other_qualified_expenses" placeholder="List each expense and its amount."></textarea>
-</div>
-
-</section>
-
-<section class="card">
-
-<p class="question">Warning</p>
-
-<div class="note warning">
-<strong>You must include your Form 1099-G (state refund from last year) if you itemize. 
-    As that may be taxable income.
-</strong>
-</div>
+  <div class="field">
+    <label for="other_expenses">Other Qualified Expenses</label>
+    <textarea id="other_expenses" name="other_qualified_expenses" placeholder="List each expense and its amount."></textarea>
+  </div>
 
 </section>
 
 <section class="card">
 
-<p class="question">Notes and Important Information</p>
+  <p class="question">Warning</p>
 
-<ul>
-<li>Itemized deductions do not interfere with self-employment expenses. You may claim one or the other, or both, when eligible.</li>
-<li>Do not include Form 1098-E student loan interest in itemized deductions.</li>
-<li>You may not deduct the same expenses both here and under self-employment.</li>
-<li>State and local tax (SALT) is limited to $40,000 and will be calculated during preparation.</li>
-<li>The final itemized deduction will be calculated once all qualified expenses are included.</li>
-</ul>
+  <div class="note warning">
+    <strong>
+      You must include your Form 1099-G (state refund from last year) if you itemize. As that may be taxable income.
+    </strong>
+  </div>
 
-<div class="field">
-<label for="itemized_notes">Additional Notes</label>
-<textarea id="itemized_notes" name="notes" placeholder="Add any additional information or questions."></textarea>
-</div>
+</section>
+
+<section class="card">
+
+  <p class="question">Notes and Important Information</p>
+
+  <ul>
+    <li>Itemized deductions do not interfere with self-employment expenses. You may claim one or the other, or both, when eligible.</li>
+    <li>Do not include Form 1098-E student loan interest in itemized deductions.</li>
+    <li>You may not deduct the same expenses both here and under self-employment.</li>
+    <li>State and local tax (SALT) is limited to $40,000 and will be calculated during preparation.</li>
+    <li>The final itemized deduction will be calculated once all qualified expenses are included.</li>
+  </ul>
+
+  <div class="field">
+    <label for="itemized_notes">Additional Notes</label>
+    <textarea id="itemized_notes" name="notes" placeholder="Add any additional information or questions."></textarea>
+  </div>
 
 </section>
 
@@ -208,16 +579,16 @@ button,.home{display:none}
 <script>
 document.getElementById('clearForm').addEventListener('click',function(){
 
-    const confirmed = confirm(
-        'Are you sure you want to clear the entire form?\n\n' +
-        'All entered information and selections will be permanently erased.'
-    );
+  const confirmed = confirm(
+    'Are you sure you want to clear the entire form?\n\n' +
+    'All entered information and selections will be permanently erased.'
+  );
 
-    if(!confirmed){
-        return;
-    }
+  if(!confirmed){
+    return;
+  }
 
-    document.getElementById('itemizedForm').reset();
+  document.getElementById('itemizedForm').reset();
 
 });
 </script>

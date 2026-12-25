@@ -1,28 +1,1652 @@
+
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"><meta name="theme-color" content="#101827"><title>Self Employment</title>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#101827">
+<title>Self Employment</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💼</text></svg>">
+
 <style>
-:root{--bg:#101827;--panel:#1c293b;--panel2:#243449;--line:#40516a;--text:#f1f5f9;--muted:#aab7c8;--accent:#3985e8}*{box-sizing:border-box}body{margin:0;padding:12px;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}.wrap{max-width:950px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.top h1{font-size:22px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.btn{padding:11px 15px;border:1px solid var(--line);border-radius:7px;background:var(--panel2);color:white;text-decoration:none;font-weight:bold;cursor:pointer}.primary{background:var(--accent);border-color:var(--accent)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;margin-bottom:12px;overflow:hidden}.title{padding:13px;background:var(--panel2);border-bottom:1px solid var(--line);font-weight:bold}.instructions,.business,.vehicle{padding:14px;line-height:1.5;font-size:14px}.business{border-top:1px solid var(--line)}.options{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0}.option{display:inline-flex;align-items:center;gap:5px;font-size:13px;min-height:25px}input[type=radio],input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}input[type=text],input[type=number],input[type=date]{width:100%;min-width:0;padding:10px;border:1px solid var(--line);border-radius:6px;background:#101c2b;color:white;font:inherit}.identity{display:grid;grid-template-columns:1fr 160px;gap:12px;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:8px;margin-bottom:12px}.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}.counts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:14px}.counts label,.vehicle label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}.cash{padding:0 14px 14px}.cash input{max-width:350px}.table-wrap{overflow-x:auto;padding:0 10px 12px}.expenses{width:100%;min-width:650px;border-collapse:collapse;font-size:13px}.expenses th,.expenses td{border:1px solid var(--line);padding:8px;text-align:left}.expenses th{background:var(--panel2)}.expenses input{min-width:80px}.scope{font-size:12px;color:var(--muted);font-style:italic}.vehicle h2{font-size:17px;font-style:italic;margin:0 0 12px}.vehicle-grid,.mileage{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.small{font-size:12px;color:var(--muted)}.vquestion{padding:12px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.vquestion>span{flex:1;font-size:14px}.disclaimer{text-align:center;font-size:13px;font-weight:bold;padding:12px}@media(max-width:600px){body{padding:8px}.identity{grid-template-columns:1fr 130px}.counts,.vehicle-grid,.mileage{grid-template-columns:1fr}.top h1{font-size:19px}}
-@media print{@page{size:letter;margin:.4in}body{background:white;color:black;padding:0}.toolbar,.top a{display:none!important}.wrap{max-width:none}.panel,.identity{background:white;border-color:#888;break-inside:avoid}.title,.expenses th{background:#eee;color:black}.instructions,.business,.vehicle{color:black}.scope,.small{color:#333}input{background:white!important;color:black!important;border-color:#888}input[type=radio],input[type=checkbox]{print-color-adjust:exact;-webkit-print-color-adjust:exact}.expenses td,.expenses th{border-color:#888}}
-</style></head><body><main class="wrap"><div class="top"><h1>Self Employment</h1><a class="btn" href="index.html">← Home</a></div><div class="toolbar"><button class="btn primary" onclick="window.print()">Save as PDF</button><button class="btn" onclick="if(confirm('Clear all answers?'))document.getElementById('form').reset()">Clear Form</button></div>
-<form id="form"><div class="identity"><div><label class="field">Name</label><input type="text" name="name"></div><div><label class="field">Date</label><input type="date" name="date"></div></div>
-<div class="panel"><div class="instructions">Please fill out this form if you have any of the following from self-employment income: 1099-NEC form(s), 1099-K form(s), 1099-MISC form(s), or cash income not reported elsewhere.</div><div class="business"><strong>Business Description:</strong><div class="options"><label class="option"><input type="checkbox" name="business_description" value="Taxi & limousine service (Uber / Lyft)">Taxi & limousine service (Uber / Lyft)</label><label class="option"><input type="checkbox" name="business_description" value="Other">Other</label></div><input type="text" name="business_other" placeholder="Describe other business"><div style="margin-top:14px"><label class="option"><input type="checkbox" name="multiple_businesses" value="Yes">Multiple: Please fill out an additional <em>Self Employment Tax Sheet</em></label></div></div>
-<div class="counts"><div><label>Number of 1099-NEC forms</label><input type="number" name="count_1099nec" min="0"></div><div><label>Number of 1099-K forms</label><input type="number" name="count_1099k" min="0"></div><div><label>Number of 1099-MISC forms</label><input type="number" name="count_1099misc" min="0"></div></div><div class="cash"><label>Other (Cash) Income Amount:</label><div style="display:flex;align-items:center;gap:7px;max-width:350px;margin-top:6px"><strong>$</strong><input type="number" name="cash_income" min="0" step="0.01"></div></div></div>
-<div class="panel"><div class="title">General Business Expenses</div><div class="instructions">If you drive a car, please see <em>Car and Truck Expenses</em> below before filling the table below.<br><br><strong><em>Please list total amounts of general expenses required for business operations.</em></strong></div><div class="table-wrap"><table class="expenses"><thead><tr><th>Expense Type</th><th>Expense Amount</th><th>Expense Type</th><th>Expense Amount</th></tr></thead><tbody>
-<tr><td>Advertising</td><td><input type="number" name="advertising" min="0" step=".01"></td><td>Office Expenses</td><td><input type="number" name="office" min="0" step=".01"></td></tr>
-<tr><td>Contract Labor</td><td class="scope">Out of Scope</td><td>Pension and Profit Sharing</td><td class="scope">Out of Scope</td></tr>
-<tr><td>Commission and Fees</td><td><input type="number" name="commission" min="0" step=".01"></td><td>a) Rent or Lease of Equipment<br>b) Rent or Lease of Property</td><td>a) <input type="number" name="equipment_rent" min="0" step=".01"><br>b) <input type="number" name="property_rent" min="0" step=".01"></td></tr>
-<tr><td>Depletion</td><td class="scope">Out of Scope</td><td>Repairs and Maintenance</td><td><input type="number" name="repairs" min="0" step=".01"></td></tr>
-<tr><td>Employee Benefits Programs</td><td class="scope">Out of Scope</td><td>Supplies</td><td><input type="number" name="supplies" min="0" step=".01"></td></tr>
-<tr><td>Health Insurance</td><td><input type="number" name="health_insurance" min="0" step=".01"></td><td>Taxes and Licenses</td><td><input type="number" name="taxes_licenses" min="0" step=".01"></td></tr>
-<tr><td>Insurance (other than health)</td><td><input type="number" name="other_insurance" min="0" step=".01"></td><td>Travel</td><td><input type="number" name="travel" min="0" step=".01"></td></tr>
-<tr><td>Mortgage Interest</td><td class="scope">Out of Scope</td><td>Meals and Entertainment</td><td class="scope">Out of Scope</td></tr>
-<tr><td>Other Interest</td><td><input type="number" name="other_interest" min="0" step=".01"></td><td>Utilities</td><td><input type="number" name="utilities" min="0" step=".01"></td></tr>
-<tr><td>Legal and Professional Services</td><td><input type="number" name="legal_professional" min="0" step=".01"></td><td>Wages</td><td><input type="number" name="wages" min="0" step=".01"></td></tr>
-<tr><td>Other Expenses:<br><input type="text" name="other_expense_description" placeholder="Description"></td><td><input type="number" name="other_expense_amount" min="0" step=".01" placeholder="Amount"></td><td></td><td></td></tr>
-</tbody></table></div></div>
-<div class="panel"><div class="vehicle"><h2>Car and Truck Expenses</h2><p>You may <strong>not</strong> enter all expenses related to the upkeep of a vehicle (gas, insurance, maintenance, etc.). To be in scope and if you have vehicle-related expenses, you may claim the standard mileage deduction at the following rates:<br><strong>January 1 – June 30:</strong> $0.725 per mile<br><strong>July 1 – December 31:</strong> $0.76 per mile.</p><div class="vehicle-grid"><div><label>Description of Vehicle:</label><input type="text" name="vehicle_description"></div><div><label>Date you placed your vehicle in service for business purposes:</label><input type="date" name="vehicle_service_date"></div></div><strong>Total Business Mileage:</strong><p class="small"><em>Do not include commuting mileage.</em></p><div class="mileage"><div><label>January 1, 2026 to June 30, 2026</label><input type="number" name="mileage_jan_june" min="0" step="1"></div><div><label>July 1 – December 31, 2026</label><input type="number" name="mileage_july_dec" min="0" step="1"></div></div>
-<div class="vquestion"><span>Do you or your spouse have another vehicle available for personal use?</span><div class="options"><label class="option"><input type="radio" name="other_vehicle" value="Yes">Yes</label><label class="option"><input type="radio" name="other_vehicle" value="No">No</label></div></div>
-<div class="vquestion"><span>Was this vehicle available for personal use during off-duty hours?</span><div class="options"><label class="option"><input type="radio" name="off_duty_use" value="Yes">Yes</label><label class="option"><input type="radio" name="off_duty_use" value="No">No</label></div></div>
-<div class="vquestion"><span>Do you have evidence to support your deduction?</span><div class="options"><label class="option"><input type="radio" name="evidence" value="Yes">Yes</label><label class="option"><input type="radio" name="evidence" value="No">No</label></div></div>
-<div class="vquestion"><span>If yes, is the evidence written?</span><div class="options"><label class="option"><input type="radio" name="written_evidence" value="Yes">Yes</label><label class="option"><input type="radio" name="written_evidence" value="No">No</label></div></div></div></div></form><div class="disclaimer">You are responsible for the information on your return. Please provide complete and accurate information.</div></main>
-</body></html>
+:root{
+  --bg:#101827;
+  --panel:#1c293b;
+  --panel2:#243449;
+  --line:#40516a;
+  --text:#f1f5f9;
+  --muted:#aab7c8;
+  --accent:#3985e8;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  padding:12px;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+
+.wrap{max-width:950px;margin:auto}
+
+.top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.top h1{font-size:22px}
+
+.toolbar{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin:12px 0;
+}
+
+.btn{
+  padding:11px 15px;
+  border:1px solid var(--line);
+  border-radius:7px;
+  background:var(--panel2);
+  color:white;
+  text-decoration:none;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.primary{
+  background:var(--accent);
+  border-color:var(--accent);
+}
+
+.panel{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:8px;
+  margin-bottom:12px;
+  overflow:hidden;
+}
+
+.title{
+  padding:13px;
+  background:var(--panel2);
+  border-bottom:1px solid var(--line);
+  font-weight:bold;
+}
+
+.instructions,.business,.vehicle{
+  padding:14px;
+  line-height:1.5;
+  font-size:14px;
+}
+
+.business{border-top:1px solid var(--line)}
+
+.options{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin:10px 0;
+}
+
+.option{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  font-size:13px;
+  min-height:25px;
+}
+
+input[type=radio],input[type=checkbox]{
+  width:18px;
+  height:18px;
+  accent-color:var(--accent);
+}
+
+input[type=text],
+input[type=number],
+input[type=date]{
+  width:100%;
+  min-width:0;
+  padding:10px;
+  border:1px solid var(--line);
+  border-radius:6px;
+  background:#101c2b;
+  color:white;
+  font:inherit;
+}
+
+input[readonly]{
+  background:#1c293b;
+  font-weight:bold;
+}
+
+.counts{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  padding:14px;
+}
+
+.counts label,.vehicle label{
+  display:block;
+  font-size:12px;
+  color:var(--muted);
+  margin-bottom:6px;
+}
+
+.cash{padding:0 14px 14px}
+.cash input{max-width:350px}
+
+.table-wrap{
+  overflow-x:auto;
+  padding:0 10px 12px;
+}
+
+.expenses{
+  width:100%;
+  min-width:650px;
+  border-collapse:collapse;
+  font-size:13px;
+}
+
+.expenses th,.expenses td{
+  border:1px solid var(--line);
+  padding:8px;
+  text-align:left;
+}
+
+.expenses th{background:var(--panel2)}
+.expenses input{min-width:80px}
+
+.scope{
+  font-size:12px;
+  color:var(--muted);
+  font-style:italic;
+}
+
+.rent-row{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin:4px 0;
+}
+
+.rent-row span{
+  flex:0 0 20px;
+  font-weight:bold;
+}
+
+.rent-row input{
+  flex:1;
+  min-width:0;
+}
+
+.other-expenses-cell{padding:10px!important}
+
+.other-expense-row{
+  display:grid;
+  grid-template-columns:1fr 1fr auto;
+  gap:10px;
+  align-items:end;
+  margin-bottom:10px;
+}
+
+.other-expense-header{margin-bottom:8px}
+
+.other-expense-header label{
+  display:block;
+  font-size:12px;
+  color:var(--muted);
+  margin-bottom:0;
+  font-weight:bold;
+}
+
+.remove-expense{
+  background:#7f2934;
+  border-color:#a33b48;
+  padding:10px 12px;
+  white-space:nowrap;
+}
+
+.scope-warning {
+  background: #422f16;
+  border: 1px solid #d99a32;
+  border-left: 5px solid #f0a52b;
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin: 18px 0;
+  color: #ffe6b3;
+}
+
+.scope-warning strong {
+  display: block;
+  color: #ffc65c;
+  font-size: 1.05rem;
+  margin-bottom: 6px;
+}
+
+.scope-warning p {
+  margin: 0;
+  line-height: 1.5;
+}
+.add-expense{margin-top:4px}
+
+.vehicle h2{
+  font-size:17px;
+  font-style:italic;
+  margin:0 0 12px;
+}
+
+.vehicle-grid,.mileage{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin:14px 0;
+}
+
+.small{
+  font-size:12px;
+  color:var(--muted);
+}
+
+.vquestion{
+  padding:12px 0;
+  border-top:1px solid var(--line);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.vquestion>span{
+  flex:1;
+  font-size:14px;
+}
+
+.disclaimer{
+  text-align:center;
+  font-size:13px;
+  font-weight:bold;
+  padding:12px;
+}
+
+.tooltip{
+  position:relative;
+  display:inline-block;
+  margin-left:4px;
+  color:#3985e8;
+  font-weight:bold;
+  cursor:help;
+}
+
+.tooltip-text{
+  visibility:hidden;
+  opacity:0;
+  position:absolute;
+  z-index:10;
+  bottom:130%;
+  left:0;
+  width:250px;
+  padding:10px;
+  border:1px solid #40516a;
+  border-radius:6px;
+  background:#243449;
+  color:#f1f5f9;
+  font-size:12px;
+  font-weight:normal;
+  line-height:1.4;
+  transition:opacity .2s;
+}
+
+.tooltip:hover .tooltip-text,
+.tooltip:focus .tooltip-text{
+  visibility:visible;
+  opacity:1;
+}
+
+/* BUSINESS ACTIVITY CODE LOOKUP */
+
+.business-code-section{
+  padding:12px 14px 14px;
+  border-top:1px solid var(--line);
+}
+
+.business-code-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:9px;
+  font-size:14px;
+}
+
+.business-code-links{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.business-code-links a{
+  color:#79b5ff;
+  font-size:12px;
+  text-decoration:underline;
+}
+
+.business-code-search{
+  display:flex;
+  align-items:stretch;
+  gap:8px;
+}
+
+.business-code-search input{flex:1}
+
+.code-clear{
+  padding:9px 14px;
+  border:1px solid var(--line);
+  border-radius:6px;
+  background:#40516a;
+  color:#fff;
+  cursor:pointer;
+  font:inherit;
+}
+
+.code-results{
+  display:none;
+  max-height:260px;
+  overflow-y:auto;
+  border:1px solid var(--line);
+  border-radius:6px;
+  background:#101c2b;
+  margin:6px 0 10px;
+}
+
+.code-result{
+  display:block;
+  width:100%;
+  padding:10px;
+  text-align:left;
+  background:transparent;
+  color:var(--text);
+  border:0;
+  border-bottom:1px solid var(--line);
+  cursor:pointer;
+  font:inherit;
+}
+
+.code-result:last-child{border-bottom:0}
+.code-result:hover,.code-result:focus{background:var(--panel2)}
+.code-result strong{color:#79b5ff}
+
+.code-result small{
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+  margin-top:3px;
+}
+
+.business-code-fields{
+  display:grid;
+  grid-template-columns:150px 1fr;
+  gap:10px;
+  margin-top:10px;
+}
+
+.business-code-fields label{
+  display:block;
+  color:var(--muted);
+  font-size:12px;
+  margin-bottom:6px;
+}
+
+.code-status{
+  color:var(--muted);
+  font-size:11px;
+  margin-top:6px;
+}
+
+.code-status.success{color:#7bd88f}
+
+/* EXPENSE CALCULATOR */
+
+.calculator{padding:14px}
+
+.calculator-intro{
+  font-size:13px;
+  color:var(--muted);
+  margin:0 0 14px;
+  line-height:1.5;
+}
+
+.calculator-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding:11px 0;
+  border-bottom:1px solid var(--line);
+  font-size:14px;
+}
+
+.calculator-row:last-child{border-bottom:none}
+
+.calculator-row input{
+  width:160px;
+  text-align:right;
+}
+
+.calculator-total{
+  margin-top:8px;
+  padding:13px;
+  background:var(--panel2);
+  border:1px solid var(--line);
+  border-radius:7px;
+  font-weight:bold;
+}
+
+.calculator-total input{
+  font-size:16px;
+  font-weight:bold;
+}
+
+.out-of-scope-note{
+  padding:13px;
+  border-top:1px solid var(--line);
+  font-size:12px;
+  line-height:1.5;
+  color:var(--muted);
+}
+
+@media(max-width:600px){
+  body{padding:8px}
+  .counts,.vehicle-grid,.mileage{grid-template-columns:1fr}
+  .top h1{font-size:19px}
+
+  .other-expense-row{grid-template-columns:1fr 1fr}
+  .other-expense-row .remove-expense{grid-column:1/-1}
+
+  .other-expense-header{grid-template-columns:1fr 1fr}
+
+  .calculator-row{
+    align-items:flex-start;
+    flex-direction:column;
+    gap:6px;
+  }
+
+  .calculator-row input{width:100%}
+  .business-code-fields{grid-template-columns:1fr}
+}
+
+/* PRINT */
+
+@page{
+  size:letter portrait;
+  margin:0.4in 0.45in 0.45in;
+}
+
+@media print{
+
+  html,body{
+    background:#fff!important;
+    color:#000!important;
+    padding:0!important;
+    margin:0!important;
+    font-family:Arial,sans-serif!important;
+    font-size:9pt!important;
+    line-height:1.3!important;
+    -webkit-print-color-adjust:exact!important;
+    print-color-adjust:exact!important;
+  }
+
+  .wrap{
+    max-width:none!important;
+    width:100%!important;
+    margin:0!important;
+    padding:0!important;
+  }
+
+  .toolbar,.top a{display:none!important}
+
+  .top{
+    display:block!important;
+    margin:0 0 12px!important;
+    padding:0 0 9px!important;
+    border-bottom:2px solid #000!important;
+  }
+
+  .top h1{
+    color:#000!important;
+    font-size:19pt!important;
+    margin:0!important;
+  }
+
+  .panel{
+    background:#fff!important;
+    color:#000!important;
+    border:1px solid #777!important;
+    border-radius:0!important;
+    margin:0 0 12px!important;
+    box-shadow:none!important;
+    overflow:visible!important;
+    break-inside:auto;
+  }
+
+  .title{
+    background:#eaeaea!important;
+    color:#000!important;
+    border-bottom:1px solid #555!important;
+    padding:7px 10px!important;
+    font-size:11pt!important;
+    font-weight:bold!important;
+    break-after:avoid;
+  }
+
+  .instructions,.business,.vehicle{
+    color:#000!important;
+    background:#fff!important;
+    padding:10px!important;
+    font-size:9pt!important;
+    line-height:1.35!important;
+  }
+
+  .business{border-top:1px solid #999!important}
+
+  label,.vehicle p,.vehicle strong,
+  .instructions,.business,.scope,
+  .small,.disclaimer,.calculator-intro,
+  .out-of-scope-note{
+    color:#000!important;
+  }
+
+  .small,.scope{font-size:8pt!important}
+
+  input[type=text],
+  input[type=number],
+  input[type=date]{
+    background:#fff!important;
+    color:#000!important;
+    border:1px solid #777!important;
+    border-radius:2px!important;
+    padding:5px 6px!important;
+    font-size:9pt!important;
+    box-shadow:none!important;
+    -webkit-appearance:none;
+    appearance:none;
+  }
+
+  input[readonly]{
+    background:#fff!important;
+    font-weight:bold!important;
+  }
+
+  input[type=radio],
+  input[type=checkbox]{
+    width:11px!important;
+    height:11px!important;
+    margin:0 3px 0 0!important;
+    accent-color:#000!important;
+    vertical-align:middle!important;
+    -webkit-print-color-adjust:exact!important;
+    print-color-adjust:exact!important;
+  }
+
+  .options{
+    gap:12px!important;
+    margin:7px 0!important;
+  }
+
+  .option{
+    color:#000!important;
+    font-size:8.5pt!important;
+    min-height:0!important;
+  }
+
+  .counts{
+    padding:10px!important;
+    gap:10px!important;
+  }
+
+  .counts label,.vehicle label{
+    color:#000!important;
+    font-size:8pt!important;
+  }
+
+  .cash{padding:0 10px 10px!important}
+  .cash input{max-width:250px!important}
+
+  .table-wrap{
+    overflow:visible!important;
+    padding:0 7px 10px!important;
+  }
+
+  .expenses{
+    width:100%!important;
+    min-width:0!important;
+    table-layout:fixed!important;
+    border-collapse:collapse!important;
+    font-size:8pt!important;
+  }
+
+  .expenses th,.expenses td{
+    border:1px solid #888!important;
+    padding:5px!important;
+    color:#000!important;
+    vertical-align:middle!important;
+    overflow-wrap:break-word!important;
+  }
+
+  .expenses th{
+    background:#e5e5e5!important;
+    font-size:8pt!important;
+  }
+
+  .expenses th:nth-child(1),
+  .expenses th:nth-child(3){width:31%!important}
+
+  .expenses th:nth-child(2),
+  .expenses th:nth-child(4){width:19%!important}
+
+  .expenses input{
+    width:100%!important;
+    min-width:0!important;
+    padding:4px!important;
+    font-size:8pt!important;
+  }
+
+  .expenses td{break-inside:avoid}
+
+  .rent-row{
+    display:flex!important;
+    align-items:center!important;
+    gap:5px!important;
+  }
+
+  .rent-row span{
+    flex:0 0 16px!important;
+    color:#000!important;
+  }
+
+  .rent-row input{
+    flex:1!important;
+    min-width:0!important;
+  }
+
+  .other-expense-row{
+    grid-template-columns:1fr 1fr auto!important;
+    gap:8px!important;
+    margin-bottom:7px!important;
+    break-inside:avoid;
+  }
+
+  .other-expense-header{margin-bottom:6px!important}
+
+  .other-expense-header label{
+    color:#000!important;
+    font-size:8pt!important;
+  }
+
+  .remove-expense,.add-expense{display:none!important}
+
+  .scope{
+    font-style:italic!important;
+    font-size:7.5pt!important;
+  }
+
+  .vehicle h2{
+    color:#000!important;
+    font-size:11pt!important;
+    font-style:italic!important;
+    margin:0 0 10px!important;
+  }
+
+  .vehicle-grid,.mileage{
+    gap:12px!important;
+    margin:10px 0!important;
+  }
+
+  .vquestion{
+    border-top:1px solid #999!important;
+    padding:8px 0!important;
+    break-inside:avoid;
+  }
+
+  .vquestion>span{
+    color:#000!important;
+    font-size:8.5pt!important;
+  }
+
+  .vquestion .options{margin:0!important}
+  .vquestion .option{font-size:8pt!important}
+
+  .calculator{
+    padding:10px!important;
+    color:#000!important;
+  }
+
+  .calculator-row{
+    color:#000!important;
+    padding:7px 0!important;
+    break-inside:avoid;
+  }
+
+  .calculator-total{
+    background:#eee!important;
+    border:1px solid #777!important;
+  }
+
+  .calculator-total input{font-size:10pt!important}
+
+  .out-of-scope-note{
+    border-top:1px solid #999!important;
+    font-size:8pt!important;
+  }
+
+  .disclaimer{
+    color:#000!important;
+    font-size:8pt!important;
+    border-top:1px solid #999!important;
+    padding:8px!important;
+  }
+
+  .tooltip{display:none!important}
+
+  .business-code-links,.code-clear,.code-results{display:none!important}
+  .business-code-section{padding:8px 10px!important}
+  .business-code-header{color:#000!important}
+  .business-code-fields label,.code-status{color:#000!important}
+
+  *{
+    box-shadow:none!important;
+    text-shadow:none!important;
+  }
+
+  .panel,.vehicle-grid,.mileage,
+  .counts,.identity{
+    break-inside:auto;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="wrap">
+
+<div class="top">
+  <h1>💼 Self Employment</h1>
+  <a class="btn" href="index.html">← Home</a>
+</div>
+
+
+<div class="toolbar">
+  <button type="button" class="btn primary" onclick="window.print()">Save as PDF</button>
+  <button type="button" class="btn" onclick="clearForm()">Clear Form</button>
+</div>
+
+
+<p class="intro">
+Please complete this form if you received self-employment income, including income reported on Forms 1099-NEC, 1099-K, or 1099-MISC, as well as cash income not reported elsewhere. Complete a separate form for each type of business.
+</p>
+
+
+
+<form id="form">
+
+<!-- BUSINESS INFORMATION -->
+
+<div class="panel">
+
+
+
+<div class="business">
+
+<strong>Business Description:</strong>
+
+<div class="options">
+
+<label class="option">
+<input type="checkbox" id="taxiBusiness" name="business_description" value="Taxi & limousine service (Uber / Lyft)">
+Taxi & limousine service (Ridershares Like: Uber and Lyft)
+</label>
+
+<label class="option">
+<input type="checkbox" name="business_description" value="Other">
+Other
+</label>
+
+</div>
+
+<input type="text" name="business_other" placeholder="Describe other business">
+
+<div style="margin-top:14px">
+<label class="option">
+<input type="checkbox" name="multiple_businesses" value="Yes">
+Multiple: Please fill out one <em>Self Employment Tax Sheet</em> per business type
+</label>
+</div>
+
+</div>
+
+<!-- IRS BUSINESS ACTIVITY CODE SEARCH -->
+
+<div class="business-code-section">
+
+<div class="business-code-header">
+<strong>Search IRS Business Activity Codes</strong>
+
+<div class="business-code-links">
+<a href="https://www.irs.gov/instructions/i1040sc" target="_blank" rel="noopener noreferrer">Current IRS Schedule C Instructions</a>
+<a href="https://www.irs.gov/pub/irs-soi/18pf_business_codes.pdf" target="_blank" rel="noopener noreferrer">2018 IRS Code List (PDF)</a>
+</div>
+</div>
+
+<div class="business-code-search">
+<input
+  type="text"
+  id="businessActivitySearch"
+  placeholder="Search by business name, category, or six-digit code"
+  autocomplete="off"
+>
+<button type="button" id="clearBusinessCode" class="code-clear">Clear</button>
+</div>
+
+<div id="businessCodeResults" class="code-results"></div>
+
+<div class="business-code-fields">
+
+<div>
+<label for="businessCode">Selected Business Activity Code</label>
+<input
+  type="text"
+  id="businessCode"
+  name="business_code"
+  maxlength="6"
+  inputmode="numeric"
+  pattern="[0-9]{6}"
+  placeholder="Six-digit code"
+>
+</div>
+
+<div>
+<label for="businessActivityDescription">IRS Business Activity</label>
+<input
+  type="text"
+  id="businessActivityDescription"
+  name="business_activity_description"
+  placeholder="Business activity description"
+  readonly
+>
+</div>
+
+</div>
+
+<div id="businessCodeStatus" class="code-status"></div>
+
+</div>
+
+<div class="counts">
+
+<div>
+<label>Number of 1099-NEC forms</label>
+<input type="number" name="count_1099nec" min="0">
+</div>
+
+<div>
+<label>Number of 1099-K forms</label>
+<input type="number" name="count_1099k" min="0">
+</div>
+
+<div>
+<label>Number of 1099-MISC forms</label>
+<input type="number" name="count_1099misc" min="0">
+</div>
+
+</div>
+
+<div class="cash">
+<label>Other (Cash) Income Amount:</label>
+<div style="display:flex;align-items:center;gap:7px;max-width:350px;margin-top:6px">
+<strong>$</strong>
+<input type="number" name="cash_income" min="0" step="0.01">
+</div>
+</div>
+
+</div>
+
+<!-- GENERAL BUSINESS EXPENSES -->
+
+<div class="panel">
+
+<div class="title">General Business Expenses</div>
+
+<div class="instructions">
+If you drive a car, please see <em>Car and Truck Expenses</em> below before filling the table below.
+<br><br>
+<strong><em>Please list total amounts of general expenses required for business operations.</em></strong>
+</div>
+
+<div class="table-wrap">
+
+<table class="expenses">
+
+<thead>
+<tr>
+<th>Expense Type</th>
+<th>Expense Amount</th>
+<th>Expense Type</th>
+<th>Expense Amount</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td>Advertising</td>
+<td><input type="number" name="advertising" class="itemized-expense" min="0" step=".01"></td>
+<td>Office Expenses</td>
+<td><input type="number" name="office" class="itemized-expense" min="0" step=".01"></td>
+</tr>
+
+<tr>
+<td>Contract Labor</td>
+<td class="scope">Out of Scope</td>
+<td>Pension and Profit Sharing</td>
+<td class="scope">Out of Scope</td>
+</tr>
+
+<tr>
+<td>Commission and Fees</td>
+<td><input type="number" name="commission" class="itemized-expense" min="0" step=".01"></td>
+<td>Rent or Lease of Equipment<br>Rent or Lease of Property</td>
+<td>
+  <div class="rent-row">
+    <span>a)</span>
+    <input type="number" name="equipment_rent" class="itemized-expense" min="0" step=".01">
+  </div>
+  <div class="rent-row">
+    <span>b)</span>
+    <input type="number" name="property_rent" class="itemized-expense" min="0" step=".01">
+  </div>
+</td>
+</tr>
+
+<tr>
+<td>Depletion</td>
+<td class="scope">Out of Scope</td>
+<td>Repairs and Maintenance</td>
+<td><input type="number" name="repairs" class="itemized-expense" min="0" step=".01"></td>
+</tr>
+
+<tr>
+<td>Employee Benefits Programs</td>
+<td class="scope">Out of Scope</td>
+<td>Supplies</td>
+<td><input type="number" name="supplies" class="itemized-expense" min="0" step=".01"></td>
+</tr>
+
+<tr>
+<td>Health Insurance</td>
+<td><input type="number" name="health_insurance" class="itemized-expense" min="0" step=".01"></td>
+<td>Taxes and Licenses</td>
+<td><input type="number" name="taxes_licenses" class="itemized-expense" min="0" step=".01"></td>
+</tr>
+
+<tr>
+<td>Insurance (other than health)</td>
+<td><input type="number" name="other_insurance" class="itemized-expense" min="0" step=".01"></td>
+<td>Travel</td>
+<td><input type="number" name="travel" class="itemized-expense" min="0" step=".01"></td>
+</tr>
+
+<tr>
+<td>Mortgage Interest</td>
+<td class="scope">Out of Scope</td>
+<td>Meals and Entertainment</td>
+<td class="scope">Out of Scope</td>
+</tr>
+
+<tr>
+<td>Other Interest</td>
+<td><input type="number" name="other_interest" class="itemized-expense" min="0" step=".01"></td>
+<td>Utilities</td>
+<td><input type="number" name="utilities" class="itemized-expense" min="0" step=".01"></td>
+</tr>
+
+<tr>
+<td>Legal and Professional Services</td>
+<td><input type="number" name="legal_professional" class="itemized-expense" min="0" step=".01"></td>
+<td>Wages</td>
+<td><input type="number" name="wages" class="itemized-expense" min="0" step=".01"></td>
+</tr>
+
+<!-- OTHER EXPENSES -->
+
+<tr>
+<td colspan="4" class="other-expenses-cell">
+
+<div class="other-expense-row other-expense-header">
+  <div><label>Other Expenses:</label></div>
+  <div></div>
+</div>
+
+<div id="other-expenses-list">
+
+<div class="other-expense-row">
+  <div>
+    <input type="text" name="other_expense_description[]" placeholder="Description">
+  </div>
+  <div>
+    <input type="number" name="other_expense_amount[]" class="itemized-expense" min="0" step=".01" placeholder="Amount">
+  </div>
+  <button type="button" class="btn remove-expense" onclick="removeOtherExpense(this)">Remove</button>
+</div>
+
+</div>
+
+<button type="button" class="btn primary add-expense" onclick="addOtherExpense()">+ Add Other Expense</button>
+
+</td>
+</tr>
+
+</tbody>
+</table>
+
+</div>
+</div>
+
+<!-- CAR AND TRUCK EXPENSES -->
+
+<div class="panel">
+
+<div class="vehicle">
+
+<h2>Car and Truck Expenses</h2>
+
+<p>
+You may <strong>not</strong> enter all expenses related to the upkeep of a vehicle (gas, insurance, maintenance, etc.). To be in scope and if you have vehicle-related expenses, you may claim the standard mileage deduction at the following rates:
+</p>
+
+<div class="vehicle-grid">
+
+<div>
+<label>
+Description of Vehicle
+<span class="tooltip" tabindex="0" aria-label="Examples of vehicle descriptions">
+(?)
+<span class="tooltip-text">
+Enter the vehicle's make, model, or type. Examples: SUV, Subaru Outback, Tesla Model 3, Toyota Camry, Honda Civic, or Ford F-150.
+</span>
+</span>
+</label>
+<input type="text" name="vehicle_description">
+</div>
+
+<div>
+<label>Date you placed your vehicle in service for business purposes:</label>
+<input
+  type="text"
+  name="vehicle_service_date"
+  placeholder="MM/DD/YYYY"
+  maxlength="10"
+  inputmode="numeric"
+  pattern="[0-9]{2}/[0-9]{2}/[0-9]{4}"
+>
+</div>
+
+</div>
+
+<strong>Total Business Mileage:</strong>
+
+<p class="small"><em>Do not include commuting mileage.</em></p>
+
+<p>
+<strong>January 1 – June 30:</strong> $0.725 per mile
+&nbsp;&nbsp;|&nbsp;&nbsp;
+<strong>July 1 – December 31:</strong> $0.76 per mile
+</p>
+
+<div class="mileage">
+
+<div>
+<label>January 1, 2026 to June 30, 2026</label>
+<input type="number" name="mileage_jan_june" class="mileage-input" min="0" step="1">
+</div>
+
+<div>
+<label>July 1 – December 31, 2026</label>
+<input type="number" name="mileage_july_dec" class="mileage-input" min="0" step="1">
+</div>
+
+</div>
+
+<div class="vquestion">
+<span>Do you or your spouse have another vehicle available for personal use?</span>
+<div class="options">
+<label class="option"><input type="radio" name="other_vehicle" value="Yes">Yes</label>
+<label class="option"><input type="radio" name="other_vehicle" value="No">No</label>
+</div>
+</div>
+
+<div class="vquestion">
+<span>Was this vehicle available for personal use during off-duty hours?</span>
+<div class="options">
+<label class="option"><input type="radio" name="off_duty_use" value="Yes">Yes</label>
+<label class="option"><input type="radio" name="off_duty_use" value="No">No</label>
+</div>
+</div>
+
+<div class="vquestion">
+<span>Do you have evidence to support your deduction?</span>
+<div class="options">
+<label class="option"><input type="radio" name="evidence" value="Yes">Yes</label>
+<label class="option"><input type="radio" name="evidence" value="No">No</label>
+</div>
+</div>
+
+<div class="vquestion">
+<span>If yes, is the evidence written?</span>
+<div class="options">
+<label class="option"><input type="radio" name="written_evidence" value="Yes">Yes</label>
+<label class="option"><input type="radio" name="written_evidence" value="No">No</label>
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- BUSINESS EXPENSE CALCULATOR -->
+
+<div class="panel">
+
+<div class="title">Business Expense Calculator</div>
+
+<div class="calculator">
+
+<p class="calculator-intro">
+General business expenses and mileage expenses are calculated separately. Both amounts are then added together to determine total business expenses.
+</p>
+
+<div class="calculator-row">
+  <strong>Total General Business Expenses:</strong>
+  <input type="text" id="totalItemizedExpenses" readonly value="$0">
+</div>
+
+<div class="calculator-row">
+  <strong>Total Mileage Expenses:</strong>
+  <input type="text" id="totalMileageExpenses" readonly value="$0">
+</div>
+
+<div class="calculator-row calculator-total">
+  <strong>Total Business Expenses:</strong>
+  <input type="text" id="totalBusinessExpenses" readonly value="$0">
+</div>
+
+</div>
+</div>
+
+<div class="scope-warning">
+  <strong>⚠️ Out-of-Scope Reminder</strong>
+  <p>
+    Businesses with individual asset purchases over $2,500, business use of home,
+    expenses over $50,000, or a net loss are out of scope.
+  </p>
+</div>
+
+</form>
+
+<div class="disclaimer">
+You are responsible for the information on your return. Please provide complete and accurate information.
+</div>
+
+</main>
+
+<script>
+
+/* IRS BUSINESS ACTIVITY CODES */
+
+const businessCodes = [
+  {category:"Transportation and Warehousing",code:"485300",description:"Taxi, limousine, & ridesharing service"},
+  {category:"Agriculture, Forestry, Hunting and Fishing",code:"110000",description:"Agriculture, forestry, hunting and fishing"},
+  {category:"Agriculture, Forestry, Hunting and Fishing",code:"111000",description:"Crop production"},
+  {category:"Mining",code:"211110",description:"Oil and gas extraction"},
+  {category:"Mining",code:"211120",description:"Crude petroleum extraction"},
+  {category:"Mining",code:"211130",description:"Natural gas extraction"},
+  {category:"Mining",code:"212000",description:"Mining (except oil and gas)"},
+  {category:"Utilities",code:"221000",description:"Utilities"},
+  {category:"Construction",code:"230000",description:"Construction"},
+  {category:"Construction",code:"236000",description:"Construction of buildings"},
+  {category:"Manufacturing",code:"310000",description:"Manufacturing"},
+  {category:"Manufacturing",code:"323100",description:"Printing and related support activities"},
+  {category:"Manufacturing",code:"339110",description:"Medical equipment and supplies manufacturing"},
+  {category:"Wholesale Trade",code:"423000",description:"Merchant wholesalers, durable goods"},
+  {category:"Wholesale Trade",code:"424000",description:"Merchant wholesalers, nondurable goods"},
+  {category:"Retail Trade",code:"441100",description:"Automobile dealers"},
+  {category:"Retail Trade",code:"442000",description:"Furniture and home furnishings stores"},
+  {category:"Retail Trade",code:"444100",description:"Building materials and supplies dealers"},
+  {category:"Retail Trade",code:"445100",description:"Grocery stores"},
+  {category:"Retail Trade",code:"445200",description:"Specialty food stores"},
+  {category:"Retail Trade",code:"446110",description:"Pharmacies and drug stores"},
+  {category:"Retail Trade",code:"446199",description:"All other health and personal care stores"},
+  {category:"Retail Trade",code:"448000",description:"Clothing and clothing accessories stores"},
+  {category:"Retail Trade",code:"451110",description:"Sporting goods stores"},
+  {category:"Retail Trade",code:"451211",description:"Book stores"},
+  {category:"Retail Trade",code:"452000",description:"General merchandise stores"},
+  {category:"Retail Trade",code:"453000",description:"Miscellaneous store retailers"},
+  {category:"Retail Trade",code:"453220",description:"Gift, novelty, and souvenir stores"},
+  {category:"Retail Trade",code:"453310",description:"Used merchandise stores"},
+  {category:"Retail Trade",code:"454110",description:"Electronic shopping and mail-order houses"},
+  {category:"Transportation and Warehousing",code:"480000",description:"Transportation"},
+  {category:"Transportation and Warehousing",code:"485000",description:"Transit and ground passenger transportation"},
+  {category:"Transportation and Warehousing",code:"493000",description:"Warehousing and storage"},
+  {category:"Information",code:"511110",description:"Newspaper publishers (except Internet)"},
+  {category:"Information",code:"511120",description:"Periodical publishers (except Internet)"},
+  {category:"Information",code:"511130",description:"Book publishers (except Internet)"},
+  {category:"Information",code:"511140",description:"Directory and mailing list publishers (except Internet)"},
+  {category:"Information",code:"511190",description:"Other publishers (except Internet)"},
+  {category:"Information",code:"512000",description:"Motion picture and sound recording industries"},
+  {category:"Information",code:"515100",description:"Radio and television broadcasting (except Internet)"},
+  {category:"Information",code:"517000",description:"Telecommunications"},
+  {category:"Information",code:"519100",description:"Other information services"},
+  {category:"Information",code:"519130",description:"Internet publishing and broadcast"},
+  {category:"Information",code:"518210",description:"Data processing, hosting, and related services"},
+  {category:"Finance and Insurance",code:"522100",description:"Depository credit intermediation"},
+  {category:"Finance and Insurance",code:"522200",description:"Nondepository credit intermediation"},
+  {category:"Finance and Insurance",code:"522110",description:"Credit card issuing"},
+  {category:"Finance and Insurance",code:"522220",description:"Sales financing"},
+  {category:"Finance and Insurance",code:"522291",description:"Consumer lending"},
+  {category:"Finance and Insurance",code:"522292",description:"Real estate credit"},
+  {category:"Finance and Insurance",code:"522298",description:"Other nondepository credit intermediation"},
+  {category:"Finance and Insurance",code:"523000",description:"Securities, commodity contracts, and other financial investments"},
+  {category:"Finance and Insurance",code:"523920",description:"Portfolio management"},
+  {category:"Finance and Insurance",code:"523930",description:"Investment advice"},
+  {category:"Finance and Insurance",code:"524113",description:"Direct life insurance carriers"},
+  {category:"Finance and Insurance",code:"524114",description:"Direct health and medical insurance carriers"},
+  {category:"Finance and Insurance",code:"524126",description:"Direct property and casualty insurance carriers"},
+  {category:"Finance and Insurance",code:"524130",description:"Reinsurance carriers"},
+  {category:"Finance and Insurance",code:"524292",description:"Third-party administration of insurance and pension funds"},
+  {category:"Finance and Insurance",code:"524298",description:"All other insurance-related activities"},
+  {category:"Finance and Insurance",code:"525100",description:"Insurance and employee benefit funds"},
+  {category:"Finance and Insurance",code:"525920",description:"Trusts, estates, and agency accounts"},
+  {category:"Finance and Insurance",code:"525990",description:"Other financial vehicles"},
+  {category:"Real Estate and Rental Leasing",code:"531110",description:"Lessors of residential buildings and dwellings"},
+  {category:"Real Estate and Rental Leasing",code:"531120",description:"Lessors of nonresidential buildings"},
+  {category:"Real Estate and Rental Leasing",code:"531190",description:"Lessors of other real estate property"},
+  {category:"Real Estate and Rental Leasing",code:"531310",description:"Real estate property managers"},
+  {category:"Real Estate and Rental Leasing",code:"531390",description:"Other activities related to real estate"},
+  {category:"Real Estate and Rental Leasing",code:"532000",description:"Rental and leasing services"},
+  {category:"Real Estate and Rental Leasing",code:"532420",description:"Office machinery and equipment rental and leasing"},
+  {category:"Real Estate and Rental Leasing",code:"533110",description:"Lessors of nonfinancial intangible assets"},
+  {category:"Professional, Scientific, and Technical Services",code:"541100",description:"Legal services"},
+  {category:"Professional, Scientific, and Technical Services",code:"541200",description:"Accounting, tax preparation, bookkeeping, and payroll services"},
+  {category:"Professional, Scientific, and Technical Services",code:"541300",description:"Architectural, engineering, and related services"},
+  {category:"Professional, Scientific, and Technical Services",code:"541380",description:"Testing laboratories"},
+  {category:"Professional, Scientific, and Technical Services",code:"541511",description:"Custom computer programming services"},
+  {category:"Professional, Scientific, and Technical Services",code:"541519",description:"Other computer-related services"},
+  {category:"Professional, Scientific, and Technical Services",code:"541610",description:"Management consulting services"},
+  {category:"Professional, Scientific, and Technical Services",code:"541700",description:"Scientific research and development services"},
+  {category:"Professional, Scientific, and Technical Services",code:"541800",description:"Advertising and related services"},
+  {category:"Professional, Scientific, and Technical Services",code:"541860",description:"Direct mail advertising"},
+  {category:"Professional, Scientific, and Technical Services",code:"541900",description:"Other professional, scientific, and technical services"},
+  {category:"Management of Companies and Enterprises",code:"551111",description:"Offices of bank holding companies"},
+  {category:"Management of Companies and Enterprises",code:"551112",description:"Offices of other holding companies"},
+  {category:"Administrative and Support Services",code:"561000",description:"Administrative and support services"},
+  {category:"Administrative and Support Services",code:"561300",description:"Employment services"},
+  {category:"Administrative and Support Services",code:"561439",description:"Other business service centers"},
+  {category:"Administrative and Support Services",code:"561499",description:"All other business support services"},
+  {category:"Administrative and Support Services",code:"561500",description:"Travel arrangement and reservation services"},
+  {category:"Administrative and Support Services",code:"561520",description:"Tour operators"},
+  {category:"Administrative and Support Services",code:"561700",description:"Services to buildings and dwellings"},
+  {category:"Waste Management and Remediation Services",code:"562000",description:"Waste management and remediation services"},
+  {category:"Educational Services",code:"611420",description:"Computer training"},
+  {category:"Educational Services",code:"611430",description:"Professional and management development training"},
+  {category:"Educational Services",code:"611600",description:"Other schools and instruction"},
+  {category:"Educational Services",code:"611710",description:"Educational support services"},
+  {category:"Healthcare and Social Assistance",code:"621110",description:"Offices of physicians"},
+  {category:"Healthcare and Social Assistance",code:"621300",description:"Offices of other health practitioners"},
+  {category:"Healthcare and Social Assistance",code:"621400",description:"Outpatient care centers"},
+  {category:"Healthcare and Social Assistance",code:"621500",description:"Medical and diagnostic laboratories"},
+  {category:"Healthcare and Social Assistance",code:"621610",description:"Home health care services"},
+  {category:"Healthcare and Social Assistance",code:"621910",description:"Ambulance services"},
+  {category:"Healthcare and Social Assistance",code:"621990",description:"All other ambulatory health care services"},
+  {category:"Healthcare and Social Assistance",code:"623000",description:"Nursing and residential care facilities"},
+  {category:"Healthcare and Social Assistance",code:"623990",description:"Other residential care facilities"},
+  {category:"Healthcare and Social Assistance",code:"624100",description:"Individual and family services"},
+  {category:"Healthcare and Social Assistance",code:"624200",description:"Community food and housing, and emergency relief services"},
+  {category:"Healthcare and Social Assistance",code:"624310",description:"Vocational rehabilitation services"},
+  {category:"Healthcare and Social Assistance",code:"624410",description:"Child day care services"},
+  {category:"Arts, Entertainment, and Recreation",code:"711110",description:"Theater companies and dinner theaters"},
+  {category:"Arts, Entertainment, and Recreation",code:"711120",description:"Dance companies"},
+  {category:"Arts, Entertainment, and Recreation",code:"711130",description:"Musical groups and artists"},
+  {category:"Arts, Entertainment, and Recreation",code:"711190",description:"Other performing art companies"},
+  {category:"Arts, Entertainment, and Recreation",code:"711210",description:"Spectator sports"},
+  {category:"Arts, Entertainment, and Recreation",code:"711300",description:"Promoters of performing arts, sports and similar events"},
+  {category:"Arts, Entertainment, and Recreation",code:"713110",description:"Amusement and theme parks"},
+  {category:"Arts, Entertainment, and Recreation",code:"713200",description:"Gambling industries"},
+  {category:"Arts, Entertainment, and Recreation",code:"713910",description:"Golf courses and country clubs"},
+  {category:"Arts, Entertainment, and Recreation",code:"713940",description:"Fitness and recreational sports centers"},
+  {category:"Arts, Entertainment, and Recreation",code:"713990",description:"All other amusement and recreation industries"},
+  {category:"Accommodation and Food Services",code:"721000",description:"Accommodation"},
+  {category:"Accommodation and Food Services",code:"721110",description:"Hotels and motels"},
+  {category:"Accommodation and Food Services",code:"721210",description:"RV parks and recreational camps"},
+  {category:"Accommodation and Food Services",code:"721310",description:"Rooming and boarding houses, dormitories, and workers' camps"},
+  {category:"Accommodation and Food Services",code:"722320",description:"Caterers"},
+  {category:"Accommodation and Food Services",code:"722440",description:"Drinking places (alcoholic beverages)"},
+  {category:"Accommodation and Food Services",code:"722511",description:"Full-service restaurants"},
+  {category:"Accommodation and Food Services",code:"722513",description:"Limited-service restaurants"},
+  {category:"Accommodation and Food Services",code:"722514",description:"Cafeterias and buffets"},
+  {category:"Accommodation and Food Services",code:"722515",description:"Snack and non-alcoholic beverage bars"},
+  {category:"Other Services",code:"811000",description:"Repair and maintenance"},
+  {category:"Other Services",code:"812300",description:"Drycleaning and laundry services"},
+  {category:"Other Services",code:"812900",description:"Other personal services"},
+  {category:"Other Services",code:"812930",description:"Parking lots and garages"},
+  {category:"Other",code:"900001",description:"Investment activities of section 501(c)(7), (9), or (17) organizations"},
+  {category:"Other",code:"900002",description:"Rental of personal property"},
+  {category:"Other",code:"900003",description:"Passive income activities with controlled organizations"}
+];
+
+/* BUSINESS CODE SEARCH */
+
+const businessSearch = document.getElementById('businessActivitySearch');
+const businessResults = document.getElementById('businessCodeResults');
+const businessCodeInput = document.getElementById('businessCode');
+const businessDescriptionInput = document.getElementById('businessActivityDescription');
+const businessStatus = document.getElementById('businessCodeStatus');
+const taxiCheckbox = document.getElementById('taxiBusiness');
+
+function selectBusinessCode(item){
+  businessSearch.value = item.description;
+  businessCodeInput.value = item.code;
+  businessDescriptionInput.value = item.description;
+  businessResults.style.display = 'none';
+
+  businessStatus.textContent =
+    `Selected: ${item.description} (${item.code})`;
+
+  businessStatus.className = 'code-status success';
+}
+
+function showBusinessResults(){
+  const query = businessSearch.value.trim().toLowerCase();
+
+  businessResults.innerHTML = '';
+
+  const matches = businessCodes.filter(item =>
+    item.description.toLowerCase().includes(query) ||
+    item.category.toLowerCase().includes(query) ||
+    item.code.includes(query)
+  ).slice(0,50);
+
+  if(!matches.length){
+    businessResults.style.display = 'none';
+    businessStatus.textContent = 'No matching business activity codes found.';
+    businessStatus.className = 'code-status';
+    return;
+  }
+
+  matches.forEach(item=>{
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'code-result';
+
+    const description = document.createElement('strong');
+    description.textContent = item.description;
+
+    const details = document.createElement('small');
+    details.textContent = `${item.category} • Code: ${item.code}`;
+
+    button.appendChild(description);
+    button.appendChild(details);
+
+    button.addEventListener('click',()=>{
+      selectBusinessCode(item);
+    });
+
+    businessResults.appendChild(button);
+  });
+
+  businessResults.style.display = 'block';
+  businessStatus.textContent =
+    `${matches.length} result${matches.length===1?'':'s'} shown.`;
+
+  businessStatus.className = 'code-status';
+}
+
+businessSearch.addEventListener('input',showBusinessResults);
+businessSearch.addEventListener('focus',showBusinessResults);
+
+/* MANUAL CODE ENTRY */
+
+businessCodeInput.addEventListener('input',()=>{
+  const code = businessCodeInput.value.replace(/\D/g,'').slice(0,6);
+  businessCodeInput.value = code;
+
+  const match = businessCodes.find(item=>item.code===code);
+
+  if(match){
+    businessSearch.value = match.description;
+    businessDescriptionInput.value = match.description;
+
+    businessStatus.textContent =
+      `Selected: ${match.description} (${match.code})`;
+
+    businessStatus.className = 'code-status success';
+  }else if(code.length===6){
+    businessDescriptionInput.value = '';
+    businessStatus.textContent = 'Code not found in the embedded list.';
+    businessStatus.className = 'code-status';
+  }else{
+    businessDescriptionInput.value = '';
+    businessStatus.textContent = '';
+    businessStatus.className = 'code-status';
+  }
+});
+
+/* CLEAR BUSINESS CODE LOOKUP ONLY */
+
+document.getElementById('clearBusinessCode').addEventListener('click',()=>{
+  businessSearch.value = '';
+  businessCodeInput.value = '';
+  businessDescriptionInput.value = '';
+  businessResults.innerHTML = '';
+  businessResults.style.display = 'none';
+
+  businessStatus.textContent =
+    `${businessCodes.length} business activity codes available.`;
+
+  businessStatus.className = 'code-status';
+});
+
+/* TAXI / UBER / LYFT AUTO-POPULATION */
+
+taxiCheckbox.addEventListener('change',()=>{
+  if(taxiCheckbox.checked){
+    selectBusinessCode({
+      category:'Transportation and Warehousing',
+      code:'485300',
+      description:'Taxi, limousine, & ridesharing service'
+    });
+  }else if(businessCodeInput.value==='485300'){
+    businessSearch.value = '';
+    businessCodeInput.value = '';
+    businessDescriptionInput.value = '';
+
+    businessStatus.textContent =
+      `${businessCodes.length} business activity codes available.`;
+
+    businessStatus.className = 'code-status';
+  }
+});
+
+/* CLOSE SEARCH RESULTS WHEN CLICKING OUTSIDE */
+
+document.addEventListener('click',event=>{
+  if(!event.target.closest('.business-code-section')){
+    businessResults.style.display = 'none';
+  }
+});
+
+/* RESET CODE LOOKUP WHEN CLEARING ENTIRE FORM */
+
+document.getElementById('form').addEventListener('reset',()=>{
+  setTimeout(()=>{
+    businessSearch.value = '';
+    businessCodeInput.value = '';
+    businessDescriptionInput.value = '';
+    businessResults.innerHTML = '';
+    businessResults.style.display = 'none';
+
+    businessStatus.textContent =
+      `${businessCodes.length} business activity codes available.`;
+
+    businessStatus.className = 'code-status';
+  },0);
+});
+
+/* UPDATE REMOVE BUTTONS */
+
+function updateExpenseButtons(){
+  const rows = document.querySelectorAll(
+    '#other-expenses-list .other-expense-row'
+  );
+
+  rows.forEach(row=>{
+    const button = row.querySelector('.remove-expense');
+    if(button){
+      button.style.display = rows.length > 1 ? '' : 'none';
+    }
+  });
+}
+
+/* ADD OTHER EXPENSE */
+
+function addOtherExpense(){
+  const list = document.getElementById('other-expenses-list');
+
+  const row = document.createElement('div');
+  row.className = 'other-expense-row';
+
+  row.innerHTML = `
+    <div>
+      <input type="text" name="other_expense_description[]" placeholder="Description">
+    </div>
+    <div>
+      <input type="number" name="other_expense_amount[]" class="itemized-expense" min="0" step=".01" placeholder="Amount">
+    </div>
+    <button type="button" class="btn remove-expense" onclick="removeOtherExpense(this)">Remove</button>
+  `;
+
+  list.appendChild(row);
+  updateExpenseButtons();
+}
+
+/* REMOVE OTHER EXPENSE */
+
+function removeOtherExpense(button){
+  const list = document.getElementById('other-expenses-list');
+  const rows = list.querySelectorAll('.other-expense-row');
+
+  if(rows.length <= 1) return;
+
+  button.closest('.other-expense-row').remove();
+  calculateBusinessExpenses();
+  updateExpenseButtons();
+}
+
+/* BUSINESS EXPENSE CALCULATOR */
+
+function calculateBusinessExpenses(){
+
+  let itemized = 0;
+
+  document.querySelectorAll('.itemized-expense').forEach(input=>{
+    itemized += Math.max(0,parseFloat(input.value)||0);
+  });
+
+  const janJuneMiles = Math.max(
+    0,
+    parseFloat(document.querySelector('[name="mileage_jan_june"]').value)||0
+  );
+
+  const julyDecMiles = Math.max(
+    0,
+    parseFloat(document.querySelector('[name="mileage_july_dec"]').value)||0
+  );
+
+  const mileageTotal =
+    janJuneMiles * 0.725 +
+    julyDecMiles * 0.76;
+
+  const businessTotal = itemized + mileageTotal;
+
+  document.getElementById('totalItemizedExpenses').value =
+    '$' + Math.round(itemized).toLocaleString('en-US');
+
+  document.getElementById('totalMileageExpenses').value =
+    '$' + Math.round(mileageTotal).toLocaleString('en-US');
+
+  document.getElementById('totalBusinessExpenses').value =
+    '$' + Math.round(businessTotal).toLocaleString('en-US');
+}
+
+/* AUTOMATIC RECALCULATION */
+
+document.getElementById('form').addEventListener('input',function(){
+  calculateBusinessExpenses();
+});
+
+/* CLEAR FORM */
+
+function clearForm(){
+  if(!confirm('Clear all answers?')) return;
+
+  document.getElementById('form').reset();
+
+  document.getElementById('other-expenses-list').innerHTML = `
+    <div class="other-expense-row">
+      <div>
+        <input type="text" name="other_expense_description[]" placeholder="Description">
+      </div>
+      <div>
+        <input type="number" name="other_expense_amount[]" class="itemized-expense" min="0" step=".01" placeholder="Amount">
+      </div>
+      <button type="button" class="btn remove-expense" onclick="removeOtherExpense(this)">Remove</button>
+    </div>
+  `;
+
+  calculateBusinessExpenses();
+  updateExpenseButtons();
+}
+
+/* DATE AUTO-FORMAT */
+
+document.querySelector('input[name="vehicle_service_date"]').addEventListener('input',function(e){
+  let value = e.target.value.replace(/\D/g,'').slice(0,8);
+
+  if(value.length>4){
+    value = value.slice(0,2)+'/'+value.slice(2,4)+'/'+value.slice(4);
+  }else if(value.length>2){
+    value = value.slice(0,2)+'/'+value.slice(2);
+  }
+
+  e.target.value = value;
+});
+
+/* INITIALIZE */
+
+businessStatus.textContent =
+  `${businessCodes.length} business activity codes available.`;
+
+updateExpenseButtons();
+calculateBusinessExpenses();
+
+</script>
+
+</body>
+</html>

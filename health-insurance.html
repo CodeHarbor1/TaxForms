@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101827">
 <title>Health Insurance</title>
-
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏥</text></svg>">
 <style>
 :root{
   --bg:#101827;
@@ -37,20 +38,34 @@ body{
   display:flex;
   justify-content:space-between;
   align-items:center;
-  gap:12px;
+  gap:10px;
   flex-wrap:wrap;
-  margin-bottom:22px;
+  margin-bottom:12px;
 }
 
 h1{
-  font-size:25px;
-  margin:0;
+  font-size:1.7rem;
+  margin:8px 0 5px;
 }
 
 h2{
   font-size:18px;
   margin:0 0 14px;
 }
+
+.top .btn{
+  display:inline-block;
+  padding:11px 15px;
+  border:1px solid var(--line);
+  border-radius:7px;
+  background:var(--panel2);
+  color:var(--text);
+  text-decoration:none;
+  font-weight:700;
+  white-space:nowrap;
+}
+
+a{color:var(--accent)}
 
 .panel{
   background:var(--panel);
@@ -63,9 +78,29 @@ h2{
 .toolbar,.actions{
   display:flex;
   flex-wrap:wrap;
-  gap:9px;
-  margin-bottom:18px;
+  gap:10px;
+  margin:18px 0 30px;
 }
+
+/* BUTTONS */
+
+button{
+  border:0;
+  border-radius:8px;
+  padding:12px 16px;
+  font-weight:700;
+  font-size:1rem;
+  cursor:pointer;
+  background:#2876cf;
+  color:white;
+}
+
+button:hover{filter:brightness(1.1)}
+
+button.secondary{background:#34465e}
+button.danger{background:#873f49}
+
+/* OTHER BUTTONS */
 
 .btn{
   display:inline-block;
@@ -81,17 +116,17 @@ h2{
 
 .btn:hover{filter:brightness(1.15)}
 
-.primary{
-  background:#2563eb;
-  border-color:#3b82f6;
+.btn.primary{
+  background:#2876cf;
+  border-color:#2876cf;
 }
 
-.danger{
-  background:#7f1d1d;
-  border-color:#991b1b;
+.btn.danger{
+  background:#873f49;
+  border-color:#873f49;
 }
 
-.success{
+.btn.success{
   background:#166534;
   border-color:#15803d;
 }
@@ -269,69 +304,254 @@ th:first-child{
 @media(max-width:600px){
   body{padding:12px}
   .panel{padding:13px}
-  h1{font-size:22px}
+  h1{font-size:1.4rem}
+}
+
+/* PRINT */
+
+@page{
+  size:letter portrait;
+  margin:0.4in 0.35in 0.45in;
 }
 
 @media print{
-  body{
-    background:white;
-    color:black;
-    padding:0;
+
+  html,body{
+    background:#fff!important;
+    color:#000!important;
+    padding:0!important;
+    margin:0!important;
+    font-family:Arial,sans-serif!important;
+    font-size:9pt!important;
+    line-height:1.3!important;
+    -webkit-print-color-adjust:exact!important;
+    print-color-adjust:exact!important;
   }
 
-  .panel{
-    background:white;
-    color:black;
-    border:1px solid #aaa;
-    break-inside:avoid;
+  .wrap{
+    width:100%!important;
+    max-width:none!important;
+    margin:0!important;
+    padding:0!important;
   }
 
-  .toolbar,.people-actions,.remove-btn,.no-print{
+  .top .btn,
+  .toolbar,
+  .people-actions,
+  .remove-btn,
+  .no-print{
     display:none!important;
   }
 
-  .person-name{
-    color:black;
-    background:white;
-    border:1px solid #aaa;
+  .top{
+    display:block!important;
+    margin:0 0 12px!important;
+    padding:0 0 9px!important;
+    border-bottom:2px solid #000!important;
+  }
+
+  h1{
+    color:#000!important;
+    font-size:19pt!important;
+    margin:0!important;
+  }
+
+  h2{color:#000!important}
+
+  .panel{
+    background:#fff!important;
+    color:#000!important;
+    border:1px solid #777!important;
+    border-radius:0!important;
+    padding:11px!important;
+    margin:0 0 12px!important;
+    box-shadow:none!important;
+    break-inside:auto;
+  }
+
+  .panel h2{
+    color:#000!important;
+    font-size:11pt!important;
+    font-weight:bold!important;
+    background:#eaeaea!important;
+    border-bottom:1px solid #555!important;
+    padding:7px 9px!important;
+    margin:-11px -11px 11px!important;
+    break-after:avoid;
+  }
+
+  p,.prompt,.muted,.note,.person-label,
+  .option,.coverage label{
+    color:#000!important;
+  }
+
+  .note{
+    font-size:8pt!important;
+    line-height:1.35!important;
+  }
+
+  .table-wrap{
+    overflow:visible!important;
+    width:100%!important;
+  }
+
+  table{
+    width:100%!important;
+    min-width:0!important;
+    table-layout:fixed!important;
+    border-collapse:collapse!important;
+    font-size:7pt!important;
+  }
+
+  th,td{
+    border:1px solid #777!important;
+    color:#000!important;
+    padding:4px 2px!important;
+    text-align:center!important;
+    vertical-align:middle!important;
   }
 
   th{
-    background:#eee;
-    color:black;
+    position:static!important;
+    background:#e5e5e5!important;
+    color:#000!important;
+    font-size:7pt!important;
+    font-weight:bold!important;
   }
 
-  td,th{border:1px solid #999}
+  th:first-child{
+    width:17%!important;
+    min-width:0!important;
+    text-align:left!important;
+  }
 
-  .muted,.note,.person-label{color:#555}
+  td:first-child{
+    width:17%!important;
+  }
+
+  .person-cell{
+    min-width:0!important;
+    width:17%!important;
+    text-align:left!important;
+  }
+
+  .person-label{
+    font-size:7pt!important;
+    font-weight:bold!important;
+    margin-bottom:3px!important;
+  }
+
+  .person-name{
+    width:100%!important;
+    min-width:0!important;
+    padding:4px!important;
+    font-size:8pt!important;
+    color:#000!important;
+    background:#fff!important;
+    border:1px solid #888!important;
+    border-radius:0!important;
+  }
+
+  .coverage{
+    align-items:flex-start!important;
+    gap:2px!important;
+    padding-left:0!important;
+  }
+
+  .coverage label{
+    font-size:6.5pt!important;
+    gap:2px!important;
+    white-space:nowrap!important;
+  }
+
+  input[type=text],
+  textarea,
+  select{
+    color:#000!important;
+    background:#fff!important;
+    border:1px solid #777!important;
+    border-radius:2px!important;
+    box-shadow:none!important;
+    -webkit-appearance:none;
+    appearance:none;
+  }
+
+  input[type=radio],
+  input[type=checkbox]{
+    accent-color:#000!important;
+    width:11px!important;
+    height:11px!important;
+    margin:0 2px 0 0!important;
+    vertical-align:middle!important;
+    -webkit-print-color-adjust:exact!important;
+    print-color-adjust:exact!important;
+  }
+
+  .question{
+    margin-bottom:13px!important;
+    break-inside:avoid;
+  }
+
+  .prompt{
+    font-size:9pt!important;
+    font-weight:bold!important;
+    margin-bottom:7px!important;
+  }
+
+  .answers{gap:8px!important}
+
+  .option{
+    background:#f3f3f3!important;
+    color:#000!important;
+    border:1px solid #aaa!important;
+    border-radius:3px!important;
+    padding:6px 9px!important;
+    font-size:8pt!important;
+  }
 
   .followup{
-    background:white;
-    color:black;
+    background:#fff!important;
+    color:#000!important;
+    border-left:2px solid #555!important;
+    border-radius:0!important;
+    padding:9px!important;
+    margin:9px 0 0 9px!important;
   }
 
-  .table-wrap{overflow:visible}
+  .followup:not(.show){display:none!important}
 
-  table{
-    min-width:0;
-    font-size:9px;
+  .warning{
+    color:#000!important;
+    background:#eee!important;
+    border:1px solid #888!important;
+    padding:6px!important;
+    font-size:8pt!important;
   }
 
-  th:first-child{min-width:120px}
-
-  .coverage{gap:3px}
+  .warning:not(.show){display:none!important}
 
   .additional-notes{
-    color:black!important;
-    background:white!important;
-    border:1px solid #999!important;
-    resize:none;
+    width:100%!important;
+    min-height:110px!important;
+    height:auto!important;
+    padding:8px!important;
+    color:#000!important;
+    background:#fff!important;
+    border:1px solid #777!important;
+    border-radius:0!important;
+    font-size:9pt!important;
+    line-height:1.4!important;
+    resize:none!important;
   }
 
-  /* Hide the notes section when it is empty */
-  .hide-empty-notes{
-    display:none!important;
+  .hide-empty-notes{display:none!important}
+
+  *{
+    box-shadow:none!important;
+    text-shadow:none!important;
   }
+
+  .panel p:last-child{margin-bottom:0!important}
 }
 </style>
 </head>
@@ -340,13 +560,13 @@ th:first-child{
 <main class="wrap">
 
 <div class="top">
-  <h1>Health Insurance</h1>
+  <h1>🏥 Health Insurance</h1>
   <a class="btn" href="index.html">← Home</a>
 </div>
 
 <div class="toolbar">
-  <button class="btn primary" onclick="savePDF()">Save as PDF</button>
-  <button class="btn" onclick="clearForm()">Clear Form</button>
+  <button type="button" onclick="savePDF()">Save as PDF</button>
+  <button type="button" class="secondary" onclick="clearForm()">Clear</button>
 </div>
 
 <!-- COVERAGE INFORMATION -->
@@ -362,11 +582,11 @@ th:first-child{
   </p>
 
   <div class="people-actions">
-    <button class="btn success" onclick="addSpouse()">
+    <button type="button" class="success" onclick="addSpouse()">
       + Add Spouse
     </button>
 
-    <button class="btn success" onclick="addDependent()">
+    <button type="button" class="success" onclick="addDependent()">
       + Add Dependent
     </button>
   </div>
@@ -404,12 +624,10 @@ th:first-child{
 </section>
 
 <!-- MARKETPLACE QUESTIONS -->
-<!-- MARKETPLACE QUESTIONS -->
 
 <section class="panel">
   <h2>1095-A Marketplace Coverage Questions</h2>
 
-  <!-- QUESTION 1 -->
   <div class="question">
     <div class="prompt">
       1. Did you receive Form 1095-A (Health Insurance Marketplace Statement)?
@@ -433,7 +651,6 @@ th:first-child{
     </div>
   </div>
 
-  <!-- QUESTION 1a -->
   <div class="question followup" id="question1095A">
     <div class="prompt">
       1a. Does your Form 1095-A list anyone who is not included on your tax return?
@@ -458,7 +675,6 @@ th:first-child{
     </div>
   </div>
 
-  <!-- QUESTION 2 -->
   <div class="question">
     <div class="prompt">
       2. Is anyone, including yourself, on your tax return covered by someone else's Marketplace insurance policy (i.e., listed on someone else's Form 1095-A)?
@@ -484,6 +700,7 @@ th:first-child{
   </div>
 
 </section>
+
 <!-- ADDITIONAL NOTES -->
 
 <section class="panel" id="notesSection">
@@ -536,7 +753,6 @@ function createCoverageCell(personId, monthIndex){
 
       const row = cell.parentElement;
 
-      // ALL YEAR SELECTION: apply the chosen option to every month.
       if(monthIndex === 0){
 
         for(let month = 1; month <= 12; month++){
@@ -551,7 +767,6 @@ function createCoverageCell(personId, monthIndex){
 
       } else {
 
-        // A manual monthly selection clears the All Year selection.
         const allYearCell = row.cells[1];
 
         allYearCell.querySelectorAll('input[type="radio"]').forEach(input => {
@@ -614,6 +829,7 @@ function addPerson(type){
   if(type !== "taxpayer"){
 
     const remove = document.createElement("button");
+    remove.type = "button";
     remove.className = "remove-btn";
     remove.textContent = "Remove";
 
@@ -638,8 +854,6 @@ function addPerson(type){
   months.forEach((month,index) => {
     row.appendChild(createCoverageCell(id,index));
   });
-
-  // Maintain order: Taxpayer -> Spouse -> Dependents.
 
   if(type === "taxpayer"){
     tbody.prepend(row);
@@ -722,22 +936,30 @@ function savePDF(){
   const notes = document.getElementById("healthInsuranceNotes");
   const notesSection = document.getElementById("notesSection");
 
-  // Hide Additional Notes only if the field is empty.
   const hasNotes = notes.value.trim().length > 0;
 
   notesSection.classList.toggle("hide-empty-notes", !hasNotes);
 
   window.print();
-
-  // Restore the notes section after printing.
-  notesSection.classList.remove("hide-empty-notes");
 }
+
+/* RESTORE AFTER PRINTING */
+
+window.addEventListener("afterprint",function(){
+
+  document.getElementById("notesSection")
+    .classList.remove("hide-empty-notes");
+
+});
 
 /* CLEAR FORM */
 
 function clearForm(){
 
-  if(!confirm("Clear all answers and remove additional individuals?")){
+  if(!confirm(
+    "Are you sure you want to clear the entire form?\n\n" +
+    "All entered information and coverage selections will be permanently erased."
+  )){
     return;
   }
 
@@ -760,7 +982,8 @@ function clearForm(){
   addPerson("taxpayer");
 }
 
-// INITIAL TAXPAYER
+/* INITIAL TAXPAYER */
+
 addPerson("taxpayer");
 
 </script>

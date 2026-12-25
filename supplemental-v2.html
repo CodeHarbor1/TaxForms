@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,6 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101827">
 <title>Supplemental Tax Questionnaire V2</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📋</text></svg>">
+
 <style>
 :root{--bg:#101827;--panel:#1c293b;--panel2:#243449;--line:#40516a;--text:#f3f6fb;--muted:#aab8ca;--blue:#65a9ff;--green:#55c995;--red:#ff7777;--yellow:#f2c66d}
 *{box-sizing:border-box}
@@ -39,59 +42,102 @@ textarea{min-height:90px;resize:vertical}
 .notice.danger{border-left-color:var(--red)}
 .notice.success{border-left-color:var(--green)}
 .subpanel{border:1px solid var(--line);border-radius:10px;padding:14px;margin:14px 0;background:#182538}
-button{border:0;border-radius:9px;background:var(--blue);color:#102033;font-weight:700;padding:11px 16px;font:inherit;cursor:pointer}
-button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+
+/* Buttons and navigation */
+.top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:12px;
+}
+.top h1{font-size:1.7rem;margin:8px 0 5px}
+.top .btn{
+  display:inline-block;
+  padding:11px 15px;
+  border:1px solid var(--line);
+  border-radius:7px;
+  background:var(--panel2);
+  color:var(--text);
+  text-decoration:none;
+  font-weight:700;
+  white-space:nowrap;
+}
+.home-nav{display:flex;justify-content:flex-end;margin:0 0 18px}
+.home-link{
+  display:inline-block;
+  padding:10px 15px;
+  border:1px solid var(--line);
+  border-radius:7px;
+  background:var(--panel2);
+  color:var(--text);
+  font-size:14px;
+  font-weight:700;
+  text-decoration:none;
+}
+.home-link:hover{border-color:var(--blue);background:#203d5d}
+.actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin:18px 0 30px;
+}
+button{
+  border:0;
+  border-radius:8px;
+  padding:12px 16px;
+  font-weight:700;
+  font-size:1rem;
+  cursor:pointer;
+  background:#2876cf;
+  color:white;
+}
+button:hover{filter:brightness(1.1)}
+button.secondary{background:#34465e;color:white}
 .small{font-size:.88rem;color:var(--muted)}
-.home-nav{display:flex;justify-content:flex-end;margin:0 0 18px}
-.home-link{display:inline-block;text-decoration:none;border:1px solid var(--line);border-radius:9px;background:var(--panel2);color:var(--text);font-weight:700;padding:10px 15px}
-.home-link:hover{border-color:var(--blue);background:#203d5d}
-
-@media print{body{background:#fff!important;color:#111!important}main{width:100%;padding:0}h1{color:#111}details{display:none!important}details.print-selected{display:block!important;break-inside:auto;background:#fff!important;color:#111!important;border:1px solid #bbb!important;margin:0 0 12px}details.print-selected>.content{display:block!important;color:#111!important;border-color:#bbb}details.print-selected summary{color:#111!important;padding:8px 12px}details.print-selected summary:after,.actions,.home-nav{display:none!important}.field,.question,.subpanel{break-inside:avoid}.option,input,textarea,select{color:#111!important;background:#fff!important;border-color:#aaa!important}.notice{background:#f4f4f4!important;color:#111!important}.help,.small{color:#444!important}}
 .hidden{display:none!important}
-@media(max-width:620px){main{padding:18px 12px 45px}.grid{grid-template-columns:1fr}.option{width:100%}}
-@media print{body{background:#fff;color:#111}details{break-inside:avoid;background:#fff;border-color:#bbb}.content{border-color:#bbb}.option,input,textarea{color:#111;background:#fff}.notice{background:#f4f4f4}}
 
-/* Health Insurance form styling */
-body{font-family:Arial,sans-serif;font-size:16px;line-height:1.45;padding:20px}
-main{max-width:1200px;width:100%;margin:0 auto;padding:0}
-h1{font-size:25px;margin:0 0 8px}
-h2{font-size:18px;margin:0 0 14px}
-h3{font-size:16px;margin:20px 0 10px}
-.intro{font-size:13px;color:var(--muted);margin:0 0 22px}
-details{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:0 0 18px;overflow:hidden}
-summary{padding:17px 18px;font-size:18px;font-weight:700;min-height:54px}
-summary:after{font-size:1.2rem}
-.content{padding:0 18px 20px;border-top:1px solid var(--line)}
-.question{padding:16px 0;border-bottom:1px solid #34445a}
-.prompt{font-size:14px;font-weight:600;margin-bottom:10px}
-.help,.small{font-size:12px;color:var(--muted)}
-.answers{gap:9px}
-.option{display:flex;align-items:center;gap:7px;padding:9px 12px;background:var(--panel2);border:1px solid var(--line);border-radius:7px;font-size:13px;min-height:40px}
-.option:has(input:checked){border-color:var(--blue);background:#203d5d}
-input[type=radio],input[type=checkbox]{accent-color:var(--blue);color-scheme:light;width:18px;height:18px;flex:none;cursor:pointer;background-color:#fff}
-input:not([type=radio]):not([type=checkbox]),textarea,select{width:100%;background:#101827;border:1px solid var(--line);border-radius:7px;color:var(--text);padding:10px 11px;font:14px Arial,sans-serif;color-scheme:dark}
-textarea{min-height:90px;resize:vertical}
-.field{margin:12px 0;max-width:560px}
-.field label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
-.grid{gap:12px}
-.notice{padding:12px;border-radius:7px;background:#172438;border-left:3px solid var(--blue);margin:12px 0;font-size:13px}
-.subpanel{border:1px solid var(--line);border-radius:9px;padding:14px;margin:14px 0;background:#182538}
-button{display:inline-block;padding:10px 15px;border:1px solid var(--line);border-radius:7px;background:var(--panel2);color:var(--text);font-size:14px;font-weight:400;cursor:pointer}
-button:hover{filter:brightness(1.15)}
-button:not(.secondary){background:#2563eb;border-color:#3b82f6;color:#fff}
-button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
-.actions{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0}
-.home-nav{display:flex;justify-content:flex-end;margin:0 0 18px}
-.home-link{display:inline-block;padding:10px 15px;border:1px solid var(--line);border-radius:7px;background:var(--panel2);color:var(--text);font-size:14px;font-weight:400;text-decoration:none}
-.home-link:hover{border-color:var(--blue);background:#203d5d}
-@media(max-width:600px){body{padding:12px}main{padding:0}.content{padding:0 13px 16px}summary{padding:14px}h1{font-size:22px}.grid{grid-template-columns:1fr}.option{width:auto}}
+@media(max-width:620px){
+  main{padding:18px 12px 45px}
+  .grid{grid-template-columns:1fr}
+  .option{width:100%}
+}
+@media print{
+  body{background:#fff!important;color:#111!important;padding:0}
+  main{width:100%;max-width:100%;padding:0}
+  h1{color:#111}
+  details{display:none!important}
+  details.print-selected{
+    display:block!important;
+    break-inside:auto;
+    background:#fff!important;
+    color:#111!important;
+    border:1px solid #bbb!important;
+    margin:0 0 12px;
+  }
+  details.print-selected>.content{
+    display:block!important;
+    color:#111!important;
+    border-color:#bbb!important;
+  }
+  details.print-selected summary{color:#111!important;padding:8px 12px}
+  details.print-selected summary:after,.actions,.home-nav{display:none!important}
+  .field,.question,.subpanel{break-inside:avoid}
+  .option,input,textarea,select{
+    color:#111!important;
+    background:#fff!important;
+    border-color:#aaa!important;
+  }
+  .notice{background:#f4f4f4!important;color:#111!important}
+  .help,.small{color:#444!important}
+}
 </style>
 </head>
 <body>
 <main>
 <nav class="home-nav"><a class="home-link" href="index.html">← Home</a></nav>
-<h1>Supplemental Tax Questionnaire V2</h1>
+<h1>📋 Supplemental Tax Questionnaire V2</h1>
 <p class="intro">Please answer the questions as accurately as possible. Expand each section to complete it.</p>
 
 <details open data-no-save>
@@ -110,12 +156,12 @@ button.secondary{background:var(--panel2);color:var(--text);border:1px solid var
 <li>Photo ID (driver's license, state ID, or passport) for you and your spouse.</li>
 <li>Social Security Card or ITIN documentation for yourself, your spouse, and dependents.</li>
 <li><b>Physical Social Security cards and identification cards must be present.</b></li>
-<li>The only exception to not having physical cards is if you have been at this  site in previous years.</li>
+<li>The only exception to not having physical cards is if you have been at this site in previous years.</li>
 <li>Income documents (W-2s, 1099s, unemployment forms, etc.).</li>
 <li>Deduction and credit documentation (charitable donations, education expenses, medical expenses, child care expenses, etc.).</li>
 <li>Health insurance information (Form 1095-A, 1095-B, or 1095-C).</li>
 <li>Previous year's tax return (optional, but helpful).</li>
-</ul><p>There may also be an upload-documents feature provided separately by your  site.</p>
+</ul><p>There may also be an upload-documents feature provided separately by your site.</p>
 </div></details>
 
 <form id="taxForm">
@@ -306,8 +352,8 @@ button.secondary{background:var(--panel2);color:var(--text);border:1px solid var
 </div></details>
 
 <div class="actions">
-<button type="button" class="secondary" id="printBtn">Print Questionnaire</button>
-<button type="reset" class="secondary" id="clearBtn">Clear Form</button>
+<button type="button" id="printBtn">Print Questionnaire</button>
+<button type="reset" class="secondary" id="clearBtn">Clear</button>
 </div>
 </form>
 </main>
@@ -315,9 +361,8 @@ button.secondary{background:var(--panel2);color:var(--text);border:1px solid var
 const form=document.getElementById('taxForm');
 const currentYear=new Date().getFullYear();
 const yearSelect=document.getElementById('tax_year');
-// All questionnaire sections start expanded.
 const questionnaireSections=[...form.querySelectorAll('details')];
-questionnaireSections.forEach(section=>{ section.open=true; });
+questionnaireSections.forEach(section=>{section.open=true});
 
 for(let y=currentYear;y>=currentYear-4;y--){const o=document.createElement('option');o.value=y;o.textContent=y;yearSelect.append(o)}
 function valueOf(name){const els=[...form.querySelectorAll(`[name="${CSS.escape(name)}"]`)];if(!els.length)return '';if(els[0].type==='checkbox')return els.filter(e=>e.checked).map(e=>e.value);if(els[0].type==='radio')return els.find(e=>e.checked)?.value||'';return els[0].value}
@@ -361,7 +406,7 @@ ${field('Scholarships or grants (Box 5) ($)',`student_${i}_box5`,'number','min="
 ${field('Additional qualified educational expenses ($)',`student_${i}_extra`,'number','min="0"')}
 <div class="notice">Qualified educational expenses include tuition, fees, books, and supplies required for school. Do not include rent or living expenses.</div>
 <p id="student_${i}_calc" class="notice">Calculated qualified expenses: $0</p></div>`}
-function buildRepeater(inputId,containerId,fn,min,max){const input=document.getElementById(inputId),container=document.getElementById(containerId);function render(){let n=Math.max(min,Math.min(max,Number(input.value)||min));input.value=n;container.innerHTML=Array.from({length:n},(_,i)=>fn(i)).join('');refresh();container.querySelectorAll('input').forEach(el=>el.addEventListener('input',()=>{const m=el.name.match(/^student_(\\d+)_(box1|box5|extra)$/);if(m){const i=m[1],get=k=>Number(form.elements[`student_${i}_${k}`]?.value||0);const total=get('box1')+get('extra')-get('box5');document.getElementById(`student_${i}_calc`).textContent=`Calculated qualified expenses: $${total.toLocaleString()}`;}}));}input.addEventListener('change',render);render()}
+function buildRepeater(inputId,containerId,fn,min,max){const input=document.getElementById(inputId),container=document.getElementById(containerId);function render(){let n=Math.max(min,Math.min(max,Number(input.value)||min));input.value=n;container.innerHTML=Array.from({length:n},(_,i)=>fn(i)).join('');refresh();container.querySelectorAll('input').forEach(el=>el.addEventListener('input',()=>{const m=el.name.match(/^student_(\d+)_(box1|box5|extra)$/);if(m){const i=m[1],get=k=>Number(form.elements[`student_${i}_${k}`]?.value||0);const total=get('box1')+get('extra')-get('box5');document.getElementById(`student_${i}_calc`).textContent=`Calculated qualified expenses: $${total.toLocaleString()}`;}}));}input.addEventListener('change',render);render()}
 buildRepeater('business_count','businesses',businessCard,1,5);
 function updateBusinessMileage(){
  const is2026=Number(yearSelect.value)===2026;
@@ -398,7 +443,7 @@ incomeQuestion('1099-G_Benefits','Did you receive unemployment or paid family le
 </div>`;
 function estimatedPaymentFields(){const y=Number(yearSelect.value);document.getElementById('estimatedPayments').innerHTML=[['Q1',`April 15, ${y}`],['Q2',`June 15, ${y}`],['Q3',`September 15, ${y}`],['Q4',`January 15, ${y+1}`]].map((q,i)=>`<div class="subpanel"><h3>${q[0]} — ${q[1]}</h3><div class="grid">${field('Federal payment ($)',`estimated_${i}_federal`,'number','min="0" step="50"')}${field('California payment ($)',`estimated_${i}_california`,'number','min="0" step="50"')}</div></div>`).join('')}
 estimatedPaymentFields();yearSelect.addEventListener('change',()=>{estimatedPaymentFields();buildRepeater('student_count','students',studentCard,1,5);updateBusinessMileage()});
-form.addEventListener('input',e=>{if(e.target.id?.startsWith('child_')&&e.target.id.endsWith('_birthday')){const i=e.target.id.match(/child_(\\d+)_birthday/)[1],b=new Date(e.target.value),y=Number(yearSelect.value);if(e.target.value){let age=y-b.getFullYear();if(new Date(y,11,31)<new Date(y,b.getMonth(),b.getDate()))age--;document.getElementById(`child_${i}_age`).textContent=`Age as of December 31, ${y}: ${age}`}}});
+form.addEventListener('input',e=>{if(e.target.id?.startsWith('child_')&&e.target.id.endsWith('_birthday')){const i=e.target.id.match(/child_(\d+)_birthday/)[1],b=new Date(e.target.value),y=Number(yearSelect.value);if(e.target.value){let age=y-b.getFullYear();if(new Date(y,11,31)<new Date(y,b.getMonth(),b.getDate()))age--;document.getElementById(`child_${i}_age`).textContent=`Age as of December 31, ${y}: ${age}`}}});
 function sectionHasAnswers(section) {
   const fields = [...section.querySelectorAll('input[name], select[name], textarea[name]')];
   return fields.some(el => {
@@ -408,7 +453,6 @@ function sectionHasAnswers(section) {
     return String(el.value ?? '').trim() !== '';
   });
 }
-
 document.getElementById('printBtn').addEventListener('click', () => {
   document.querySelectorAll('form details').forEach(section => {
     const summary = section.querySelector(':scope > summary');
@@ -418,9 +462,24 @@ document.getElementById('printBtn').addEventListener('click', () => {
   });
   window.print();
 });
-
-form.addEventListener('reset',event=>{if(!confirm('Clear all questionnaire answers? This cannot be undone.')){event.preventDefault();return;}setTimeout(()=>{refresh();document.querySelectorAll('details').forEach(section=>{section.open=true;section.classList.remove('print-selected')})},0)});
-refresh();document.getElementById('taxYearDeductions').classList.toggle('hidden',Number(yearSelect.value)<2025);
+form.addEventListener('reset',event=>{
+  if(!confirm('Are you sure you want to clear the entire questionnaire?\n\nAll entered information and selections will be permanently erased.')){
+    event.preventDefault();
+    return;
+  }
+  setTimeout(()=>{
+    refresh();
+    document.querySelectorAll('details').forEach(section=>{
+      section.open=true;
+      section.classList.remove('print-selected');
+    });
+    document.getElementById('taxYearDeductions').classList.toggle('hidden',Number(yearSelect.value)<2025);
+    estimatedPaymentFields();
+    updateBusinessMileage();
+  },0);
+});
+refresh();
+document.getElementById('taxYearDeductions').classList.toggle('hidden',Number(yearSelect.value)<2025);
 </script>
 </body>
 </html>
