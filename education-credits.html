@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#101827">
 <title>Education Credits</title>
 
@@ -10,636 +10,679 @@
 
 <style>
 :root{
-  --bg:#101827;
-  --panel:#1c293b;
-  --panel2:#243449;
-  --line:#40516a;
-  --text:#f1f5f9;
-  --muted:#aab7c8;
-  --blue:#75b4ff;
-  --input:#111d2d;
+--bg:#101827;
+--panel:#1c293b;
+--panel2:#243449;
+--line:#40516a;
+--text:#f1f5f9;
+--muted:#aab7c8;
+--accent:#3985e8
 }
 
 *{box-sizing:border-box}
 
 body{
-  margin:0;
-  padding:20px;
-  font-family:Arial,sans-serif;
-  background:var(--bg);
-  color:var(--text);
-  line-height:1.45;
+margin:0;
+padding:12px;
+background:var(--bg);
+color:var(--text);
+font-family:Arial,sans-serif
 }
 
-.wrap{
-  max-width:900px;
-  margin:auto;
-}
+.wrap{max-width:900px;margin:auto}
+h1{font-size:22px}
 
 .top{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  flex-wrap:wrap;
-  margin-bottom:12px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+flex-wrap:wrap
 }
 
-.top h1{
-  font-size:1.7rem;
-  margin:8px 0 5px;
+.toolbar{
+display:flex;
+gap:8px;
+flex-wrap:wrap;
+margin:12px 0
 }
 
-.top .btn{
-  display:inline-block;
-  padding:11px 15px;
-  border:1px solid var(--line);
-  border-radius:7px;
-  background:var(--panel2);
-  color:var(--text);
-  text-decoration:none;
-  font-weight:700;
-  white-space:nowrap;
+.btn{
+padding:11px 15px;
+border:1px solid var(--line);
+border-radius:7px;
+background:var(--panel2);
+color:white;
+text-decoration:none;
+font-weight:bold;
+cursor:pointer
 }
 
-a{color:var(--blue)}
-
-.intro{
-  color:var(--muted);
-  margin:0 0 20px;
+.primary{
+background:var(--accent);
+border-color:var(--accent)
 }
 
 .panel{
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:12px;
-  padding:18px;
-  margin:14px 0;
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:8px;
+margin-bottom:12px;
+overflow:hidden
 }
 
 .section-title{
-  font-size:1.1rem;
-  font-weight:700;
-  margin:0 0 14px;
-  color:#dceaff;
+padding:13px;
+background:var(--panel2);
+font-weight:bold
 }
 
-.field{margin:14px 0}
-
-.field>label,.label{
-  display:block;
-  font-weight:600;
-  margin-bottom:7px;
+.question{
+display:grid;
+grid-template-columns:1.5fr 1fr;
+border-bottom:1px solid var(--line)
 }
 
-.hint{
-  display:block;
-  color:var(--muted);
-  font-size:.92rem;
-  font-weight:400;
-  margin-top:4px;
+.question:last-child{border:0}
+
+.prompt{
+padding:13px;
+border-right:1px solid var(--line);
+font-size:14px;
+line-height:1.45
 }
 
-.grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:14px;
+.answers{
+padding:8px 12px;
+display:flex;
+flex-direction:column;
+gap:5px;
+min-width:0
 }
 
-.choices{
-  display:flex;
-  gap:16px;
-  flex-wrap:wrap;
+.sub{
+display:block;
+margin-top:5px;
+color:var(--muted);
+font-size:13px;
+line-height:1.45
 }
 
-.choices label{
-  display:inline-flex;
-  align-items:center;
-  gap:7px;
-  font-weight:400;
+.options{
+display:flex;
+flex-wrap:wrap;
+gap:12px
 }
 
-.subgrid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
-  padding:12px;
-  background:var(--panel2);
-  border-radius:8px;
-  margin-top:10px;
+.option{
+display:inline-flex;
+align-items:center;
+gap:5px;
+font-size:13px;
+min-height:25px
 }
-
-.subgrid .field{margin:0}
 
 input[type=text],
 input[type=number],
-input[type=date],
 textarea,
 select{
-  width:100%;
-  padding:11px 12px;
-  border:1px solid #52647c;
-  border-radius:7px;
-  background:var(--input);
-  color:var(--text);
-  font:inherit;
+width:100%;
+min-width:0;
+padding:10px;
+border:1px solid var(--line);
+border-radius:6px;
+background:#101c2b;
+color:white;
+font-family:Arial,sans-serif;
+font-size:14px
 }
 
 textarea{
-  min-height:110px;
-  resize:vertical;
+min-height:100px;
+resize:vertical
 }
 
-input:focus,textarea:focus,select:focus{
-  outline:2px solid #3985e8;
-  outline-offset:1px;
+input[type=radio],
+input[type=checkbox]{
+width:18px;
+height:18px;
+accent-color:var(--accent)
 }
-
-input[type=checkbox],
-input[type=radio]{
-  accent-color:#3985e8;
-}
-
-.table{
-  width:100%;
-  border-collapse:collapse;
-}
-
-.table th,.table td{
-  padding:10px;
-  border-bottom:1px solid var(--line);
-  text-align:left;
-  vertical-align:top;
-}
-
-.table th{color:#dceaff}
-
-.table input{min-width:100px}
 
 .note{
-  color:var(--muted);
-  font-size:.94rem;
+padding:12px;
+color:var(--muted);
+font-size:12px;
+line-height:1.5
 }
 
-.warning{
-  border-left:4px solid #e0a33a;
-  background:#332d23;
-  padding:13px 15px;
-  border-radius:6px;
+.notes-panel{padding:14px}
+
+.notes-panel h2{
+font-size:16px;
+margin:0 0 8px
 }
 
-.actions{
-  display:flex;
-  gap:10px;
-  flex-wrap:wrap;
-  margin:18px 0 30px;
+.notes-panel p{
+margin:0 0 10px;
+color:var(--muted);
+font-size:12px;
+line-height:1.5
 }
 
-button{
-  border:0;
-  border-radius:8px;
-  padding:12px 16px;
-  font-weight:700;
-  font-size:1rem;
-  cursor:pointer;
-  background:#2876cf;
-  color:white;
+.notes-area{
+display:block;
+width:100%;
+min-height:120px;
+padding:12px;
+border:1px solid var(--line);
+border-radius:6px;
+background:#101c2b;
+color:white;
+font-family:Arial,sans-serif;
+font-size:14px;
+line-height:1.5;
+resize:vertical
 }
 
-button.secondary{background:#34465e}
-button.danger{background:#873f49}
-
-.volunteer{border:1px dashed #75b4ff}
-
-.small{
-  font-size:.9rem;
-  color:var(--muted);
+.disclaimer{
+text-align:center;
+font-weight:bold;
+padding:12px;
+font-size:13px
 }
 
-/* MOBILE */
-
-@media(max-width:620px){
-  body{padding:12px}
-
-  .grid,.subgrid{
-    grid-template-columns:1fr;
-  }
-
-  .panel{padding:14px}
-
-  .table{font-size:.9rem}
-
-  .table th,.table td{padding:7px}
+.volunteer{
+border:1px dashed var(--accent);
+padding:14px
 }
 
-/* PROFESSIONAL BLACK AND WHITE PDF */
+.volunteer .section-title{
+margin:-14px -14px 12px
+}
 
-@page{
-  size:letter;
-  margin:0.55in 0.55in 0.6in;
+.subgrid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+padding:12px;
+background:var(--panel2);
+border-radius:6px
+}
+
+.subgrid strong{font-size:13px}
+
+.student-choice{
+display:grid;
+gap:7px;
+margin-top:8px
+}
+
+.calculation{
+font-weight:bold;
+font-size:16px;
+text-align:right
+}
+
+@media(max-width:600px){
+body{padding:8px}
+.question{grid-template-columns:1fr}
+.prompt{
+border-right:0;
+border-bottom:1px dashed var(--line)
+}
+.subgrid{grid-template-columns:1fr}
 }
 
 @media print{
+@page{size:letter;margin:.4in}
 
-  html,body{
-    background:#fff!important;
-    color:#000!important;
-    padding:0!important;
-    margin:0!important;
-    font-family:Arial,sans-serif!important;
-    font-size:9.5pt!important;
-    line-height:1.35!important;
-    -webkit-print-color-adjust:exact;
-    print-color-adjust:exact;
-  }
+body{
+background:white;
+color:black;
+padding:0;
+font-size:10pt
+}
 
-  .wrap{
-    width:100%!important;
-    max-width:none!important;
-    margin:0!important;
-    padding:0!important;
-  }
+.toolbar,.top a{display:none!important}
+.wrap{max-width:none}
 
-  /* Hide website navigation and controls */
+.top{display:block;margin-bottom:10px}
+.top h1{font-size:19pt;margin:0 0 8px}
 
-  .top .btn,
-  .actions,
-  a{
-    display:none!important;
-  }
+.panel{
+background:white;
+color:black;
+border-color:#888;
+border-radius:0;
+break-inside:auto;
+overflow:visible;
+margin-bottom:10px
+}
 
-  .top{
-    display:block!important;
-    margin:0 0 12px!important;
-    padding:0 0 10px!important;
-    border-bottom:2px solid #000!important;
-  }
+.section-title{
+background:#eee;
+color:black;
+padding:7px 10px
+}
 
-  .top h1{
-    font-size:19pt!important;
-    color:#000!important;
-    margin:0!important;
-  }
+.question{
+break-inside:avoid;
+page-break-inside:avoid
+}
 
-  .intro{
-    color:#222!important;
-    font-size:9pt!important;
-    margin:10px 0 14px!important;
-  }
+.prompt{
+border-color:#888;
+color:black;
+padding:7px 10px;
+font-size:11px;
+line-height:1.3
+}
 
-  /* Panels */
+.answers{padding:5px 10px;gap:3px}
+.sub,.note{color:#333}
 
-  .panel{
-    background:#fff!important;
-    color:#000!important;
-    border:1px solid #777!important;
-    border-radius:0!important;
-    padding:12px!important;
-    margin:0 0 12px!important;
-    box-shadow:none!important;
-    break-inside:auto;
-  }
+input[type=text],
+input[type=number],
+textarea,
+select{
+background:white;
+color:black;
+border-color:#888;
+border-radius:2px;
+padding:5px 8px;
+font-size:11px
+}
 
-  .section-title{
-    color:#000!important;
-    font-size:11pt!important;
-    font-weight:bold!important;
-    background:#eaeaea!important;
-    border-bottom:1px solid #555!important;
-    padding:7px 9px!important;
-    margin:-12px -12px 12px!important;
-    break-after:avoid;
-  }
+.question input[type=text],
+.question input[type=number]{
+height:27px
+}
 
-  /* Input fields */
+.option{
+font-size:11px;
+min-height:19px;
+gap:4px
+}
 
-  input[type=text],
-  input[type=number],
-  input[type=date],
-  textarea,
-  select{
-    background:#fff!important;
-    color:#000!important;
-    border:1px solid #777!important;
-    border-radius:2px!important;
-    padding:6px 7px!important;
-    font-size:9pt!important;
-    box-shadow:none!important;
-    -webkit-appearance:none;
-    appearance:none;
-  }
+input[type=radio],
+input[type=checkbox]{
+width:14px;
+height:14px
+}
 
-  input[type=checkbox],
-  input[type=radio]{
-    accent-color:#000!important;
-    width:12px!important;
-    height:12px!important;
-    margin:0 3px 0 0!important;
-    vertical-align:middle!important;
-    -webkit-print-color-adjust:exact;
-    print-color-adjust:exact;
-  }
+textarea{min-height:65px;resize:none}
 
-  textarea{
-    min-height:65px!important;
-    resize:none!important;
-  }
+.subgrid{
+background:#f3f3f3;
+border:1px solid #aaa;
+border-radius:0;
+padding:8px
+}
 
-  /* Labels and supporting text */
+.subgrid strong{color:black}
 
-  label,.label,strong,p{
-    color:#000!important;
-  }
+.note{
+padding:8px 10px;
+font-size:10px;
+line-height:1.35
+}
 
-  .hint,.note,.small{
-    color:#333!important;
-    font-size:8.5pt!important;
-  }
+.volunteer{
+background:white;
+border:1px dashed #555;
+padding:10px
+}
 
-  /* Choices */
+.volunteer .section-title{margin:-10px -10px 10px}
 
-  .choices{
-    gap:14px!important;
-    row-gap:7px!important;
-  }
+.notes-panel{
+background:white;
+color:black;
+border-color:#888;
+padding:10px
+}
 
-  .choices label{
-    color:#000!important;
-    font-size:9pt!important;
-  }
+.notes-panel h2{color:black}
+.notes-panel p{color:#333}
 
-  .subgrid{
-    background:#f3f3f3!important;
-    border:1px solid #aaa!important;
-    border-radius:0!important;
-    padding:10px!important;
-  }
+.notes-area{
+background:white;
+color:black;
+border-color:#888;
+resize:none;
+overflow:visible;
+min-height:90px
+}
 
-  /* Volunteer section */
+.disclaimer{
+color:black;
+padding:6px;
+font-size:11px
+}
 
-  .volunteer{
-    border:1px dashed #555!important;
-    background:#fff!important;
-  }
+.calculation{color:black}
 
-  /* Warnings */
-
-  .warning{
-    background:#f5f5f5!important;
-    color:#000!important;
-    border-left:3px solid #555!important;
-  }
-
-  /* Tables */
-
-  .table{
-    border-collapse:collapse!important;
-  }
-
-  .table th,.table td{
-    border:1px solid #999!important;
-    color:#000!important;
-  }
-
-  .table th{
-    background:#eee!important;
-  }
-
-  /* Avoid splitting individual fields */
-
-  .field{
-    break-inside:avoid;
-    margin:10px 0!important;
-  }
-
-  .subgrid,
-  .choices,
-  .top{
-    break-inside:avoid;
-  }
-
-  /* Remove unnecessary visual effects */
-
-  *{
-    box-shadow:none!important;
-    text-shadow:none!important;
-  }
-
-  /* Disclaimer */
-
-  .small{
-    margin-top:10px!important;
-  }
+*{box-shadow:none!important;text-shadow:none!important}
 }
 </style>
 </head>
 
 <body>
-
 <main class="wrap">
 
 <div class="top">
-  <h1>📚 Education Credits</h1>
-  <a class="btn" href="index.html">← Home</a>
+<h1>📚 Education Credits</h1>
+<a class="btn" href="index.html">← Home</a>
 </div>
 
-<p class="intro">
+<p class="sub">
 Complete one form for each student. Use this form to collect information for determining eligibility for education credits or potential scholarship income.
 </p>
 
-<div class="actions">
-  <button type="button" onclick="window.print()">Save as PDF</button>
-  <button type="button" id="clearForm" class="secondary">Clear</button>
+<div class="toolbar">
+<button class="btn primary" type="button" onclick="savePDF()">Save as PDF</button>
+<button class="btn" type="button" onclick="clearForm()">Clear Form</button>
 </div>
 
 <form id="educationForm">
 
-<section class="panel">
-<h2 class="section-title">Student Information</h2>
+<div class="panel">
+<div class="section-title">Student Information</div>
 
-<div class="grid">
-
-<div class="field">
-<label for="studentName">Student Name</label>
-<input id="studentName" name="Student Name" type="text">
-</div>
-
-<div class="field">
-<label for="relationship">Relationship to You</label>
-<input id="relationship" name="Relationship to You" type="text" placeholder="e.g. Self, child, spouse">
-</div>
-
-<div class="field">
-<label for="age">Age as of December 31, 2026</label>
-<input id="age" name="Age as of December 31, 2026" type="number" min="0" max="120">
-<div class="choices">
-<label><input type="checkbox" name="Age Unsure"> Unsure</label>
+<div class="question">
+<div class="prompt">Student Name</div>
+<div class="answers">
+<input name="Student Name" type="text" placeholder="Full Name">
 </div>
 </div>
 
-<div class="field">
-<label for="years">Years in post-secondary school as of December 31, 2026</label>
-<input id="years" name="Years in Post-Secondary School" type="number" min="0" step="1">
-<div class="choices">
-<label><input type="checkbox" name="Years Unsure"> Unsure</label>
+<div class="question">
+<div class="prompt">Relationship to You</div>
+<div class="answers">
+<input name="Relationship to You" type="text" placeholder="e.g. Self, child, spouse">
 </div>
 </div>
 
+<div class="question">
+<div class="prompt">Birthdate (MM/DD/YYYY)</div>
+<div class="answers">
+<input id="birthdate" name="Birthdate" type="text" placeholder="MM/DD/YYYY" inputmode="numeric" maxlength="10">
+</div>
 </div>
 
-<div class="field">
-<span class="label">Student Status</span>
+<div class="question">
+<div class="prompt">Age as of December 31, 2026</div>
+<div class="answers">
+<input id="studentAge" name="Age as of December 31, 2026" type="number" min="0" max="120" step="1" placeholder="Auto Calculated" readonly>
+</div>
+</div>
 
+<div class="question">
+<div class="prompt">Years in post-secondary school as of December 31, 2026</div>
+<div class="answers">
+<input name="Years in Post-Secondary School" type="number" min="0" step="1">
+</div>
+</div>
+
+<div class="question">
+<div class="prompt">Student Status</div>
+<div class="answers">
 <div class="subgrid">
-
 <div>
 <strong>Enrollment</strong>
-<div class="choices" style="margin-top:8px;display:grid">
-<label><input type="radio" name="Enrollment Status" value="Below Part Time"> Below Part Time</label>
-<label><input type="radio" name="Enrollment Status" value="Part Time"> Part Time</label>
-<label><input type="radio" name="Enrollment Status" value="Full Time"> Full Time</label>
+<div class="student-choice">
+<label class="option"><input type="radio" name="Enrollment Status" value="Below Part Time"> Below Part Time</label>
+<label class="option"><input type="radio" name="Enrollment Status" value="Part Time"> Part Time</label>
+<label class="option"><input type="radio" name="Enrollment Status" value="Full Time"> Full Time</label>
 </div>
 </div>
 
 <div>
 <strong>Program</strong>
-<div class="choices" style="margin-top:8px;display:grid">
-<label><input type="radio" name="Program Status" value="Graduate"> Graduate</label>
-<label><input type="radio" name="Program Status" value="Undergraduate"> Undergraduate</label>
-<label><input type="radio" name="Program Status" value="Neither"> Neither</label>
+<div class="student-choice">
+<label class="option"><input type="radio" name="Program Status" value="Graduate"> Graduate</label>
+<label class="option"><input type="radio" name="Program Status" value="Undergraduate"> Undergraduate</label>
+<label class="option"><input type="radio" name="Program Status" value="Neither"> Neither</label>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="panel">
+<div class="section-title">Eligibility Questions</div>
+
+<div class="question">
+<div class="prompt">As of December 31, 2026, does the student have a felony drug conviction?</div>
+<div class="answers">
+<div class="options">
+<label class="option"><input type="radio" name="Felony Drug Conviction" value="Yes"> Yes</label>
+<label class="option"><input type="radio" name="Felony Drug Conviction" value="No"> No</label>
+</div>
+</div>
+</div>
+
+<div class="question">
+<div class="prompt">Has the student claimed the American Opportunity Tax Credit for more than 4 tax years?</div>
+<div class="answers">
+<div class="options">
+<label class="option"><input type="radio" name="AOTC More Than Four Years" value="Yes"> Yes</label>
+<label class="option"><input type="radio" name="AOTC More Than Four Years" value="No"> No</label>
+</div>
+</div>
+</div>
+
+<div class="question">
+<div class="prompt">
+Are there any amounts in Box 4 or Box 6 of Form 1098-T?
+<span class="sub">If yes, provide the Form 1098-T and supporting documentation to the volunteer.</span>
+</div>
+<div class="answers">
+<div class="options">
+<label class="option"><input type="radio" name="1098-T Box 4 or 6" value="Yes" onchange="update1098TStatus()"> Yes</label>
+<label class="option"><input type="radio" name="1098-T Box 4 or 6" value="No" onchange="update1098TStatus()"> No</label>
+</div>
+<div id="1098TStatus" class="sub" style="font-weight:bold;color:#ff7777;display:none;">Out of Scope</div>
+</div>
+</div>
+</div>
+
+<div class="panel">
+<div class="section-title">Education Expenses</div>
+
+<div class="question">
+<div class="prompt">1) Tuition and payments received (Form 1098-T, Box 1)</div>
+<div class="answers">
+<input id="box1" name="Payments Received Box 1" type="number" min="0" step="1" placeholder="$0">
+</div>
+</div>
+
+<div class="question">
+<div class="prompt">2) Scholarships or grants (Form 1098-T, Box 5)</div>
+<div class="answers">
+<input id="box5" name="Scholarships or Grants Box 5" type="number" min="0" step="1" placeholder="$0">
+</div>
+</div>
+
+<div class="question">
+<div class="prompt">
+3) Additional qualified educational expenses not included on Form 1098-T
+<span class="sub">Itemize by category, not by individual purchase. Examples: books, required supplies, lab fees, required course materials.</span>
+</div>
+<div class="answers">
+<textarea name="Additional Qualified Educational Expenses" placeholder="Enter additional qualified education expenses by category..."></textarea>
+</div>
+</div>
+
+<div class="question">
+<div class="prompt">Additional qualified education expenses amount</div>
+<div class="answers">
+<input id="additionalExpenses" name="Additional Qualified Expenses Amount" type="number" min="0" step="1" placeholder="$0">
+</div>
+</div>
+
+<div class="question">
+<div class="prompt">
+4) Education expense estimate
+<span class="sub">Additional qualified expenses minus tuition (Box 1) and scholarships or grants (Box 5).</span>
+</div>
+<div class="answers">
+<input id="calculated" name="Qualified Education Expense Estimate" type="number" step="1" placeholder="Calculated automatically" readonly>
+<div class="sub calculation" id="calculationDisplay">$0</div>
 </div>
 </div>
 
 </div>
 
-<div class="choices" style="margin-top:8px">
-<label><input type="checkbox" name="Student Status Unsure"> Unsure</label>
-</div>
-</div>
-</section>
-
-<section class="panel">
-<h2 class="section-title">Eligibility Questions</h2>
-
-<div class="field">
-<span class="label">As of December 31, 2026, does the student have a felony drug conviction?</span>
-<div class="choices">
-<label><input type="radio" name="Felony Drug Conviction" value="Yes"> Yes</label>
-<label><input type="radio" name="Felony Drug Conviction" value="No"> No</label>
-<label><input type="checkbox" name="Felony Unsure"> Unsure</label>
-</div>
-</div>
-
-<div class="field">
-<span class="label">Has the student claimed the American Opportunity Tax Credit for more than 4 tax years?</span>
-<div class="choices">
-<label><input type="radio" name="AOTC More Than Four Years" value="Yes"> Yes</label>
-<label><input type="radio" name="AOTC More Than Four Years" value="No"> No</label>
-<label><input type="checkbox" name="AOTC Years Unsure"> Unsure</label>
-</div>
-</div>
-
-<div class="field">
-<span class="label">Are there any amounts in Box 4 or Box 6 of Form 1098-T?</span>
-<div class="choices">
-<label><input type="radio" name="1098-T Box 4 or 6" value="Yes"> Yes</label>
-<label><input type="radio" name="1098-T Box 4 or 6" value="No"> No</label>
-<label><input type="checkbox" name="Box 4 or 6 Unsure"> Unsure</label>
-</div>
-<span class="hint">If yes, provide the Form 1098-T and supporting documentation to the volunteer.</span>
-</div>
-
-</section>
-
-<section class="panel">
-<h2 class="section-title">Education Expenses</h2>
-
-<div class="field">
-<label for="box1">1) Payments Received (Form 1098-T, Box 1)</label>
-<input id="box1" name="Payments Received Box 1" type="number" min="0" step="0.01" placeholder="$0.00">
-<div class="choices">
-<label><input type="checkbox" name="Box 1 Unsure"> Unsure</label>
-</div>
-</div>
-
-<div class="field">
-<label for="box5">2) Scholarships or Grants (Form 1098-T, Box 5)</label>
-<input id="box5" name="Scholarships or Grants Box 5" type="number" min="0" step="0.01" placeholder="$0.00">
-<div class="choices">
-<label><input type="checkbox" name="Box 5 Unsure"> Unsure</label>
-</div>
-</div>
-
-<div class="field">
-<label for="additional">3) Additional qualified educational expenses not included on Form 1098-T</label>
-<textarea id="additional" name="Additional Qualified Educational Expenses" placeholder="Itemize by category, not by individual purchase. Examples: books, required supplies, lab fees, required course materials."></textarea>
-<div class="choices">
-<label><input type="checkbox" name="Additional Expenses Unsure"> Unsure</label>
-</div>
-</div>
-
-<div class="field">
-<label for="calculated">4) Qualified education expense estimate: Box 1 + additional expenses − Box 5</label>
-<input id="calculated" name="Qualified Education Expense Estimate" type="number" step="0.01" placeholder="Enter calculated amount">
-<span class="hint">If positive, this may represent qualified education expenses. If negative, excess scholarships or grants may potentially be taxable scholarship income. Final treatment is determined during tax preparation.</span>
-<div class="choices">
-<label><input type="checkbox" name="Calculation Unsure"> Unsure</label>
-</div>
-</div>
-
-</section>
-
-<section class="panel">
-<h2 class="section-title">Qualified Education Expense Information</h2>
-
+<div class="panel">
+<div class="section-title">Qualified Education Expense Information</div>
+<div class="note">
 <p>Qualified education expenses generally include tuition, required fees, and other related expenses required for enrollment or attendance at an eligible educational institution. Expenses must be paid for an academic period that begins during the tax year or during the first three months of the following tax year. Required student activity fees may also qualify.</p>
 
 <p><strong>The following are generally not qualified education expenses:</strong> room and board, insurance, medical expenses (including student health fees), transportation, and similar personal, living, or family expenses.</p>
 
-<p class="note">Keep receipts, Form 1098-T, and other supporting documentation available for the volunteer.</p>
-</section>
-
-<section class="panel volunteer">
-<h2 class="section-title">To Be Completed by Volunteer</h2>
-
-<div class="field">
-<span class="label">Type of credit / outcome (select one)</span>
-<div class="choices">
-<label><input type="radio" name="Volunteer Determination" value="AOC"> AOC</label>
-<label><input type="radio" name="Volunteer Determination" value="LLC"> LLC</label>
-<label><input type="radio" name="Volunteer Determination" value="Not Eligible"> Not Eligible</label>
-<label><input type="radio" name="Volunteer Determination" value="Scholarship Income"> Scholarship Income</label>
+<p>Keep receipts, Form 1098-T, and other supporting documentation available for the volunteer.</p>
 </div>
 </div>
 
-<div class="field">
-<label for="volunteerNotes">Volunteer Notes</label>
-<textarea id="volunteerNotes" name="Volunteer Notes"></textarea>
+<div class="panel volunteer">
+<div class="section-title">To Be Completed by Volunteer</div>
+
+<div class="question">
+<div class="prompt">Type of credit / outcome (select one)</div>
+<div class="answers">
+<div class="options">
+<label class="option"><input type="radio" name="Volunteer Determination" value="AOC"> AOC</label>
+<label class="option"><input type="radio" name="Volunteer Determination" value="LLC"> LLC</label>
+<label class="option"><input type="radio" name="Volunteer Determination" value="Not Eligible"> Not Eligible</label>
+<label class="option"><input type="radio" name="Volunteer Determination" value="Scholarship Income"> Scholarship Income</label>
+</div>
+</div>
 </div>
 
-</section>
+<div class="notes-panel">
+<h2>Volunteer Notes</h2>
+<textarea class="notes-area" name="Volunteer Notes" placeholder="Enter volunteer notes here..."></textarea>
+</div>
+</div>
+
+<div class="panel notes-panel">
+<h2>Additional Notes</h2>
+<p>Use this space to record additional information, explanations, or questions relevant to the student's education credits.</p>
+<textarea class="notes-area" name="Additional Notes" placeholder="Enter additional notes here..."></textarea>
+</div>
+
+<div class="disclaimer">
+This form is an information-gathering worksheet, not a determination of tax eligibility. A volunteer must review the student's circumstances and supporting documents.
+</div>
 
 </form>
-
-<p class="small">This form is an information-gathering worksheet, not a determination of tax eligibility. A volunteer must review the student's circumstances and supporting documents.</p>
-
 </main>
 
 <script>
-document.getElementById('clearForm').addEventListener('click',function(){
+const box1 = document.getElementById('box1');
+const box5 = document.getElementById('box5');
+const additionalExpenses = document.getElementById('additionalExpenses');
+const calculated = document.getElementById('calculated');
+const calculationDisplay = document.getElementById('calculationDisplay');
 
-  const confirmed = confirm(
-    'Are you sure you want to clear the entire form?\n\n' +
-    'All entered information and selections will be permanently erased.'
-  );
+const birthdate = document.getElementById('birthdate');
+const studentAge = document.getElementById('studentAge');
 
-  if(!confirmed) return;
+birthdate.addEventListener('input', function(){
 
-  document.getElementById('educationForm').reset();
+let value = birthdate.value.replace(/\D/g,'').slice(0,8);
+
+if(value.length > 4){
+value = value.slice(0,2) + '/' + value.slice(2,4) + '/' + value.slice(4);
+}else if(value.length > 2){
+value = value.slice(0,2) + '/' + value.slice(2);
+}
+
+birthdate.value = value;
+
+if(!/^\d{2}\/\d{2}\/\d{4}$/.test(value)){
+studentAge.value = '';
+return;
+}
+
+const [month,day,year] = value.split('/').map(Number);
+const dob = new Date(year,month-1,day);
+
+if(
+dob.getFullYear() !== year ||
+dob.getMonth() !== month-1 ||
+dob.getDate() !== day ||
+year > 2026
+){
+studentAge.value = '';
+return;
+}
+
+const age = 2026 - year -
+((month > 12 || (month === 12 && day > 31)) ? 1 : 0);
+
+studentAge.value = age;
 
 });
+
+function update1098TStatus(){
+const answer = document.querySelector('input[name="1098-T Box 4 or 6"]:checked');
+const status = document.getElementById('1098TStatus');
+
+status.style.display = answer && answer.value === 'Yes' ? 'block' : 'none';
+}
+
+function updateCalculation(){
+
+const tuition = Number(box1.value) || 0;
+const grants = Number(box5.value) || 0;
+const expenses = Number(additionalExpenses.value) || 0;
+
+const total = expenses - tuition - grants;
+
+calculated.value = total;
+
+const amount = Math.abs(total).toLocaleString('en-US',{
+style:'currency',
+currency:'USD',
+maximumFractionDigits:0
+});
+
+calculationDisplay.textContent = total < 0
+? 'Scholarship income: ' + amount
+: 'Education expense: ' + amount;
+
+}
+
+[box1,box5,additionalExpenses].forEach(input=>{
+input.addEventListener('input',updateCalculation);
+});
+
+function clearForm(){
+
+if(!confirm(
+'Are you sure you want to clear the entire form?\n\n' +
+'All entered information and selections will be erased.'
+))return;
+
+document.getElementById('educationForm').reset();
+studentAge.value = '';
+update1098TStatus();
+updateCalculation();
+
+}
+
+function savePDF(){
+updateCalculation();
+window.print();
+}
+
+updateCalculation();
+update1098TStatus();
 </script>
 
 </body>
 </html>
-```
