@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -91,7 +90,6 @@ line-height:1.45
 padding:8px 12px;
 display:flex;
 flex-direction:column;
-justify-content:flex-start;
 gap:5px
 }
 
@@ -99,7 +97,8 @@ gap:5px
 display:block;
 margin-top:5px;
 color:var(--muted);
-font-size:13px
+font-size:13px;
+line-height:1.45
 }
 
 .options{
@@ -164,10 +163,6 @@ padding:12px;
 border-top:1px solid var(--line)
 }
 
-.payment-options .options{
-justify-content:flex-start
-}
-
 .payment-options p{
 margin:8px 0 14px;
 font-size:13px
@@ -187,11 +182,7 @@ padding:12px;
 font-size:13px
 }
 
-/* Additional notes */
-
-.notes-panel{
-padding:14px
-}
+.notes-panel{padding:14px}
 
 .notes-panel h2{
 font-size:16px;
@@ -220,20 +211,15 @@ line-height:1.5;
 resize:vertical
 }
 
-.notes-area:focus{
-outline:2px solid var(--accent);
-outline-offset:1px
-}
-
-/* Conditional follow-up sections */
-
 .followup{
 display:none;
 margin-top:5px
 }
 
-.followup.show{
-display:block
+.followup.show{display:block}
+
+.followup input[type=text]{
+margin-top:5px
 }
 
 .recommendation{
@@ -249,33 +235,79 @@ font-weight:bold;
 line-height:1.4
 }
 
-.recommendation.show{
-display:block
+.recommendation.show{display:block}
+
+.recommendation a{
+color:#75b4ff;
+text-decoration:none
+}
+
+.recommendation a:hover{text-decoration:underline}
+
+.out-of-scope{
+border-color:#e05252;
+color:#ff8585
+}
+
+/* Tooltip */
+.tooltip{
+position:relative;
+display:inline-flex;
+align-items:center;
+justify-content:center;
+width:17px;
+height:17px;
+margin-left:5px;
+border:1px solid var(--muted);
+border-radius:50%;
+color:#75b4ff;
+font-size:11px;
+font-weight:bold;
+cursor:help;
+vertical-align:middle
+}
+
+.tooltip .tooltip-text{
+visibility:hidden;
+opacity:0;
+position:absolute;
+z-index:20;
+bottom:135%;
+left:50%;
+transform:translateX(-50%);
+width:230px;
+padding:10px;
+border:1px solid var(--line);
+border-radius:7px;
+background:#101c2b;
+color:white;
+font-size:12px;
+font-weight:normal;
+line-height:1.5;
+text-align:left;
+box-shadow:0 4px 12px rgba(0,0,0,.4);
+transition:opacity .15s
+}
+
+.tooltip:hover .tooltip-text,
+.tooltip:focus .tooltip-text{
+visibility:visible;
+opacity:1
 }
 
 @media(max-width:600px){
-
 body{padding:8px}
-
 .question{grid-template-columns:1fr}
-
 .prompt{
 border-right:0;
 border-bottom:1px dashed var(--line)
 }
-
 .grid{grid-template-columns:1fr}
-
 .full{grid-column:auto}
-
 }
 
 @media print{
-
-@page{
-size:letter;
-margin:.4in
-}
+@page{size:letter;margin:.4in}
 
 body{
 background:white;
@@ -283,11 +315,7 @@ color:black;
 padding:0
 }
 
-.toolbar,
-.top a{
-display:none!important
-}
-
+.toolbar,.top a{display:none!important}
 .wrap{max-width:none}
 
 .panel{
@@ -312,8 +340,7 @@ line-height:1.3
 
 .answers{
 padding:5px 10px;
-gap:3px;
-justify-content:flex-start
+gap:3px
 }
 
 .sub,.note{color:#333}
@@ -321,6 +348,16 @@ justify-content:flex-start
 .recommendation{
 color:black;
 background:#eee;
+border-color:#888
+}
+
+.recommendation a{
+color:black;
+text-decoration:none
+}
+
+.out-of-scope{
+color:black;
 border-color:#888
 }
 
@@ -356,9 +393,9 @@ width:14px;
 height:14px
 }
 
-.bank{
-padding:8px
-}
+.tooltip{display:none!important}
+
+.bank{padding:8px}
 
 .bank input{
 background:white;
@@ -382,9 +419,7 @@ height:27px;
 font-size:11px
 }
 
-.payment-options{
-padding:8px
-}
+.payment-options{padding:8px}
 
 .payment-options p{
 margin:5px 0 8px
@@ -401,8 +436,6 @@ padding:6px;
 font-size:11px
 }
 
-/* Print notes in black and white */
-
 .notes-panel{
 background:white;
 color:black;
@@ -410,13 +443,8 @@ border-color:#888;
 break-inside:auto
 }
 
-.notes-panel h2{
-color:black
-}
-
-.notes-panel p{
-color:#333
-}
+.notes-panel h2{color:black}
+.notes-panel p{color:#333}
 
 .notes-area{
 background:white;
@@ -427,17 +455,9 @@ overflow:visible;
 min-height:120px
 }
 
-/* Hide empty notes section when printing */
-
 .notes-panel.hide-empty-notes{
 display:none!important
 }
-
-input{
-print-color-adjust:exact;
--webkit-print-color-adjust:exact
-}
-
 }
 </style>
 </head>
@@ -450,10 +470,7 @@ print-color-adjust:exact;
 <a class="btn" href="index.html">← Home</a>
 </div>
 
-<p class="intro">
-  Use this form to help determine which further forms are necessary to help finish your tax return.
-</p>
-
+<p>Use this form to help determine which further forms are necessary to help finish your tax return.</p>
 
 <div class="toolbar">
 <button class="btn primary" type="button" onclick="savePDF()">Save as PDF</button>
@@ -462,16 +479,12 @@ print-color-adjust:exact;
 
 <form id="form">
 
-<!-- Main Questionnaire -->
 <div class="panel" id="questions"></div>
 
-<!-- Bank Information -->
 <div class="panel">
-
 <div class="section-title">Bank Information</div>
 
 <div class="bank">
-
 <strong>Select your refund or payment method.</strong>
 <div class="sub">A voided check is also acceptable.</div>
 
@@ -485,12 +498,8 @@ print-color-adjust:exact;
 <div class="full">
 <label class="field">Account Type</label>
 <div class="options">
-<label class="option">
-<input type="radio" name="account_type" value="Checking">Checking
-</label>
-<label class="option">
-<input type="radio" name="account_type" value="Savings">Savings
-</label>
+<label class="option"><input type="radio" name="account_type" value="Checking">Checking</label>
+<label class="option"><input type="radio" name="account_type" value="Savings">Savings</label>
 </div>
 </div>
 
@@ -507,20 +516,13 @@ print-color-adjust:exact;
 </div>
 </div>
 
-<!-- Refund and Balance Due Options -->
 <div class="payment-options">
 
 <strong>If you have a refund due:</strong>
 
 <div class="options">
-<label class="option">
-<input type="radio" name="refund_method" value="Direct Deposit">
-Direct Deposit (Bank)
-</label>
-<label class="option">
-<input type="radio" name="refund_method" value="CFR Card">
-CFR Card
-</label>
+<label class="option"><input type="radio" name="refund_method" value="Direct Deposit">Direct Deposit (Bank)</label>
+<label class="option"><input type="radio" name="refund_method" value="CFR Card">CFR Card</label>
 </div>
 
 <p>Check by Mail is Not Available</p>
@@ -528,56 +530,26 @@ CFR Card
 <strong>If you have a balance due:</strong>
 
 <div class="options">
-<label class="option">
-<input type="radio" name="balance_method" value="Direct Debit">
-Direct Debit (Bank)
-</label>
-<label class="option">
-<input type="radio" name="balance_method" value="Installment Plan">
-Installment Plan
-</label>
-<label class="option">
-<input type="radio" name="balance_method" value="Mail Payment">
-Mail Payment to IRS
-</label>
-<label class="option">
-<input type="radio" name="balance_method" value="Direct Payment">
-Direct Payment to IRS
-</label>
-<label class="option">
-<input type="radio" name="balance_method" value="Unsure">
-Unsure
-</label>
+<label class="option"><input type="radio" name="balance_method" value="Direct Debit">Direct Debit (Bank)</label>
+<label class="option"><input type="radio" name="balance_method" value="Installment Plan">Installment Plan</label>
+<label class="option"><input type="radio" name="balance_method" value="Mail Payment">Mail Payment to IRS</label>
+<label class="option"><input type="radio" name="balance_method" value="Direct Payment">Direct Payment to IRS</label>
+<label class="option"><input type="radio" name="balance_method" value="Unsure">Unsure</label>
 </div>
 
 </div>
 </div>
 
-<!-- General Notes -->
 <div class="panel note">
 A yes answer to questions marked with * may require additional forms.
 <br>An IPPIN is an identity protection PIN issued by the IRS.
 <br>Most taxpayers take the standard deduction; itemizing may be beneficial when qualifying expenses exceed the standard deduction.
-<br>The charitable contribution deduction limit may depend on filing status and applicable tax rules.
 </div>
 
-<!-- Additional Notes -->
 <div class="panel notes-panel" id="notesPanel">
-
 <h2>Additional Notes</h2>
-
-<p>
-Use this space to record additional information, explanations,
-or questions relevant to the taxpayer's return.
-</p>
-
-<textarea
-id="additionalNotes"
-name="additional_notes"
-class="notes-area"
-placeholder="Enter additional notes here..."
-></textarea>
-
+<p>Use this space to record additional information, explanations, or questions relevant to the taxpayer's return.</p>
+<textarea id="additionalNotes" name="additional_notes" class="notes-area" placeholder="Enter additional notes here..."></textarea>
 </div>
 
 <div class="disclaimer">
@@ -589,10 +561,9 @@ You are responsible for the information on your return. Please provide complete 
 
 <script>
 
-// Questionnaire questions
 const qs=[
 
-['health','Did you have health insurance for all members of your household?'],
+['health','Did you have health insurance for all members of your household for any part of the year?'],
 
 ['california_rent','Did you rent in California for more than 6 months of the year?'],
 
@@ -601,8 +572,7 @@ const qs=[
 
 ['ippin','Do you or your spouse have an IRS-issued Identity Protection PIN (IPPIN)?'],
 
-['received_1099r','Did you receive a 1099-R?',
-'Is it code 7 with the IRA/SEP/SIMPLE box not checked?','code7'],
+['received_1099r','Did you receive a 1099-R?'],
 
 ['social_security','Did you get a Social Security lump sum for a prior year?',null,null,true],
 
@@ -615,115 +585,141 @@ const qs=[
 
 ['itemized','Do you want to take an itemized deduction (mortgage interest, taxes, medical expenses, donations)?',null,null,true],
 
-['contributions','Did you make any cash contributions to qualified organizations?'],
+['contributions','Did you make any cash contributions to qualified organizations?',
+'How much did you contribute?','contribution_amount'],
 
 ['childcare','Do you have childcare expenses for children under 13 so you can work?',null,null,true],
 
 ['1098t','Do you, your spouse, or any dependents receive a 1098-T?',null,null,true],
 
-['estimated','Did you make estimated tax payments throughout the year?']
+['estimated','Did you make any estimated tax payments throughout the year?']
 
 ];
 
-// Supplemental form recommendations
 const recommendations={
-'1098t':'Education Form is recommended.',
-'self_employment':'Self-Employment Form is recommended.',
-'social_security':'Social Security Lump Sum Form is recommended.',
-'adjustments':'Above-the-Line Adjustments Form is recommended.',
-'itemized':'Itemized Deductions Form is recommended.',
-'stocks':'Stocks and Investments Form is recommended.',
-'childcare':'Child and Dependent Care Credit Form is recommended.'
+
+'1098t':{
+text:'Education Form is recommended.',
+url:'education-credits.html'
+},
+
+'self_employment':{
+text:'Self Employment Form is recommended.',
+url:'self-employment.html'
+},
+
+'social_security':{
+text:'Social Security Lump Sum Form is recommended.',
+url:'social-security-lump-sum.html'
+},
+
+'adjustments':{
+text:'Above-the-Line Adjustments Form is recommended.',
+url:'above-the-line-adjustments.html'
+},
+
+'itemized':{
+text:'Itemized Deductions Form is recommended.',
+url:'itemized-deductions.html'
+},
+
+'stocks':{
+text:'Stocks & Investments Form is recommended.',
+url:'capital-gains.html'
+},
+
+'childcare':{
+text:'Child and Dependent Care Form is recommended.',
+url:'child-dependent-care.html'
+}
+
 };
 
-// Yes / No / Unsure options
-function opts(n,star){
+function opts(n,star,includeUnsure=true){
+
+const values=includeUnsure
+?['Yes','No','Unsure']
+:['Yes','No'];
+
 return `<div class="options">
-${['Yes','No','Unsure'].map(v=>`
+${values.map(v=>`
 <label class="option">
 <input type="radio" name="${n}" value="${v}">
 ${v}${star&&v==='Yes'?'*':''}
 </label>
 `).join('')}
 </div>`;
+
 }
 
-// Generate questionnaire
 const questions=document.getElementById('questions');
 
 questions.innerHTML=`
 
-<!-- Name and Date -->
 <div class="question">
 <div class="prompt">Taxpayer Information</div>
 <div class="answers">
-
 <div>
 <label class="field">Name</label>
 <input name="name" type="text" placeholder="Full Name">
 </div>
-
 <div>
-  <label class="field">Date</label>
-  <input
-    name="date"
-    type="text"
-    placeholder="MM/DD/YYYY"
-    maxlength="10"
-    inputmode="numeric"
-    pattern="[0-9]{2}/[0-9]{2}/[0-9]{4}"
-  >
+<label class="field">Date</label>
+<input name="date" id="taxpayerDate" type="text" placeholder="MM/DD/YYYY" maxlength="10" inputmode="numeric" autocomplete="off" pattern="[0-9]{2}/[0-9]{2}/[0-9]{4}">
 </div>
-
 </div>
 </div>
 
 ` + qs.map(q=>`
 
 <div class="question">
-
-<div class="prompt">${q[1]}</div>
-
+<div class="prompt">
+${q[0]==='contributions'?`
+Did you make any cash contributions to qualified organizations?
+<span class="tooltip" tabindex="0" aria-label="Qualified organization examples">
+?
+<span class="tooltip-text">
+Qualified organizations generally include 501(c)(3) religious, charitable, scientific, and educational organizations.
+</span>
+</span>
+`:q[1]}
+</div>
 <div class="answers">
 
-${opts(q[0],q[4])}
+${q[0]==='health'?`
+<div class="options">
+<label class="option">
+<input type="radio" name="health" value="Yes, full year for all or some members">
+Yes, full year for all or some members
+</label>
+<label class="option">
+<input type="radio" name="health" value="No, part year for all or some members">
+No, part year for all or some members
+</label>
+<label class="option">
+<input type="radio" name="health" value="No, none of the year">
+No, none of the year
+</label>
+<label class="option">
+<input type="radio" name="health" value="Unsure">
+Unsure
+</label>
+</div>
+`:opts(q[0],q[4])}
 
 ${q[0]==='health'?`
 <div class="followup" data-show-when="health">
-
 <div class="sub">Which tax forms did you receive?</div>
-
 <div class="options">
-<label class="option">
-<input type="checkbox" name="1095A" value="Yes">1095-A
-</label>
-<label class="option">
-<input type="checkbox" name="1095B" value="Yes">1095-B
-</label>
-<label class="option">
-<input type="checkbox" name="1095C" value="Yes">1095-C
-</label>
+<label class="option"><input type="checkbox" name="1095A" value="Yes">1095-A</label>
+<label class="option"><input type="checkbox" name="1095B" value="Yes">1095-B</label>
+<label class="option"><input type="checkbox" name="1095C" value="Yes">1095-C</label>
 </div>
-
 <input type="text" name="health_type" placeholder="Insurance type (e.g. Kaiser, Medi-Cal, etc.)">
-
 </div>
 
 <div class="recommendation" id="healthFormRecommendation">
-Health Insurance Form is recommended.
-</div>
-`:''}
-
-${recommendations[q[0]]?`
-<div class="followup" data-show-when="${q[0]}">
-<div class="sub recommendation">${recommendations[q[0]]}</div>
-</div>
-`:''}
-
-${q[2]?`
-<div class="followup" data-show-when="${q[0]}">
-<div class="sub">→ ${q[2]}</div>
-${opts(q[3],false)}
+<a href="health-insurance.html">Health Insurance Form is recommended.</a>
 </div>
 `:''}
 
@@ -732,18 +728,62 @@ ${q[0]==='received_1099r'?`
 <div class="followup" data-show-when="received_1099r">
 
 <div class="sub">→ If yes, is it code 1?</div>
-
-${opts('code1',false)}
+${opts('code1',false,false)}
 
 <div class="followup" data-show-when="code1">
 
-<div class="sub">→ If code 1, what did you use the early distribution on?</div>
+<div class="sub">
+What did you use the early distribution on?
+<span class="tooltip" tabindex="0" aria-label="Examples of early distribution uses">
+?
+<span class="tooltip-text">
+Examples: school, living expenses, rent, medical expenses, or other.
+</span>
+</span>
+</div>
 
-<input type="text" name="early_distribution">
+<input
+type="text"
+name="early_distribution"
+placeholder="Enter explanation..."
+>
 
 </div>
+
+<div class="sub">→ Is it code 7 with the IRA/SEP/SIMPLE box not checked?</div>
+${opts('code7',false)}
+
+<div class="followup" data-show-when="code7">
+
+<div class="sub">
+If yes, did it include any conversions from a traditional IRA to a Roth IRA?
 </div>
 
+${opts('roth_conversion',false)}
+
+<div class="recommendation out-of-scope" id="rothOutOfScope">
+Out of Scope.
+</div>
+
+</div>
+
+</div>
+
+`:''}
+
+${recommendations[q[0]]?`
+<div class="recommendation" id="recommendation-${q[0]}">
+<a href="${recommendations[q[0]].url}">${recommendations[q[0]].text}</a>
+</div>
+`:''}
+
+${q[2]?`
+<div class="followup" data-show-when="${q[0]}">
+<div class="sub">→ ${q[2]}</div>
+${q[0]==='contributions'?`
+<input type="text" name="${q[3]}" placeholder="$ Amount" inputmode="numeric">
+`:opts(q[3],false)}
+</div>
 `:''}
 
 </div>
@@ -751,106 +791,155 @@ ${opts('code1',false)}
 
 `).join('');
 
-// Show or hide follow-ups based on selected answers
+
+// Date formatting
+const dateInput=document.getElementById('taxpayerDate');
+
+dateInput.addEventListener('input',function(){
+
+let value=this.value.replace(/\D/g,'').slice(0,8);
+
+if(value.length>4){
+value=value.slice(0,2)+'/'+value.slice(2,4)+'/'+value.slice(4);
+}else if(value.length>2){
+value=value.slice(0,2)+'/'+value.slice(2);
+}
+
+this.value=value;
+
+});
+
+
+// Conditional follow-ups
 function updateFollowups(){
 
 document.querySelectorAll('.followup[data-show-when]').forEach(el=>{
 
-const questionName=el.dataset.showWhen;
+const name=el.dataset.showWhen;
 
 const selected=document.querySelector(
-`input[type="radio"][name="${questionName}"]:checked`
+`input[type="radio"][name="${name}"]:checked`
 );
 
-const show=selected && selected.value==='Yes';
+let show=false;
 
-el.classList.toggle('show',!!show);
+if(name==='health'){
+show=!!selected&&(
+selected.value==='Yes, full year for all or some members'||
+selected.value==='No, part year for all or some members'
+);
+}else{
+show=!!selected&&selected.value==='Yes';
+}
+
+el.classList.toggle('show',show);
 
 if(!show){
 
-// Clear answers when a follow-up is hidden
 el.querySelectorAll('input').forEach(input=>{
+
 if(input.type==='radio'||input.type==='checkbox'){
 input.checked=false;
 }else{
 input.value='';
 }
+
 });
 
+}
+
+});
+
+}
+
+
+// Recommendations
+function updateRecommendations(){
+
+Object.keys(recommendations).forEach(name=>{
+
+const selected=document.querySelector(
+`input[type="radio"][name="${name}"]:checked`
+);
+
+const element=document.getElementById(
+`recommendation-${name}`
+);
+
+if(element){
+element.classList.toggle(
+'show',
+!!selected&&selected.value==='Yes'
+);
 }
 
 });
 
 }
 
-// Health Insurance Form recommendation
+
+// Health Insurance recommendation
 function updateHealthRecommendation(){
 
-const healthAnswer=document.querySelector(
-'input[type="radio"][name="health"]:checked'
+const answer=document.querySelector(
+'input[name="health"]:checked'
 );
 
-const has1095A=document.querySelector(
-'input[type="checkbox"][name="1095A"]:checked'
-);
-
-const healthType=document.querySelector(
-'input[name="health_type"]'
-);
-
-const insuranceType=healthType
-? healthType.value.trim().toLowerCase()
-: '';
-
-const isPartYear=
-insuranceType.includes('part year') ||
-insuranceType.includes('part-year') ||
-insuranceType.includes('partyear');
-
-const isNotCoveredAllYear=
-  healthAnswer &&
-  (healthAnswer.value==='No' || healthAnswer.value==='Unsure');
-
-const recommend=
-!!has1095A ||
-isPartYear ||
-!!isNotCoveredAllYear;
+const recommend=!!answer&&[
+'Yes, full year for all or some members',
+'No, part year for all or some members',
+'Unsure'
+].includes(answer.value);
 
 document.getElementById('healthFormRecommendation')
 .classList.toggle('show',recommend);
 
 }
 
-// Update recommendations and conditional sections on changes
+
+// Roth conversion notice
+function updateRothOutOfScope(){
+
+const answer=document.querySelector(
+'input[name="roth_conversion"]:checked'
+);
+
+document.getElementById('rothOutOfScope')
+.classList.toggle(
+'show',
+!!answer&&answer.value==='Yes'
+);
+
+}
+
+
+// Form changes
 document.getElementById('form').addEventListener('change',function(){
 
 updateFollowups();
+updateRecommendations();
 updateHealthRecommendation();
+updateRothOutOfScope();
 
 });
 
-// Also update when the insurance type text is edited
-document.getElementById('form').addEventListener('input',function(e){
 
-if(e.target.name==='health_type'){
-updateHealthRecommendation();
-}
-
-});
-
-// Clear Form
+// Clear form
 function clearForm(){
 
-if(!confirm('Clear all answers?')) return;
+if(!confirm('Clear all answers?'))return;
 
 document.getElementById('form').reset();
 
 updateFollowups();
+updateRecommendations();
 updateHealthRecommendation();
+updateRothOutOfScope();
 
 }
 
-// Restore the notes panel after printing
+
+// Restore notes after printing
 window.addEventListener('afterprint',function(){
 
 document.getElementById('notesPanel')
@@ -858,25 +947,29 @@ document.getElementById('notesPanel')
 
 });
 
-// Save PDF: only include notes section when notes are present
+
+// Save PDF
 function savePDF(){
 
 const notes=document.getElementById('additionalNotes');
 const notesPanel=document.getElementById('notesPanel');
 
-const hasNotes=notes.value.trim().length>0;
-
-notesPanel.classList.toggle('hide-empty-notes',!hasNotes);
+notesPanel.classList.toggle(
+'hide-empty-notes',
+!notes.value.trim()
+);
 
 window.print();
 
 }
 
+
 // Initial state
 updateFollowups();
+updateRecommendations();
 updateHealthRecommendation();
+updateRothOutOfScope();
 
 </script>
-
 </body>
 </html>
