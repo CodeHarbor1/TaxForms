@@ -6,7 +6,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#101827">
 <title>Stocks, Investments & Capital Gains</title>
-
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📈</text></svg>">
 
 <style>
@@ -14,153 +13,27 @@
   --bg:#101827;
   --panel:#1c293b;
   --panel2:#243449;
-  --line:#3a4b62;
-  --text:#f4f7fb;
-  --muted:#b8c4d4;
-  --accent:#72b7ff;
-  --input:#111d2c;
-  --warn:#f4c66a;
+  --line:#40516a;
+  --text:#f1f5f9;
+  --muted:#a8b6c8;
+  --accent:#60a5fa;
+  --red:#f87171;
 }
 
 *{box-sizing:border-box}
 
 body{
   margin:0;
+  padding:20px;
   background:var(--bg);
   color:var(--text);
-  font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  padding:18px;
-  padding-bottom:40px;
+  font-family:Arial,sans-serif;
 }
 
-main{max-width:900px;margin:0 auto}
-
-h1{
-  font-size:clamp(1.55rem,4vw,2rem);
-  margin:8px 0 5px;
+.wrap{
+  max-width:1200px;
+  margin:auto;
 }
-
-.intro{color:var(--muted);margin:0 0 20px}
-
-.card{
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:14px;
-  padding:17px;
-  margin:14px 0;
-}
-
-.question{font-weight:700;margin:0 0 12px}
-
-.hint{
-  color:var(--muted);
-  font-size:.92rem;
-  margin:8px 0;
-}
-
-.note{
-  background:var(--panel2);
-  border-left:3px solid var(--accent);
-  padding:11px 13px;
-  border-radius:7px;
-  color:#e3edf9;
-  margin:12px 0;
-}
-
-.warning{border-left-color:var(--warn)}
-
-.options{
-  display:flex;
-  gap:18px;
-  flex-wrap:wrap;
-  margin:10px 0;
-}
-
-.options label{
-  display:inline-flex;
-  align-items:center;
-  gap:7px;
-  min-height:32px;
-}
-
-input[type=radio],
-input[type=checkbox]{
-  width:19px;
-  height:19px;
-  accent-color:var(--accent);
-}
-
-input[type=text],
-input[type=number],
-input[type=date],
-textarea{
-  width:100%;
-  min-height:44px;
-  background:var(--input);
-  border:1px solid var(--line);
-  border-radius:8px;
-  color:var(--text);
-  padding:9px 11px;
-  font:inherit;
-}
-
-textarea{min-height:100px;resize:vertical}
-
-.field{margin:12px 0}
-
-.field label{
-  display:block;
-  font-weight:600;
-  font-size:.94rem;
-  margin-bottom:5px;
-}
-
-.grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
-}
-
-.transaction{
-  border-top:1px solid var(--line);
-  padding-top:14px;
-  margin-top:14px;
-}
-
-.transaction h3{margin:0 0 4px;font-size:1.05rem}
-
-.actions{
-  display:flex;
-  gap:10px;
-  flex-wrap:wrap;
-  margin:22px 0;
-}
-
-button{
-  border:0;
-  border-radius:9px;
-  padding:12px 16px;
-  font:600 15px system-ui;
-  cursor:pointer;
-  background:var(--accent);
-  color:#071525;
-}
-
-button.secondary{
-  background:var(--panel2);
-  color:var(--text);
-  border:1px solid var(--line);
-}
-
-.home{
-  display:inline-block;
-  color:var(--accent);
-  text-decoration:none;
-  margin-bottom:12px;
-}
-
-ul{padding-left:22px;margin:8px 0}
-li{margin:7px 0}
 
 .top{
   display:flex;
@@ -171,7 +44,20 @@ li{margin:7px 0}
   margin-bottom:12px;
 }
 
-.top h1{margin:8px 0 5px}
+h1{
+  font-size:1.7rem;
+  margin:8px 0 5px;
+}
+
+h2{
+  font-size:18px;
+  margin:0 0 14px;
+}
+
+h3{
+  font-size:15px;
+  margin:0 0 5px;
+}
 
 .top .btn{
   display:inline-block;
@@ -185,368 +71,849 @@ li{margin:7px 0}
   white-space:nowrap;
 }
 
-@media(max-width:600px){
-  body{padding:12px}
-  .card{padding:14px}
-  .grid{grid-template-columns:1fr}
-  .options{gap:12px}
+a{color:var(--accent)}
+
+.intro{
+  color:var(--muted);
+  line-height:1.5;
+  margin:0 0 16px;
 }
 
-/* PRINT / SAVE AS PDF */
+.panel{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:18px;
+  margin-bottom:18px;
+}
+
+.toolbar,.actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:18px 0 30px;
+}
+
+button{
+  border:0;
+  border-radius:8px;
+  padding:12px 16px;
+  font-weight:700;
+  font-size:1rem;
+  cursor:pointer;
+  background:#2876cf;
+  color:white;
+}
+
+button:hover{filter:brightness(1.1)}
+
+button.secondary{background:#34465e}
+button.danger{background:#873f49}
+
+.btn{
+  display:inline-block;
+  padding:10px 15px;
+  border:1px solid var(--line);
+  border-radius:7px;
+  background:var(--panel2);
+  color:var(--text);
+  text-decoration:none;
+  cursor:pointer;
+  font-size:14px;
+}
+
+.btn:hover{filter:brightness(1.15)}
+.btn.primary{background:#2876cf;border-color:#2876cf}
+.btn.danger{background:#873f49;border-color:#873f49}
+.btn.success{background:#166534;border-color:#15803d}
+
+.muted{color:var(--muted)}
+
+.question{
+  margin-bottom:18px;
+}
+
+.prompt{
+  font-size:14px;
+  font-weight:600;
+  margin-bottom:10px;
+}
+
+.answers{
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  align-items:flex-start;
+}
+
+.option{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  padding:9px 12px;
+  background:var(--panel2);
+  border:1px solid var(--line);
+  border-radius:7px;
+  font-size:13px;
+  cursor:pointer;
+  min-height:38px;
+}
+
+.option input{
+  accent-color:var(--accent);
+  margin:0;
+}
+
+.answer-group{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:4px;
+}
+
+.out-of-scope{
+  display:block;
+  color:var(--red);
+  font-size:12px;
+  font-weight:700;
+  line-height:1.2;
+  margin-left:4px;
+}
+
+.hidden{
+  display:none!important;
+}
+
+.followup{
+  display:none;
+  margin:12px 0 0 12px;
+  padding:12px;
+  border-left:3px solid var(--accent);
+  background:#172438;
+  border-radius:5px;
+}
+
+.followup.show{display:block}
+
+.warning{
+  color:#fca5a5;
+  font-size:13px;
+  margin-top:8px;
+  display:none;
+}
+
+.warning.show{display:block}
+
+.note{
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.5;
+  margin-top:10px;
+}
+
+.field{
+  margin:12px 0;
+}
+
+.field label{
+  display:block;
+  font-size:13px;
+  font-weight:600;
+  margin-bottom:6px;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="date"],
+textarea{
+  width:100%;
+  min-height:42px;
+  padding:10px 11px;
+  background:#101827;
+  border:1px solid var(--line);
+  border-radius:7px;
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  font-size:14px;
+}
+
+input:focus,textarea:focus{
+  outline:2px solid var(--accent);
+  outline-offset:1px;
+}
+
+textarea{
+  min-height:120px;
+  resize:vertical;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+
+.transaction{
+  border-top:1px solid var(--line);
+  padding-top:14px;
+  margin-top:16px;
+}
+
+.transaction:first-of-type{
+  border-top:0;
+  padding-top:0;
+  margin-top:12px;
+}
+
+.transaction-description{
+  color:var(--muted);
+  font-size:12px;
+  margin:3px 0 10px;
+}
+
+.scope-list{
+  padding-left:22px;
+  margin:8px 0;
+  font-size:13px;
+  line-height:1.55;
+}
+
+.scope-list li{
+  margin-bottom:7px;
+}
+
+.scope-warning{
+  margin-top:14px;
+  padding:12px;
+  background:#172438;
+  border-left:3px solid var(--red);
+  border-radius:5px;
+  color:#fca5a5;
+  font-size:13px;
+  line-height:1.5;
+}
+
+.additional-notes{
+  width:100%;
+  min-height:180px;
+  padding:12px;
+  background:#101827;
+  border:1px solid var(--line);
+  border-radius:7px;
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  font-size:14px;
+  line-height:1.5;
+  resize:vertical;
+}
+
+.additional-notes:focus{
+  outline:2px solid var(--accent);
+  outline-offset:1px;
+}
+
+@media(max-width:600px){
+  body{padding:12px}
+  .panel{padding:13px}
+  h1{font-size:1.4rem}
+  .grid{grid-template-columns:1fr}
+}
+
+/* PRINT */
+
 @page{
   size:letter portrait;
-  margin:0.45in;
+  margin:0.4in 0.35in 0.45in;
 }
 
 @media print{
-
-  *{
-    box-shadow:none !important;
-    text-shadow:none !important;
-  }
-
-  html,body{
-    background:#fff !important;
-    color:#000 !important;
-    padding:0 !important;
-    margin:0 !important;
-    font-family:Arial,Helvetica,sans-serif !important;
-    font-size:10pt !important;
-    line-height:1.35 !important;
+  body{
+    background:white!important;
+    color:black!important;
+    padding:0!important;
+    font-family:Arial,sans-serif;
+    font-size:9pt;
     -webkit-print-color-adjust:exact;
     print-color-adjust:exact;
   }
 
-  main{
-    max-width:none !important;
-    width:100% !important;
-    margin:0 !important;
+  .wrap{max-width:none}
+
+  .top .btn,
+  .toolbar,
+  .actions,
+  .no-print{
+    display:none!important;
   }
 
   h1{
-    color:#000 !important;
-    font-size:17pt !important;
-    margin:0 0 5pt !important;
+    font-size:19pt;
+    margin:0 0 5px;
+    padding-bottom:8px;
+    border-bottom:2px solid black;
+  }
+
+  h2{
+    font-size:11pt;
+    background:#eaeaea!important;
+    color:black!important;
+    padding:7px 9px;
+    margin:-11px -11px 12px;
   }
 
   h3{
-    color:#000 !important;
-    font-size:11pt !important;
+    font-size:10pt;
   }
 
   .intro{
-    color:#333 !important;
-    font-size:9pt !important;
-    margin:0 0 12pt !important;
+    color:#333!important;
+    font-size:8pt;
+    margin:8px 0 12px;
   }
 
-  .top{
-    display:block !important;
-    margin-bottom:12pt !important;
-    border-bottom:2px solid #333;
-    padding-bottom:8pt;
-  }
-
-  .top .btn,
-  .actions,
-  button,
-  .home{
-    display:none !important;
-  }
-
-  .card{
-    background:#fff !important;
-    color:#000 !important;
-    border:1px solid #888 !important;
-    border-radius:0 !important;
-    padding:10pt !important;
-    margin:0 0 10pt !important;
-    break-inside:auto !important;
-    page-break-inside:auto !important;
-  }
-
-  .question{
-    color:#000 !important;
-    font-size:10pt !important;
-    font-weight:bold !important;
-    margin:0 0 7pt !important;
-  }
-
-  .hint{
-    color:#333 !important;
-    font-size:9pt !important;
-    margin:5pt 0 !important;
-  }
-
-  .options{
-    gap:14pt !important;
-    margin:5pt 0 !important;
-  }
-
-  .options label{
-    color:#000 !important;
-    min-height:0 !important;
-    font-size:9.5pt !important;
-  }
-
-  input[type=radio],
-  input[type=checkbox]{
-    width:12px !important;
-    height:12px !important;
-    accent-color:#000 !important;
-  }
-
-  input[type=text],
-  input[type=number],
-  input[type=date],
-  textarea{
-    background:#fff !important;
-    color:#000 !important;
-    border:1px solid #777 !important;
-    border-radius:0 !important;
-    min-height:25px !important;
-    padding:4px 6px !important;
-    font-size:9.5pt !important;
-    width:100% !important;
-  }
-
-  textarea{
-    min-height:65px !important;
-    resize:none !important;
-  }
-
-  .field{
-    margin:7pt 0 !important;
+  .panel{
+    background:white!important;
+    color:black!important;
+    border:1px solid #777;
+    border-radius:0;
+    padding:11px;
+    margin-bottom:12px;
+    box-shadow:none;
     break-inside:avoid;
-    page-break-inside:avoid;
   }
 
-  .field label{
-    color:#000 !important;
-    font-size:9pt !important;
-    margin-bottom:3pt !important;
+  .question{margin-bottom:13px}
+
+  .prompt{
+    color:black!important;
+    font-size:9pt;
+    font-weight:bold;
+    margin-bottom:8px;
   }
 
-  .grid{
-    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
-    gap:8pt !important;
+  .answers{gap:7px}
+
+  .option{
+    background:#f3f3f3!important;
+    color:black!important;
+    border:1px solid #aaa;
+    border-radius:3px;
+    padding:6px 9px;
+    font-size:8pt;
+    min-height:auto;
   }
 
-  .transaction{
-    border-top:1px solid #999 !important;
-    padding-top:8pt !important;
-    margin-top:8pt !important;
-    break-inside:avoid;
-    page-break-inside:avoid;
+  .option input{
+    accent-color:#333;
+  }
+
+  .answer-group{
+    gap:3px;
+  }
+
+  .out-of-scope{
+    color:#b91c1c!important;
+    font-size:8pt;
+    margin-left:4px;
+  }
+
+  .followup{
+    background:white!important;
+    color:black!important;
+    border-left:2px solid #777;
+    border-radius:0;
+  }
+
+  .muted,.note,.transaction-description,.hint{
+    color:#333!important;
   }
 
   .note{
-    background:#f1f1f1 !important;
-    color:#000 !important;
-    border:1px solid #888 !important;
-    border-left:3px solid #555 !important;
-    border-radius:0 !important;
-    padding:8pt !important;
-    margin:8pt 0 !important;
-    font-size:9pt !important;
+    font-size:8pt;
   }
 
-  .warning{border-left-color:#555 !important}
-
-  ul{
-    padding-left:18pt !important;
-    margin:5pt 0 !important;
+  .scope-warning{
+    background:#f3f3f3!important;
+    color:#333!important;
+    border-left:3px solid #777;
   }
 
-  li{
-    color:#000 !important;
-    margin:3pt 0 !important;
-    font-size:9pt !important;
+  .scope-list{
+    font-size:8pt;
   }
 
-  strong{color:#000 !important}
-
-  .card:last-child{
-    margin-bottom:0 !important;
+  input[type="text"],
+  input[type="number"],
+  input[type="date"],
+  textarea{
+    background:white!important;
+    color:black!important;
+    border:1px solid #999;
+    border-radius:2px;
+    font-size:9pt;
+    min-height:28px;
+    padding:5px 7px;
   }
 
-  input::placeholder,
-  textarea::placeholder{
-    color:#777 !important;
-    opacity:1 !important;
+  .additional-notes{
+    background:white!important;
+    color:black!important;
+    border:1px solid #999;
+    min-height:110px;
+    font-size:9pt;
   }
 
-  a{
-    color:#000 !important;
-    text-decoration:none !important;
+  .transaction{
+    border-color:#aaa;
+  }
+
+  .hidden{
+    display:none!important;
+  }
+
+  .hide-empty-notes{
+    display:none!important;
   }
 }
 </style>
 </head>
 
 <body>
-<main>
+<div class="wrap">
 
-<div class="top">
-  <h1>📈 Stocks, Investments & Capital Gains</h1>
-  <a class="btn" href="index.html">← Home</a>
-</div>
-
-<p class="intro">
-  Complete this form if you sold stocks, mutual funds, ETFs, or other investments outside a retirement account, or have a capital loss carryover.
-</p>
-
-<div class="actions" style="margin:14px 0 22px">
-  <button type="button" onclick="window.print()">Save as PDF</button>
-  <button type="button" id="clearForm" class="secondary">Clear</button>
-</div>
-
-<form id="capitalGainsForm">
-
-<section class="card">
-  <p class="question">1. Did you sell stocks, mutual funds, or ETFs not within a retirement account?</p>
-  <div class="options">
-    <label><input type="radio" name="sold_investments" value="Yes"> Yes</label>
-    <label><input type="radio" name="sold_investments" value="No"> No</label>
-  </div>
-</section>
-
-<section class="card">
-  <p class="question">2. Do any of these adjustment codes appear on your forms?</p>
-  <p class="hint"><strong>C, D, N, P, Q, R, S, X, Y, Z</strong></p>
-  <div class="options">
-    <label><input type="radio" name="adjustment_codes" value="Yes - Out of Scope"> Yes, Out of Scope</label>
-    <label><input type="radio" name="adjustment_codes" value="No"> No</label>
-    <label><input type="radio" name="adjustment_codes" value="Unsure"> Unsure</label>
-  </div>
-</section>
-
-<section class="card">
-  <p class="question">3. Did you sell any digital assets?</p>
-  <div class="options">
-    <label><input type="radio" name="digital_assets" value="Yes - Out of Scope"> Yes, Out of Scope</label>
-    <label><input type="radio" name="digital_assets" value="No"> No</label>
-    <label><input type="radio" name="digital_assets" value="Unsure"> Unsure</label>
-  </div>
-</section>
-
-<section class="card">
-  <p class="question">4. Do you have a carryover loss from previous tax years?</p>
-  <div class="options">
-    <label><input type="radio" name="carryover_loss" value="Yes"> Yes</label>
-    <label><input type="radio" name="carryover_loss" value="No"> No</label>
-    <label><input type="radio" name="carryover_loss" value="Unsure"> Unsure</label>
+  <div class="top">
+    <div>
+      <h1>Stocks, Investments & Capital Gains</h1>
+    </div>
+    <a class="btn" href="index.html">← Home</a>
   </div>
 
-  <div class="field">
-    <label for="carryover_amount">If yes, how much?</label>
-    <input id="carryover_amount" name="carryover_amount" type="number" min="0" step="0.01" placeholder="$ Amount">
-  </div>
-
-  <p class="hint"><strong>Documentation required.</strong></p>
-</section>
-
-<section class="card">
-  <p class="question">5. Investment transactions not listed on a tax form</p>
-  <p class="hint">
-    Enter the details below for any short-term or long-term transaction that is not already reported on a tax form.
+  <p class="intro">
+    Complete this form if you sold stocks, mutual funds, ETFs, or other investments outside a retirement account, or have a capital loss carryover.
   </p>
 
-  <div class="transaction">
-    <h3>Short Term</h3>
-    <p class="hint">Bought and sold within 1 year.</p>
-
-    <div class="grid">
-      <div class="field">
-        <label for="short_date_acquired">Date Acquired</label>
-        <input id="short_date_acquired" name="short_date_acquired" type="date">
-      </div>
-
-      <div class="field">
-        <label for="short_cost_basis">Cost Basis</label>
-        <input id="short_cost_basis" name="short_cost_basis" type="number" min="0" step="0.01" placeholder="$ Amount">
-      </div>
-
-      <div class="field">
-        <label for="short_date_sold">Date Sold</label>
-        <input id="short_date_sold" name="short_date_sold" type="date">
-      </div>
-
-      <div class="field">
-        <label for="short_sales_proceeds">Sales Proceeds</label>
-        <input id="short_sales_proceeds" name="short_sales_proceeds" type="number" min="0" step="0.01" placeholder="$ Amount">
-      </div>
-    </div>
+  <div class="toolbar">
+    <button type="button" onclick="savePDF()">Save as PDF</button>
+    <button type="button" class="secondary" onclick="clearForm()">Clear</button>
   </div>
 
-  <div class="transaction">
-    <h3>Long Term</h3>
-    <p class="hint">Bought and sold after being held for at least 1 year.</p>
+  <form id="capitalGainsForm">
 
-    <div class="grid">
-      <div class="field">
-        <label for="long_date_acquired">Date Acquired</label>
-        <input id="long_date_acquired" name="long_date_acquired" type="date">
+    <!-- INVESTMENT SALES -->
+
+    <section class="panel">
+      <h2>Investment Sales</h2>
+
+      <div class="question">
+        <div class="prompt">
+          1. Did you sell stocks, mutual funds, or ETFs not within a retirement account?
+        </div>
+
+        <div class="answers">
+          <label class="option">
+            <input type="radio" name="sold_investments" value="Yes">
+            Yes
+          </label>
+
+          <label class="option">
+            <input type="radio" name="sold_investments" value="No">
+            No
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADJUSTMENT CODES AND DIGITAL ASSETS -->
+
+    <section class="panel">
+      <h2>Investment Adjustment Codes & Digital Assets</h2>
+
+      <div class="question">
+        <div class="prompt">
+          2. Do any of these adjustment codes appear on your forms?
+        </div>
+
+        <p class="note">
+          C, D, N, P, Q, R, S, X, Y, Z
+        </p>
+
+        <div class="answers">
+
+          <div class="answer-group">
+            <label class="option">
+              <input
+                type="radio"
+                name="adjustment_codes"
+                value="Yes"
+                onchange="updateConditionalFields()">
+              Yes
+            </label>
+
+            <span id="adjustmentOutOfScope" class="out-of-scope hidden">
+              Out of Scope
+            </span>
+          </div>
+
+          <label class="option">
+            <input
+              type="radio"
+              name="adjustment_codes"
+              value="No"
+              onchange="updateConditionalFields()">
+            No
+          </label>
+
+          <label class="option">
+            <input
+              type="radio"
+              name="adjustment_codes"
+              value="Unsure"
+              onchange="updateConditionalFields()">
+            Unsure
+          </label>
+
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="prompt">
+          3. Did you sell any digital assets?
+        </div>
+
+        <div class="answers">
+
+          <div class="answer-group">
+            <label class="option">
+              <input
+                type="radio"
+                name="digital_assets"
+                value="Yes"
+                onchange="updateConditionalFields()">
+              Yes
+            </label>
+
+            <span id="digitalAssetsOutOfScope" class="out-of-scope hidden">
+              Out of Scope
+            </span>
+          </div>
+
+          <label class="option">
+            <input
+              type="radio"
+              name="digital_assets"
+              value="No"
+              onchange="updateConditionalFields()">
+            No
+          </label>
+
+          <label class="option">
+            <input
+              type="radio"
+              name="digital_assets"
+              value="Unsure"
+              onchange="updateConditionalFields()">
+            Unsure
+          </label>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CAPITAL LOSS CARRYOVER -->
+
+    <section class="panel">
+      <h2>Capital Loss Carryover</h2>
+
+      <div class="question">
+        <div class="prompt">
+          4. Do you have a carryover loss from previous tax years?
+        </div>
+
+        <div class="answers">
+          <label class="option">
+            <input
+              type="radio"
+              name="carryover_loss"
+              value="Yes"
+              onchange="updateConditionalFields()">
+            Yes
+          </label>
+
+          <label class="option">
+            <input
+              type="radio"
+              name="carryover_loss"
+              value="No"
+              onchange="updateConditionalFields()">
+            No
+          </label>
+
+          <label class="option">
+            <input
+              type="radio"
+              name="carryover_loss"
+              value="Unsure"
+              onchange="updateConditionalFields()">
+            Unsure
+          </label>
+        </div>
+
+        <div id="carryoverFollowup" class="followup">
+          <div class="field">
+            <label for="carryover_amount">
+              If yes, enter the carryover loss amount:
+            </label>
+            <input
+              id="carryover_amount"
+              name="carryover_amount"
+              type="number"
+              min="0"
+              step="0.01"
+              placeholder="$ Amount">
+          </div>
+
+          <p class="note">
+            Documentation required.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- INVESTMENT TRANSACTIONS -->
+
+    <section class="panel">
+      <h2>Investment Transactions Not Listed on a Tax Form</h2>
+
+      <p class="note">
+        Enter the details below for any short-term or long-term transaction that is not already reported on a tax form.
+      </p>
+
+      <div class="transaction">
+        <h3>Short Term</h3>
+        <p class="transaction-description">
+          Bought and sold within 1 year.
+        </p>
+
+        <div class="grid">
+          <div class="field">
+            <label for="short_date_acquired">Date Acquired</label>
+            <input
+              id="short_date_acquired"
+              name="short_date_acquired"
+              type="date">
+          </div>
+
+          <div class="field">
+            <label for="short_cost_basis">Cost Basis</label>
+            <input
+              id="short_cost_basis"
+              name="short_cost_basis"
+              type="number"
+              min="0"
+              step="0.01"
+              placeholder="$ Amount">
+          </div>
+
+          <div class="field">
+            <label for="short_date_sold">Date Sold</label>
+            <input
+              id="short_date_sold"
+              name="short_date_sold"
+              type="date">
+          </div>
+
+          <div class="field">
+            <label for="short_sales_proceeds">Sales Proceeds</label>
+            <input
+              id="short_sales_proceeds"
+              name="short_sales_proceeds"
+              type="number"
+              min="0"
+              step="0.01"
+              placeholder="$ Amount">
+          </div>
+        </div>
+      </div>
+
+      <div class="transaction">
+        <h3>Long Term</h3>
+        <p class="transaction-description">
+          Bought and sold after being held for at least 1 year.
+        </p>
+
+        <div class="grid">
+          <div class="field">
+            <label for="long_date_acquired">Date Acquired</label>
+            <input
+              id="long_date_acquired"
+              name="long_date_acquired"
+              type="date">
+          </div>
+
+          <div class="field">
+            <label for="long_cost_basis">Cost Basis</label>
+            <input
+              id="long_cost_basis"
+              name="long_cost_basis"
+              type="number"
+              min="0"
+              step="0.01"
+              placeholder="$ Amount">
+          </div>
+
+          <div class="field">
+            <label for="long_date_sold">Date Sold</label>
+            <input
+              id="long_date_sold"
+              name="long_date_sold"
+              type="date">
+          </div>
+
+          <div class="field">
+            <label for="long_sales_proceeds">Sales Proceeds</label>
+            <input
+              id="long_sales_proceeds"
+              name="long_sales_proceeds"
+              type="number"
+              min="0"
+              step="0.01"
+              placeholder="$ Amount">
+          </div>
+        </div>
       </div>
 
       <div class="field">
-        <label for="long_cost_basis">Cost Basis</label>
-        <input id="long_cost_basis" name="long_cost_basis" type="number" min="0" step="0.01" placeholder="$ Amount">
+        <label for="transaction_notes">Transaction Notes</label>
+        <textarea
+          id="transaction_notes"
+          name="transaction_notes"
+          placeholder="Add any relevant transaction details"></textarea>
       </div>
+    </section>
 
-      <div class="field">
-        <label for="long_date_sold">Date Sold</label>
-        <input id="long_date_sold" name="long_date_sold" type="date">
+    <!-- OUT OF SCOPE -->
+
+    <section class="panel">
+      <h2>Out of Scope</h2>
+
+      <p class="prompt">
+        Out of Scope if any of the following apply:
+      </p>
+
+      <ul class="scope-list">
+        <li>
+          There are five or more buy/sell transactions, or an aggregate total is not available.
+        </li>
+        <li>
+          Sale or exchange of digital assets, including cryptocurrency.
+        </li>
+        <li>
+          Transactions involving options, futures, or commodities.
+        </li>
+        <li>
+          Complex basis adjustments, such as noncovered securities, unreported cost basis, or wash sales.
+        </li>
+        <li>
+          Sale of assets other than stocks, mutual funds, ETFs, or a personal residence.
+        </li>
+        <li>
+          Wash sales, unless the adjustment is clearly reported on Form 1099-B or a brokerage/mutual fund statement.
+        </li>
+      </ul>
+
+      <div class="scope-warning">
+        <strong>Important:</strong>
+        If any item above applies, the return may be outside the scope of this VITA service. Refer the situation to a site coordinator or follow your site's procedures.
       </div>
+    </section>
 
-      <div class="field">
-        <label for="long_sales_proceeds">Sales Proceeds</label>
-        <input id="long_sales_proceeds" name="long_sales_proceeds" type="number" min="0" step="0.01" placeholder="$ Amount">
-      </div>
-    </div>
-  </div>
+    <!-- ADDITIONAL NOTES -->
 
-  <div class="field">
-    <label for="transaction_notes">Notes</label>
-    <textarea id="transaction_notes" name="transaction_notes" placeholder="Add any relevant transaction details"></textarea>
-  </div>
-</section>
+    <section class="panel" id="notesPanel">
+      <h2>Additional Notes</h2>
 
-<section class="card">
-  <p class="question">Out of Scope if any of the following apply:</p>
+      <textarea
+        class="additional-notes"
+        id="additional_notes"
+        name="additional_notes"
+        placeholder="Enter any additional information or notes here..."></textarea>
+    </section>
 
-  <ul>
-    <li>There are five or more buy/sell transactions, or an aggregate total is not available.</li>
-    <li>Sale or exchange of digital assets, including cryptocurrency.</li>
-    <li>Transactions involving options, futures, or commodities.</li>
-    <li>Complex basis adjustments, such as noncovered securities, unreported cost basis, or wash sales.</li>
-    <li>Sale of assets other than stocks, mutual funds, ETFs, or a personal residence.</li>
-    <li>Wash sales, unless the adjustment is clearly reported on Form 1099-B or a brokerage/mutual fund statement.</li>
-  </ul>
-
-  <div class="note warning">
-    <strong>Important:</strong> If any item above applies, the return may be outside the scope of this service. Refer the situation to a site coordinator or follow your site's procedures.
-  </div>
-</section>
-
-</form>
-</main>
+  </form>
+</div>
 
 <script>
-document.getElementById('clearForm').addEventListener('click',function(){
+function updateConditionalFields(){
 
-  const confirmed = confirm(
-    'Are you sure you want to clear the entire form?\n\n' +
-    'All entered information and selections will be permanently erased.'
+  const adjustment =
+    document.querySelector('input[name="adjustment_codes"]:checked');
+
+  const digital =
+    document.querySelector('input[name="digital_assets"]:checked');
+
+  const carryover =
+    document.querySelector('input[name="carryover_loss"]:checked');
+
+  const adjustmentWarning =
+    document.getElementById("adjustmentOutOfScope");
+
+  const digitalWarning =
+    document.getElementById("digitalAssetsOutOfScope");
+
+  const carryoverFollowup =
+    document.getElementById("carryoverFollowup");
+
+  adjustmentWarning.classList.toggle(
+    "hidden",
+    !adjustment || adjustment.value !== "Yes"
   );
 
-  if(!confirmed){
+  digitalWarning.classList.toggle(
+    "hidden",
+    !digital || digital.value !== "Yes"
+  );
+
+  carryoverFollowup.classList.toggle(
+    "show",
+    !!carryover && carryover.value === "Yes"
+  );
+
+  if(!carryover || carryover.value !== "Yes"){
+    document.getElementById("carryover_amount").value = "";
+  }
+}
+
+function savePDF(){
+
+  const notesPanel = document.getElementById("notesPanel");
+  const notes = document.getElementById("additional_notes");
+
+  if(!notes.value.trim()){
+    notesPanel.classList.add("hide-empty-notes");
+  }
+
+  window.print();
+
+  window.addEventListener("afterprint", function restoreNotes(){
+    notesPanel.classList.remove("hide-empty-notes");
+    window.removeEventListener("afterprint", restoreNotes);
+  });
+}
+
+function clearForm(){
+
+  if(!confirm("Are you sure you want to clear all answers?")){
     return;
   }
 
-  document.getElementById('capitalGainsForm').reset();
+  document.getElementById("capitalGainsForm").reset();
 
-});
+  document.getElementById("additional_notes").value = "";
+
+  updateConditionalFields();
+}
+
+updateConditionalFields();
 </script>
 
 </body>
