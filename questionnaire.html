@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -275,7 +276,7 @@ z-index:20;
 bottom:135%;
 left:50%;
 transform:translateX(-50%);
-width:230px;
+width:250px;
 padding:10px;
 border:1px solid var(--line);
 border-radius:7px;
@@ -542,7 +543,7 @@ display:none!important
 
 <div class="panel note">
 A yes answer to questions marked with * may require additional forms.
-<br>An IPPIN is an identity protection PIN issued by the IRS.
+<br>An IP PIN is a six-digit number issued by the IRS to help prevent someone else from filing a tax return using your Social Security number or Individual Taxpayer Identification Number.
 <br>Most taxpayers take the standard deduction; itemizing may be beneficial when qualifying expenses exceed the standard deduction.
 </div>
 
@@ -563,14 +564,14 @@ You are responsible for the information on your return. Please provide complete 
 
 const qs=[
 
-['health','Did you have health insurance for all members of your household for any part of the year?'],
+['health','Which statement best describes your household’s health insurance coverage?'],
 
 ['california_rent','Did you rent in California for more than 6 months of the year?'],
 
-['ihss','Are you an In Home Supportive Services (IHSS) provider?',
-'Did you live with anyone you took care of?','ihss_lived'],
-
 ['ippin','Do you or your spouse have an IRS-issued Identity Protection PIN (IPPIN)?'],
+
+['ihss','Were you an In Home Supportive Services (IHSS) provider?',
+'Did you live with anyone you took care of?','ihss_lived'],
 
 ['received_1099r','Did you receive a 1099-R?'],
 
@@ -588,7 +589,7 @@ const qs=[
 ['contributions','Did you make any cash contributions to qualified organizations?',
 'How much did you contribute?','contribution_amount'],
 
-['childcare','Do you have childcare expenses for children under 13 so you can work?',null,null,true],
+['childcare','Do you have childcare expenses for children under 13 so you can work or look for work?',null,null,true],
 
 ['1098t','Do you, your spouse, or any dependents receive a 1098-T?',null,null,true],
 
@@ -675,31 +676,78 @@ questions.innerHTML=`
 <div class="question">
 <div class="prompt">
 ${q[0]==='contributions'?`
-Did you make any cash contributions to qualified organizations?
+${q[1]}
 <span class="tooltip" tabindex="0" aria-label="Qualified organization examples">
 ?
 <span class="tooltip-text">
 Qualified organizations generally include 501(c)(3) religious, charitable, scientific, and educational organizations.
 </span>
 </span>
+`:q[0]==='ippin'?`
+${q[1]}
+<span class="tooltip" tabindex="0" aria-label="Identity Protection PIN information">
+?
+<span class="tooltip-text">
+An Identity Protection PIN (IP PIN) is a six-digit number issued by the IRS to help prevent someone else from filing a tax return using your Social Security number or Individual Taxpayer Identification Number. If you have an IP PIN, provide it to the tax preparer. The IRS issues a new IP PIN each year.
+</span>
+</span>
+`:q[0]==='itemized'?`
+${q[1]}
+<span class="tooltip" tabindex="0" aria-label="Standard deduction information">
+?
+<span class="tooltip-text">
+The standard deduction is a fixed amount that reduces your taxable income. Most taxpayers use the standard deduction. You may benefit from itemizing if your eligible deductions, such as mortgage interest, state and local taxes, qualifying medical expenses, and charitable contributions, are greater than your standard deduction.
+</span>
+</span>
+`:q[0]==='adjustments'?`
+${q[1]}
+<span class="tooltip" tabindex="0" aria-label="Above-the-line adjustments information">
+?
+<span class="tooltip-text">
+Above-the-line adjustments are deductions that reduce your income when calculating Adjusted Gross Income (AGI).
+<br>
+Examples include:
+<br>
+• Student loan interest (Form 1098-E) <br>
+• Vehicle Loan Interest (1098-VLI) <br>
+• Educator expenses for eligible teachers <br>
+• Deductible traditional IRA contributions <br>
+</span>
+</span>
+`:q[0]==='estimated'?`
+${q[1]}
+<span class="tooltip" tabindex="0" aria-label="Estimated tax payment information">
+?
+<span class="tooltip-text">
+Estimated tax payments are generally for people who receive income without enough tax withheld, such as self-employment income, freelance or gig work, investment income, rental income, or other income.
+
+You generally need to make estimated payments if you expect to owe at least $1,000 in federal tax after withholding and refundable credits, and your withholding and credits will be less than the required amount (generally 90% of this year's tax or 100% of last year's tax, with a higher threshold for certain higher-income taxpayers).
+
+Payments are generally due April 15, June 15, September 15, and January 15 of the following year. Due dates may shift for weekends or holidays.
+</span>
+</span>
 `:q[1]}
 </div>
+
 <div class="answers">
 
 ${q[0]==='health'?`
 <div class="options">
 <label class="option">
-<input type="radio" name="health" value="Yes, full year for all or some members">
-Yes, full year for all or some members
+<input type="radio" name="health" value="Full year">
+Everyone had coverage for the entire year.
 </label>
+
 <label class="option">
-<input type="radio" name="health" value="No, part year for all or some members">
-No, part year for all or some members
+<input type="radio" name="health" value="Partial year">
+At least one person had coverage for only part of the year.
 </label>
+
 <label class="option">
-<input type="radio" name="health" value="No, none of the year">
-No, none of the year
+<input type="radio" name="health" value="No coverage">
+No one had health insurance during the year.
 </label>
+
 <label class="option">
 <input type="radio" name="health" value="Unsure">
 Unsure
@@ -742,11 +790,7 @@ Examples: school, living expenses, rent, medical expenses, or other.
 </span>
 </div>
 
-<input
-type="text"
-name="early_distribution"
-placeholder="Enter explanation..."
->
+<input type="text" name="early_distribution" placeholder="Enter explanation...">
 
 </div>
 
@@ -781,8 +825,56 @@ ${q[2]?`
 <div class="followup" data-show-when="${q[0]}">
 <div class="sub">→ ${q[2]}</div>
 ${q[0]==='contributions'?`
-<input type="text" name="${q[3]}" placeholder="$ Amount" inputmode="numeric">
+<input type="text" name="${q[3]}" placeholder="$ Amount" inputmode="decimal">
+`:q[0]==='ihss'?`
+<div class="options">
+<label class="option">
+<input type="radio" name="${q[3]}" value="Yes">
+Yes
+<span class="tooltip" tabindex="0" aria-label="IHSS live-in provider tax information">
+?
+<span class="tooltip-text">
+Qualifying Medicaid waiver payments for care provided in the care recipient's home may be excluded from federal gross income under IRS Notice 2014-7 when the provider and recipient share the same home. These payments may also be treated as earned income for purposes of the Earned Income Tax Credit or Additional Child Tax Credit, subject to applicable rules.
+</span>
+</span>
+</label>
+<label class="option">
+<input type="radio" name="${q[3]}" value="No">
+No
+</label>
+<label class="option">
+<input type="radio" name="${q[3]}" value="Unsure">
+Unsure
+</label>
+</div>
 `:opts(q[3],false)}
+</div>
+`:''}
+${q[0]==='estimated'?`
+<div class="followup" data-show-when="estimated">
+<div class="sub">Enter the estimated tax payment amount for each quarter.</div>
+
+<div class="grid">
+<div>
+<label class="field">1st Quarter Payment (due April 15)</label>
+<input type="text" name="estimated_q1" placeholder="$ Amount" inputmode="decimal">
+</div>
+
+<div>
+<label class="field">2nd Quarter Payment (due June 15)</label>
+<input type="text" name="estimated_q2" placeholder="$ Amount" inputmode="decimal">
+</div>
+
+<div>
+<label class="field">3rd Quarter Payment (due September 15)</label>
+<input type="text" name="estimated_q3" placeholder="$ Amount" inputmode="decimal">
+</div>
+
+<div>
+<label class="field">4th Quarter Payment (due January 15 of following year)</label>
+<input type="text" name="estimated_q4" placeholder="$ Amount" inputmode="decimal">
+</div>
+</div>
 </div>
 `:''}
 
@@ -825,8 +917,8 @@ let show=false;
 
 if(name==='health'){
 show=!!selected&&(
-selected.value==='Yes, full year for all or some members'||
-selected.value==='No, part year for all or some members'
+selected.value==='Full year'||
+selected.value==='Partial year'
 );
 }else{
 show=!!selected&&selected.value==='Yes';
@@ -885,11 +977,26 @@ const answer=document.querySelector(
 'input[name="health"]:checked'
 );
 
-const recommend=!!answer&&[
-'Yes, full year for all or some members',
-'No, part year for all or some members',
-'Unsure'
-].includes(answer.value);
+const has1095A=document.querySelector(
+'input[name="1095A"]:checked'
+);
+
+let recommend=false;
+
+if(answer){
+
+if(answer.value==='Full year'){
+recommend=!!has1095A;
+}
+
+else if(
+answer.value==='Partial year'||
+answer.value==='Unsure'
+){
+recommend=true;
+}
+
+}
 
 document.getElementById('healthFormRecommendation')
 .classList.toggle('show',recommend);
