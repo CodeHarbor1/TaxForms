@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -128,6 +129,7 @@ textarea,
 select{
 width:100%;
 min-width:0;
+min-height:40px;
 padding:10px;
 border:1px solid var(--line);
 border-radius:6px;
@@ -135,6 +137,14 @@ background:#101c2b;
 color:white;
 font-family:Arial,sans-serif;
 font-size:14px
+}
+
+/* Match the Auto Calculated box on Child and Dependent Care Credit */
+input[readonly]{
+background:#243449;
+color:#75b4ff;
+font-weight:bold;
+cursor:default
 }
 
 textarea{
@@ -294,6 +304,12 @@ padding:5px 8px;
 font-size:11px
 }
 
+input[readonly]{
+background:#eee!important;
+color:#000!important;
+font-weight:bold
+}
+
 .question input[type=text],
 .question input[type=number]{
 height:27px
@@ -407,14 +423,20 @@ Complete one form for each student. Use this form to collect information for det
 <div class="question">
 <div class="prompt">Birthdate (MM/DD/YYYY)</div>
 <div class="answers">
-<input id="birthdate" name="Birthdate" type="text" placeholder="MM/DD/YYYY" inputmode="numeric" maxlength="10">
+<input id="birthdate" name="Birthdate" type="text" placeholder="MM/DD/YYYY" inputmode="numeric" maxlength="10" autocomplete="off">
 </div>
 </div>
 
 <div class="question">
 <div class="prompt">Age as of December 31, 2026</div>
 <div class="answers">
-<input id="studentAge" name="Age as of December 31, 2026" type="number" min="0" max="120" step="1" placeholder="Auto Calculated" readonly>
+<input
+id="studentAge"
+name="Age as of December 31, 2026"
+type="text"
+value="Auto Calculated"
+readonly
+>
 </div>
 </div>
 
@@ -591,42 +613,82 @@ const calculationDisplay = document.getElementById('calculationDisplay');
 const birthdate = document.getElementById('birthdate');
 const studentAge = document.getElementById('studentAge');
 
+// Automatically format birthdate as MM/DD/YYYY while typing.
 birthdate.addEventListener('input', function(){
 
-let value = birthdate.value.replace(/\D/g,'').slice(0,8);
+const input = this;
+const cursor = input.selectionStart ?? input.value.length;
 
-if(value.length > 4){
-value = value.slice(0,2) + '/' + value.slice(2,4) + '/' + value.slice(4);
-}else if(value.length > 2){
-value = value.slice(0,2) + '/' + value.slice(2);
+const digitsBeforeCursor =
+input.value.slice(0,cursor).replace(/\D/g,'').length;
+
+const digits = input.value.replace(/\D/g,'').slice(0,8);
+
+let formatted = digits;
+
+if(digits.length > 4){
+formatted =
+digits.slice(0,2) + '/' +
+digits.slice(2,4) + '/' +
+digits.slice(4);
+}else if(digits.length > 2){
+formatted =
+digits.slice(0,2) + '/' +
+digits.slice(2);
 }
 
-birthdate.value = value;
+input.value = formatted;
+
+let newPosition = digitsBeforeCursor;
+
+if(digitsBeforeCursor > 2) newPosition++;
+if(digitsBeforeCursor > 4) newPosition++;
+
+input.setSelectionRange(newPosition,newPosition);
+
+calculateStudentAge();
+
+});
+
+// Calculate age as of December 31, 2026.
+function calculateStudentAge(){
+
+const value = birthdate.value.trim();
+
+studentAge.value = 'Auto Calculated';
 
 if(!/^\d{2}\/\d{2}\/\d{4}$/.test(value)){
-studentAge.value = '';
 return;
 }
 
 const [month,day,year] = value.split('/').map(Number);
-const dob = new Date(year,month-1,day);
 
+const dob = new Date(year,month-1,day);
+const endOfYear = new Date(2026,11,31);
+
+// Validate actual calendar date.
 if(
 dob.getFullYear() !== year ||
 dob.getMonth() !== month-1 ||
 dob.getDate() !== day ||
-year > 2026
+year < 1900 ||
+dob > endOfYear
 ){
-studentAge.value = '';
 return;
 }
 
-const age = 2026 - year -
-((month > 12 || (month === 12 && day > 31)) ? 1 : 0);
+let age = 2026 - year;
 
-studentAge.value = age;
+if(
+month > 12 ||
+(month === 12 && day > 31)
+){
+age--;
+}
 
-});
+studentAge.value = age + ' years old';
+
+}
 
 function update1098TStatus(){
 const answer = document.querySelector('input[name="1098-T Box 4 or 6"]:checked');
@@ -669,7 +731,9 @@ if(!confirm(
 ))return;
 
 document.getElementById('educationForm').reset();
-studentAge.value = '';
+
+studentAge.value = 'Auto Calculated';
+
 update1098TStatus();
 updateCalculation();
 
