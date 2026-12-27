@@ -39,14 +39,20 @@ h1{font-size:22px}
 .intro{color:var(--muted);margin:0 0 20px}
 
 .top{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:10px;
-flex-wrap:wrap
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  flex-wrap:wrap;
 }
 
-.top h1{margin:8px 0 5px}
+.top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  flex-wrap:wrap;
+}
 
 .top .btn{
 display:inline-block;
@@ -791,7 +797,7 @@ function calculateAge() {
     // Born in 2013: turns 13 during 2026.
     if (year === 2013) {
         eligibility.textContent =
-            'IMPORTANT: This child turns 13 during 2026. ' +
+            '⚠️ IMPORTANT: This child turns 13 during 2026. ' +
             'Only include qualifying care expenses incurred BEFORE ' +
             'the child’s 13th birthday. Expenses on or after the ' +
             '13th birthday do not qualify under the under-13 child rule.';
@@ -802,7 +808,7 @@ function calculateAge() {
     // Already age 13 or older before 2026.
     else if (age >= 13) {
         eligibility.textContent =
-            'The child was already age 13 or older before 2026. ' +
+            '❌ The child was already age 13 or older before 2026. ' +
             'The child does not qualify under the under-13 child rule. ' +
             'Check whether another qualifying dependent rule applies.';
 
@@ -812,7 +818,7 @@ function calculateAge() {
     // Under age 13 through December 31, 2026.
     else {
         eligibility.textContent =
-            'Age requirement met: The child remains under age 13 ' +
+            '✅ Age requirement met: The child remains under age 13 ' +
             'through December 31, 2026.';
 
         eligibility.className = 'status show eligible';
