@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,7 +7,6 @@
 <title>Social Security Lump-Sum Worksheet | Tax Forms</title>
 
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💵</text></svg>">
-
 
 <style>
 :root{
@@ -348,13 +346,13 @@ This worksheet collects information for tax preparation. Provide copies of the c
 
 <div class="field">
 <label>* Tax Year</label>
-<input type="number" name="Tax Year" min="1900" max="2100" placeholder="e.g. 2026">
+<input type="number" name="Tax Year" min="1900" max="2100" step="1" placeholder="e.g. 2026">
 <span class="source">^ Form SSA</span>
 </div>
 
 <div class="field">
 <label>* (Earlier) Year the lump-sum payment was made for</label>
-<input type="number" name="Earlier Year Covered" min="1900" max="2100" placeholder="e.g. 2025">
+<input type="number" name="Earlier Year Covered" min="1900" max="2100" step="1" placeholder="e.g. 2025">
 <span class="source">^ Form SSA</span>
 </div>
 
@@ -373,37 +371,37 @@ This worksheet collects information for tax preparation. Provide copies of the c
 
 <div class="field">
 <label>Social Security Received in Earlier Year</label>
-<input type="number" name="Social Security Received Earlier Year" min="0" step="0.01" placeholder="$0.00">
+<input type="number" name="Social Security Received Earlier Year" min="0" step="1" placeholder="$0">
 <span class="source">1040 Line 6a</span>
 </div>
 
 <div class="field">
 <label>* Portion of This Year's Social Security for Earlier Year</label>
-<input type="number" name="Current-Year Benefits Attributable to Earlier Year" min="0" step="0.01" placeholder="$0.00">
+<input type="number" name="Current-Year Benefits Attributable to Earlier Year" min="0" step="1" placeholder="$0">
 <span class="source">^ Form SSA · Enter the amount for this earlier year</span>
 </div>
 
 <div class="field">
 <label>* AGI for Earlier Year</label>
-<input type="number" name="Earlier-Year AGI" min="0" step="0.01" placeholder="$0.00">
+<input type="number" name="Earlier-Year AGI" min="0" step="1" placeholder="$0">
 <span class="source">1040 Line 11a</span>
 </div>
 
 <div class="field">
 <label>Exclusions / Adjustments Claimed in Earlier Year</label>
-<input type="number" name="Earlier-Year Exclusions and Adjustments" min="0" step="0.01" placeholder="$0.00">
+<input type="number" name="Earlier-Year Exclusions and Adjustments" min="0" step="1" placeholder="$0">
 <span class="source">1040 Line 10</span>
 </div>
 
 <div class="field">
 <label>Tax-Exempt Interest Received in Earlier Year</label>
-<input type="number" name="Earlier-Year Tax-Exempt Interest" min="0" step="0.01" placeholder="$0.00">
+<input type="number" name="Earlier-Year Tax-Exempt Interest" min="0" step="1" placeholder="$0">
 <span class="source">1040 Line 2a</span>
 </div>
 
 <div class="field">
 <label>Taxable Benefits Reported in Earlier Year</label>
-<input type="number" name="Earlier-Year Taxable Social Security Benefits" min="0" step="0.01" placeholder="$0.00">
+<input type="number" name="Earlier-Year Taxable Social Security Benefits" min="0" step="1" placeholder="$0">
 <span class="source">1040 Line 6b</span>
 </div>
 
@@ -413,77 +411,85 @@ This worksheet collects information for tax preparation. Provide copies of the c
 </template>
 
 <script>
+const container = document.getElementById('yearTables');
+const template = document.getElementById('yearTemplate');
 
-const container=document.getElementById('yearTables');
-const template=document.getElementById('yearTemplate');
+function addYear() {
 
-let yearCount=0;
+    const node = template.content.cloneNode(true);
+    const card = node.querySelector('.year-card');
 
-function addYear(){
+    card.querySelector('.remove-year').addEventListener('click', () => {
 
-yearCount++;
+        const confirmed = confirm(
+            'Are you sure you want to remove this earlier-year table?\n\n' +
+            'All information entered in this table will be permanently erased.'
+        );
 
-const node=template.content.cloneNode(true);
-const card=node.querySelector('.year-card');
+        if (!confirmed) {
+            return;
+        }
 
-card.dataset.year=yearCount;
+        card.remove();
+        renumberYears();
+    });
 
-card.querySelector('.year-title').textContent='Earlier Year '+yearCount;
+    container.appendChild(node);
 
-card.querySelector('.remove-year').addEventListener('click',()=>{
-card.remove();
-renumberYears();
-});
-
-container.appendChild(node);
-
+    renumberYears();
 }
 
-function renumberYears(){
+function renumberYears() {
 
-[...container.querySelectorAll('.year-card')].forEach((card,i)=>{
-card.querySelector('.year-title').textContent='Earlier Year '+(i+1);
-});
+    const cards = container.querySelectorAll('.year-card');
 
+    cards.forEach((card, index) => {
+        card.querySelector('.year-title').textContent =
+            'Earlier Year ' + (index + 1);
+    });
 }
 
-document.getElementById('addYear').addEventListener('click',addYear);
+document.getElementById('addYear').addEventListener('click', addYear);
 
+// Start with one earlier-year table
 addYear();
 
-document.getElementById('priorNo').addEventListener('change',()=>{
+// Prior-year payment selection
+document.getElementById('priorNo').addEventListener('change', () => {
 
-if(document.getElementById('priorNo').checked){
+    if (document.getElementById('priorNo').checked) {
 
-container.querySelectorAll('input,select').forEach(el=>{
-if(el.type==='checkbox'||el.type==='radio')el.checked=false;
-else el.value='';
-});
+        container.querySelectorAll('input, select').forEach(el => {
+            if (el.type === 'checkbox' || el.type === 'radio') {
+                el.checked = false;
+            } else {
+                el.value = '';
+            }
+        });
 
-}
+    }
 
 });
 
 // Clear Form confirmation warning
-document.getElementById('clearForm').addEventListener('click',()=>{
+document.getElementById('clearForm').addEventListener('click', () => {
 
-const confirmed=confirm(
-'Are you sure you want to clear the entire form?\n\n'+
-'All entered information, including all earlier-year tables, will be permanently erased.'
-);
+    const confirmed = confirm(
+        'Are you sure you want to clear the entire form?\n\n' +
+        'All entered information, including all earlier-year tables, will be permanently erased.'
+    );
 
-if(!confirmed){
-return;
-}
+    if (!confirmed) {
+        return;
+    }
 
-document.getElementById('socialSecurityForm').reset();
+    document.getElementById('socialSecurityForm').reset();
 
-container.innerHTML='';
-yearCount=0;
-addYear();
+    container.innerHTML = '';
+
+    addYear();
 
 });
-
 </script>
 
 </body>
